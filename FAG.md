@@ -1,13 +1,13 @@
 # FAG.md
 
-The subject-specific part of the site's instructions. On the template's `main` this is a template: a subject's site fills it in. CLAUDE.md imports it.
+The subject-specific part of the site's instructions. CLAUDE.md imports it.
 
 ## Subject
 
-- Subject: `<fagnummer>` <fagets titel>, <uddannelse>, niveau <niveau>
+- Subject: `17683` IoT og Embeddede Linux systemer, Datatekniker med speciale i programmering, niveau 3.0
 - Readers: <fx lærlinge på Datatekniker, speciale programmering. Hvad kan de i forvejen?>
-- Site: <https://s0ren.github.io/REPO/>, source <https://github.com/s0ren/REPO>
-- Folder in the dev container: `/workspaces/<REPO>`
+- Site: <https://s0ren.github.io/FAG-17683-IoT_og_Embeddede_Linux_systemer/>, source <https://github.com/s0ren/FAG-17683-IoT_og_Embeddede_Linux_systemer>
+- Folder in the dev container: `/workspaces/FAG-17683-IoT_og_Embeddede_Linux_systemer`
 
 ## Learning objectives
 

@@ -1,6 +1,6 @@
 project:
   # FAG: sitets titel (står også i _variables.yml, men Quarto kan ikke bruge variabler her)
-  title: "FAG 00000 Fagets titel"
+  title: "FAG 17683 IoT og Embeddede Linux systemer"
   type: website
   output-dir: output
   # Kun .qmd-filer bygges; .md-filer (fx todo.md) er noter

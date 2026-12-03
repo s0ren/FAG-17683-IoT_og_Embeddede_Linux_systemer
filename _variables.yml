@@ -1,11 +1,11 @@
 # FAG: fagets oplysninger. Siderne bruger dem med {{< var fag.titel >}} osv.,
 # og _scripts/itslearning_cc.py læser site.url herfra.
 fag:
-  nummer: "00000"
-  titel: "Fagets titel"
+  nummer: "17683"
+  titel: "IoT og Embeddede Linux systemer"
   uddannelse: "Datatekniker med speciale i programmering"
   niveau: "3.0"
 
 site:
-  url: "https://s0ren.github.io/REPO/"
-  github: "https://github.com/s0ren/REPO"
+  url: "https://s0ren.github.io/FAG-17683-IoT_og_Embeddede_Linux_systemer/"
+  github: "https://github.com/s0ren/FAG-17683-IoT_og_Embeddede_Linux_systemer"
