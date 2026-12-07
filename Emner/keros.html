@@ -82,6 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-1958bf8fe25c7117446dee592769f80d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -333,6 +336,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#keros-5" id="toc-keros-5" class="nav-link" data-scroll-target="#keros-5">KerOS 5</a></li>
   <li><a href="#keros-6" id="toc-keros-6" class="nav-link" data-scroll-target="#keros-6">KerOS 6</a></li>
+  <li><a href="#ssh-noegle-windows" id="toc-ssh-noegle-windows" class="nav-link" data-scroll-target="#ssh-noegle-windows">SSH-nøgle til KerOS 6 fra Windows</a></li>
   </ul></li>
   <li><a href="#tjenester-og-logs" id="toc-tjenester-og-logs" class="nav-link" data-scroll-target="#tjenester-og-logs">Tjenester og logs</a></li>
   <li><a href="#pakker-og-opdateringer" id="toc-pakker-og-opdateringer" class="nav-link" data-scroll-target="#pakker-og-opdateringer">Pakker og opdateringer</a></li>
@@ -594,7 +598,7 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 <ul>
 <li>Kerlinks sider er uenige om, hvorvidt <code>root</code> kan logge ind på webgrænsefladen. Brug <code>admin</code>. <!-- TJEK: migration-password siger ja, system/webui siger "excepting root". --></li>
 <li><code>admin</code> er med i <code>sudo</code>-gruppen. Opgaver, der kræver root, gøres med <code>sudo &lt;kommando&gt;</code>, og <code>sudo</code> spørger efter admin-passwordet.</li>
-<li>SSH med password er slået fra. Du lægger din offentlige nøgle på <code>admin</code> i Cockpit: <strong>Accounts</strong> → <code>admin</code> → <strong>Authorized public SSH keys</strong> → <strong>Add key</strong>. Prøver du med password, svarer gatewayen <code>Permission denied (publickey)</code>.</li>
+<li>SSH med password er slået fra. Du lægger din offentlige nøgle på <code>admin</code> i Cockpit: <strong>Accounts</strong> → <code>admin</code> → <strong>Authorized public SSH keys</strong> → <strong>Add key</strong>. Hvordan du laver nøglen, og hvad du skal kopiere, står i <a href="#ssh-noegle-windows">SSH-nøgle til KerOS 6 fra Windows</a>. Prøver du med password, svarer gatewayen <code>Permission denied (publickey)</code>.</li>
 <li><code>ssh-copy-id</code> virker derfor ikke: den skal selv logge ind med password for at lægge nøglen.</li>
 <li>Passwords skal opfylde <code>pam_pwquality</code>. Et password, der indeholder brugernavnet, afvises.</li>
 <li>Er admin-passwordet tomt (fx efter fabriksnulstilling), skal det sættes ved første login. Sker det ikke inden for en time efter opstart, lukker webgrænsefladen med beskeden <em>“This service has been deactivated for security reason”</em> indtil næste genstart.</li>
@@ -627,9 +631,136 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 </tr>
 </tbody>
 </table>
-<div class="billede-mangler">
-<p>Skærmbillede af Cockpit: Accounts → admin → “Authorized public SSH keys” med en nøgle tilføjet. Se lignende billeder: <a href="https://keros.docs.kerlink.com/system/login">KerOS 6: SSH connection</a>.</p>
+</section>
+<section id="ssh-noegle-windows" class="level3">
+<h3 class="anchored" data-anchor-id="ssh-noegle-windows">SSH-nøgle til KerOS 6 fra Windows</h3>
+<!-- IKKE AFPRØVET: ssh-keygen og ~/.ssh/config på elevernes Windows-PC'er er ikke afprøvet (underviser/uafproevet.md). Knappernes navne i Cockpit er tjekket på klk-wifc-091642 (KerOS 6) 7.12.2026. -->
+<p>Windows 10 og 11 har OpenSSH indbygget, så du skal ikke installere noget. Alt herunder skrives i <strong>PowerShell</strong> (ikke som administrator).</p>
+<p><strong>1. Lav nøgleparret.</strong></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>PowerShell</strong></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="PowerShell"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ssh-keygen <span class="op">-</span>t ed25519 <span class="op">-</span>f <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\.ssh\kerlink_ed25519"</span> <span class="op">-</span>C <span class="st">"gruppe-&lt;nr&gt;"</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>-t ed25519</code> er nøgletypen: kort, hurtig og sikker.</li>
+<li><code>-f</code> er filnavnet. Et navn pr. formål gør det let at holde styr på flere nøgler.</li>
+<li><code>-C</code> er en kommentar, som står sidst i den offentlige nøgle. Så kan man i Cockpit se, hvis nøgle det er.</li>
+</ul>
+<p><code>ssh-keygen</code> spørger efter en <strong>passphrase</strong>. Den beskytter den private nøgle, hvis nogen kopierer filen. Tryk Enter to gange, hvis du ikke vil have en.</p>
+<p>Nu har du to filer i <code>C:\Users\&lt;dig&gt;\.ssh\</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fil</th>
+<th>Hvad</th>
+<th>Må den deles?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kerlink_ed25519</code></td>
+<td>Den <strong>private</strong> nøgle</td>
+<td><strong>Nej.</strong> Den bliver på din PC</td>
+</tr>
+<tr class="even">
+<td><code>kerlink_ed25519.pub</code></td>
+<td>Den <strong>offentlige</strong> nøgle</td>
+<td>Ja. Det er den, gatewayen skal have</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Kopiér den offentlige nøgle.</strong> Kommandoen lægger indholdet af <code>.pub</code>-filen direkte i udklipsholderen:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="PowerShell"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Content</span> <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\.ssh\kerlink_ed25519.pub"</span> <span class="op">|</span> <span class="fu">Set-Clipboard</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Vil du se den først, så brug <code>Get-Content</code> alene. Den offentlige nøgle er <strong>én linje</strong> med tre dele adskilt af mellemrum:</p>
+<pre><code>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI…(ca. 70 tegn)… gruppe-3
+└─ type ──┘ └────────── selve nøglen ───────────┘ └ kommentar ┘</code></pre>
+<p>Hele linjen skal med, også <code>ssh-ed25519</code> i starten. Kopierer du fra et vindue, der bryder linjen, kommer der linjeskift med, og så virker nøglen ikke. Brug derfor <code>Set-Clipboard</code>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advarsel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Står der <code>-----BEGIN OPENSSH PRIVATE KEY-----</code>, har du åbnet den <strong>private</strong> nøgle. Den må ikke kopieres nogen steder hen. Det er filen, der ender på <code>.pub</code>, du skal bruge.</p>
+</div>
+</div>
+<p><strong>3. Læg nøglen ind i Cockpit.</strong> Åbn <code>https://klk-wifc-XXXXXX.local/</code> (hostname fra databladet), og log ind som <code>admin</code>.</p>
+<ol type="1">
+<li>Vælg <strong>Accounts</strong> i menuen til venstre.</li>
+<li>Klik på <code>admin</code>.</li>
+<li>Rul ned til <strong>Authorized public SSH keys</strong>, og klik <strong>Add key</strong>. Siden kan være et par sekunder om at vise feltet.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/cockpit-admin-ssh-keys.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Cockpit på KerOS 6: kontoen admin under Accounts. Nederst står feltet “Authorized public SSH keys” med knappen “Add key”. (Skærmbillede fra skolens gateway.)"><img src="images/cockpit-admin-ssh-keys.png" class="img-fluid figure-img" alt="Cockpit-webgrænsefladen for gatewayen klk-wifc-091642. Menuen til venstre har Accounts valgt. Til højre vises kontoen admin med grupperne sudo og admin, og nederst overskriften Authorized public SSH keys med knappen Add key."></a></p>
+<figcaption>Cockpit på KerOS 6: kontoen <code>admin</code> under Accounts. Nederst står feltet “Authorized public SSH keys” med knappen “Add key”. (Skærmbillede fra skolens gateway.)</figcaption>
+</figure>
+</div>
+<ol start="4" type="1">
+<li>Indsæt linjen (Ctrl+V) i dialogen <strong>Add public key</strong>, og klik <strong>Add</strong>. Feltet bryder den lange linje på skærmen. Det er kun visningen, ikke et linjeskift i nøglen.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/cockpit-add-public-key.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Dialogen “Add public key” med en offentlig nøgle indsat. Kommentaren gruppe-3 står sidst."><img src="images/cockpit-add-public-key.png" class="img-fluid figure-img" alt="Dialogboksen Add public key i Cockpit. Tekstfeltet indeholder en nøgle, der starter med ssh-ed25519 AAAAC3Nza og slutter med gruppe-3. Under feltet er knapperne Add og Cancel."></a></p>
+<figcaption>Dialogen “Add public key” med en offentlig nøgle indsat. Kommentaren <code>gruppe-3</code> står sidst.</figcaption>
+</figure>
+</div>
+<p>Nøglen står nu på listen under <strong>Authorized public SSH keys</strong>, med kommentaren (<code>gruppe-3</code>) og nøglens fingeraftryk (<code>SHA256:…</code>). Med <strong>Remove</strong> kan den fjernes igen.</p>
+<p>Står der <strong>Limited access</strong> øverst til højre, og kan du ikke tilføje nøglen, så klik på <strong>Limited access</strong>, skriv admin-passwordet, og klik <strong>Authenticate</strong>. Så har du administrativ adgang, ligesom med <code>sudo</code>. <!-- TJEK: om Add key virker for admins egen konto i Limited access. Skærmbillederne er taget med Administrative access 7.12.2026 (klk-wifc-091642, KerOS 6). Nøglen blev ikke gemt (Cancel). --></p>
+<p><strong>4. Log ind med nøglen.</strong></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="PowerShell"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ssh <span class="op">-</span>i <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\.ssh\kerlink_ed25519"</span> admin@klk-wifc-XXXXXX<span class="op">.</span><span class="fu">local</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Første gang spørger SSH, om du stoler på gatewayens fingeraftryk (<em>“Are you sure you want to continue connecting”</em>). Skriv <code>yes</code>. Har du valgt en passphrase, spørger den efter den.</p>
+<p><strong>5. Valgfrit: slip for <code>-i</code> hver gang.</strong> Lav filen <code>config</code> i <code>.ssh</code>-mappen med <code>notepad "$env:USERPROFILE\.ssh\config"</code> (vælg <em>Ja</em> til at oprette den), og skriv:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>C:\Users\&lt;dig&gt;\.ssh\config</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="C:\Users\<dig>\.ssh\config"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Host klk-wifc-XXXXXX</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    HostName klk-wifc-XXXXXX.local</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    User admin</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    IdentityFile ~/.ssh/kerlink_ed25519</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Gem filen uden endelse (Notepad tilføjer gerne <code>.txt</code>: vælg <em>Alle filer</em>). Nu er <code>ssh klk-wifc-XXXXXX</code> nok.</p>
+<p><strong>Hvis det ikke virker</strong></p>
+<ul>
+<li><p><em><code>ssh-keygen</code> eller <code>ssh</code> findes ikke</em> (“is not recognized as the name of a cmdlet”). Tjek, om OpenSSH er installeret:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="PowerShell"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ssh <span class="op">-</span>V                      <span class="co"># fx OpenSSH_for_Windows_9.5p1</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Får du en fejl, så installér <em>OpenSSH Client</em> under <strong>Indstillinger → System → Valgfrie funktioner</strong>, og åbn PowerShell igen.</p></li>
+<li><p><em><code>Saving key … failed: No such file or directory</code></em>. Mappen <code>.ssh</code> i din brugermappe findes ikke endnu. Lav den, og kør <code>ssh-keygen</code> igen:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="PowerShell"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mkdir <span class="op">-</span>Force <span class="st">"</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\.ssh"</span> <span class="op">|</span> <span class="fu">Out-Null</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ul>
+<p>På Linux og macOS er det de samme kommandoer i Terminal, bare med <code>~/.ssh/kerlink_ed25519</code> i stedet for <code>$env:USERPROFILE\.ssh\kerlink_ed25519</code>, og <code>cat</code> i stedet for <code>Get-Content</code>.</p>
 </section>
 </section>
 <section id="tjenester-og-logs" class="level2">
@@ -650,10 +781,10 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 <div class="code-with-filename-file">
 <pre><strong>KerOS 5, som root</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filen er kopieret til gatewayen med: scp &lt;pakke&gt;.ipk root@&lt;ip&gt;:/user/.updates/</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sync</span>          <span class="co"># skriv alt til flash, før vi genstarter</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">kerosd</span> <span class="at">-u</span>     <span class="co"># installér pakkerne i /user/.updates ved næste opstart</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">reboot</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filen er kopieret til gatewayen med: scp &lt;pakke&gt;.ipk root@&lt;ip&gt;:/user/.updates/</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sync</span>          <span class="co"># skriv alt til flash, før vi genstarter</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">kerosd</span> <span class="at">-u</span>     <span class="co"># installér pakkerne i /user/.updates ved næste opstart</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">reboot</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Bagefter står resultatet (<code>OK</code>, <code>PARTIAL</code> eller <code>FAILURE</code>) i <code>/user/.update</code>. Det samme kan gøres fra webgrænsefladen under <strong>Update</strong> eller med en USB-nøgle. Kerlink advarer: <em>“Powering off a gateway during a major upgrade will brick it.”</em></p>
 <p><strong>KerOS 6</strong> bruger <code>apt</code> ligesom Debian og Ubuntu, men pakkerne kommer fra Kerlinks eget pakkearkiv. Pakkerne er almindelige <code>.deb</code>-pakker. Arkivet står i <code>/etc/apt/sources.list.d/keros-deb.list</code>, og standard er kanalen <code>stable</code> (der findes også <code>testing</code>, som kun er til test). Kræver en opdatering genstart (fx en ny kernel), genstarter gatewayen selv bagefter. <code>unattended-upgrades</code> er installeret fra KerOS 6.3, men automatiske opdateringer er slået fra, indtil man selv sætter dem op.</p>
@@ -662,10 +793,10 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 <div class="code-with-filename-file">
 <pre><strong>KerOS 6, som admin</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update                  <span class="co"># hent listen over pakker fra Kerlink</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> list <span class="at">--upgradable</span>            <span class="co"># hvad kan opdateres?</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt dist-upgrade            <span class="co"># opdatér hele systemet (gatewayen kan genstarte bagefter)</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-timers <span class="at">--all</span>      <span class="co"># apt's automatiske kørsler er systemd-timere</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update                  <span class="co"># hent listen over pakker fra Kerlink</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> list <span class="at">--upgradable</span>            <span class="co"># hvad kan opdateres?</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt dist-upgrade            <span class="co"># opdatér hele systemet (gatewayen kan genstarte bagefter)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-timers <span class="at">--all</span>      <span class="co"># apt's automatiske kørsler er systemd-timere</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="sikkerhedsopdateringer-og-support" class="level2">
@@ -689,7 +820,7 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 <div class="code-with-filename-file">
 <pre><strong>KerOS 5, som root</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/keros6 <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/keros6 <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Scriptet sender gatewayens type, EUI, pakker og sikkerhedsindstillinger til Kerlink, får et skræddersyet migreringsscript tilbage og kører det. Det betyder:</p>
 <ul>
@@ -707,7 +838,7 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 <div class="code-with-filename-file">
 <pre><strong>KerOS 6, som admin</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/DowngraderToFw5.12.5 <span class="kw">|</span> <span class="fu">sudo</span> sh   <span class="co"># til 5.12.5</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/DowngraderToFw5.12.5 <span class="kw">|</span> <span class="fu">sudo</span> sh   <span class="co"># til 5.12.5</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>(<code>DowngraderToFw5.11.0</code> giver 5.11.0.) Scriptet skriver <em>“Done.”</em> og starter først selve skiftet i baggrunden 20 sekunder senere. <strong>Luk ikke sessionen</strong>, før gatewayen selv genstarter. Lukker du for tidligt, stopper systemd baggrundsprocessen, og der sker ingenting. Hos læreren tog nedgraderingen 6.6.0 → 5.11.0 ca. 3 minutter.</p>
 <p>Det er læreren, der nedgraderer. I skal ikke gøre det i forløbet.</p>
@@ -894,25 +1025,25 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
 <div class="code-with-filename-file">
 <pre><strong>KerOS 5, som root</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> sw_version /tmp/sys_startup_status.json   <span class="co"># firmwareversion, fx 5.11.0_20240220160321</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/version                               <span class="co"># samme version som tekst</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span>                                       <span class="co"># klk-wifc-XXXXXX</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> /etc/init.d/                                <span class="co"># tjenesternes startscripts</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">monit</span> summary                                  <span class="co"># hvilke tjenester monit overvåger, og om de kører</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> DISABLE_ /etc/default/lorad /etc/default/lorafwd   <span class="co"># "yes" = slået fra</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-20</span> /var/log/lora.log                     <span class="co"># de sidste 20 linjer fra lorad og lorafwd</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> sw_version /tmp/sys_startup_status.json   <span class="co"># firmwareversion, fx 5.11.0_20240220160321</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/version                               <span class="co"># samme version som tekst</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span>                                       <span class="co"># klk-wifc-XXXXXX</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> /etc/init.d/                                <span class="co"># tjenesternes startscripts</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ex">monit</span> summary                                  <span class="co"># hvilke tjenester monit overvåger, og om de kører</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> DISABLE_ /etc/default/lorad /etc/default/lorafwd   <span class="co"># "yes" = slået fra</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-20</span> /var/log/lora.log                     <span class="co"># de sidste 20 linjer fra lorad og lorafwd</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- TJEK: monit summary, ls /etc/init.d og /var/log/lora.log på KerOS 5. (/etc/version nævnes af Kerlinks migreringsside.) -->
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>KerOS 6, som admin</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release                            <span class="co"># VERSION_ID=6.6.0</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-units <span class="at">--type</span><span class="op">=</span>service            <span class="co"># alle tjenester og deres tilstand</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status lorad lorafwd basicstation <span class="at">--no-pager</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> journalctl <span class="at">-u</span> lorad <span class="at">-n</span> 20 <span class="at">--no-pager</span>      <span class="co"># de sidste 20 linjer fra lorad</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tail <span class="at">-20</span> /var/log/station.log             <span class="co"># Basic Station logger her</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release                            <span class="co"># VERSION_ID=6.6.0</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-units <span class="at">--type</span><span class="op">=</span>service            <span class="co"># alle tjenester og deres tilstand</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status lorad lorafwd basicstation <span class="at">--no-pager</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> journalctl <span class="at">-u</span> lorad <span class="at">-n</span> 20 <span class="at">--no-pager</span>      <span class="co"># de sidste 20 linjer fra lorad</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tail <span class="at">-20</span> /var/log/station.log             <span class="co"># Basic Station logger her</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="nyttige-kommandoer-side-om-side" class="level2">
@@ -1463,6 +1594,38 @@ TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
   });
   </script>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
