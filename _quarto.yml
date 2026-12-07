@@ -22,7 +22,7 @@ website:
     contents: auto
     background: gray
   # Kladder (draft: true) bygges, men står ikke i menuen eller i lister. "visible" viser dem.
-  draft-mode: unlinked
+  draft-mode: visible
 
 # Fælles for alle sider og alle formater (HTML og PDF)
 lang: da

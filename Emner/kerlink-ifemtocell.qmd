@@ -1,0 +1,364 @@
+---
+title: "Kerlink iFemtoCell"
+subtitle: "Skolens LoRaWAN-gateway: find den, log ind, nulstil den"
+date: 2026-12-06
+maalpinde: [1, 3, 5, 8]
+draft: true
+---
+
+<!-- IKKE AFPRØVET: eksemplerne er tjekket mod dokumentationen og lærerens afprøvning i demoer/kerlink-gateway/README.md (6.12.2026), men siden er ikke gennemgået trin for trin af læreren. -->
+
+<!--
+TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
+1. Afsnittet "Mærkaten": passer feltnavnene (Board ID, MAC, EUI) med det, der faktisk står på skolens mærkater? Står EUI'en overhovedet på mærkaten, eller kun i databladet?
+2. TJEK: forbindelsen mellem MAC-præfikset 70:76:FF og EUI-præfikset 7276FF (U/L-bit). Kerlink dokumenterer det ikke; slet sætningen, hvis du ikke vil have den.
+3. TJEK: LED'ernes navne og betydning på iFemtoCell (power, status, backhaul). Kun delvis dokumenteret.
+4. Afprøv "Find gatewayen": ping .local fra Windows, Linux og devcontaineren; ip neigh; sudo nmap -sn på skolens net (er nmap tilladt på skolens net?).
+5. TJEK: nødvejen via Wi-Fi på KerOS 6. Kerlinks First steps og Web UI-sider bekræfter en time, SSID klk-wifc-XXXXXX og https://192.168.120.1 (læst 7.12.2026), men ikke om adgangspunktet giver DHCP. README trin 3 er ikke afprøvet.
+6. TJEK: kommandoen til at aflæse EUI på KerOS 5 (/tmp/board_info.json, feltnavn).
+7. Afprøv grep EUI64 /run/boardinfo.env på KerOS 6.
+8. TJEK: virker "reboot factory-reset" også på KerOS 5, eller kun på KerOS 6?
+9. TJEK: (KerOS 6-sekvensen er bekræftet af Kerlinks Firmware management-side 7.12.2026.) KerOS 5-wikiens knapsekvens (sluk, hold WPS, tænd) mod den afprøvede (hold WPS, tryk Reset, slip WPS, tryk WPS inden 10 s). Virker begge på KerOS 5?
+10. TJEK: ping til *.local fra Windows (kræver nyere Windows 10/11).
+11. BILLEDE: mærkaten på bagsiden (sløret MAC er ikke nødvendig, men overvej det).
+12. BILLEDE: forsiden med LED'erne, gerne tændt.
+13. BILLEDE: stik og knapper (strøm, Ethernet, WPS, Reset).
+14. BILLEDE: Cockpit-loginskærmen på KerOS 6.
+15. Tjek links til lorawan.qmd, lorawan-gateways.qmd, keros.qmd, lorawan-noegler.qmd og ../Opgaver/LoRaWAN_gateway_0_KerOS6.qmd, når de findes.
+16. Fjern IKKE AFPRØVET, denne tjekliste og alle TJEK/BILLEDE-kommentarer.
+-->
+
+Skolens LoRaWAN-gateway er en lille hvid boks fra det franske firma Kerlink. Den tager imod radiopakker fra jeres LoRaWAN-noder og sender dem videre over internettet til The Things Network (TTN). Indeni kører en embedded Linux, så I kan logge ind på den med SSH ligesom på en Raspberry Pi. Før I kan bruge den i opgaverne, skal I kunne finde den på netværket, logge ind og vide, hvordan den sættes tilbage til fabrikstilstand, hvis noget går galt.
+
+## Formål
+
+- Du kan forklare, hvad en Kerlink Wirnet iFemtoCell er, og hvilken rolle den har i et LoRaWAN-net.
+- Du kan aflæse board ID, MAC-adresse og EUI på mærkaten og regne gatewayens hostname ud.
+- Du kan finde gatewayens IP-adresse på netværket på flere måder.
+- Du kan logge ind på webgrænsefladen og med SSH, og du ved, hvad der er forskelligt på KerOS 5 og KerOS 6.
+- Du kan aflæse gatewayens EUI på gatewayen selv.
+- Du kan fabriksnulstille gatewayen og forklare, hvad nulstillingen gør.
+- Du kan forklare, hvorfor et password, der kan regnes ud fra en mærkat, er dårlig sikkerhed.
+
+## Målpinde
+
+Siden arbejder med målpind 1, 3, 5 og 8 (se [Læringsmål](../laeringsmaal.qmd)).
+
+## Forudsætninger
+
+- Du ved, hvad LoRaWAN og en gateway er (se [LoRaWAN](lorawan.qmd) og [LoRaWAN-gateways](lorawan-gateways.qmd)).
+- Du kan bruge en terminal og `ssh` fra din PC.
+- Du har fået **gatewayens datablad** af underviseren (se nedenfor).
+- Du er på samme netværk som gatewayen (skolens LoRaWAN-net eller et kabel direkte til en switch, som underviseren anviser).
+
+## Hvad er boksen?
+
+**Wirnet iFemtoCell** er Kerlinks mindste indendørs-gateway. Den er beregnet til at stå på en hylde eller hænge på en væg inde i en bygning.
+
+| | |
+|---|---|
+| Type | Indendørs LoRaWAN-gateway |
+| Radio | Semtech SX1301: 8 LoRa-kanaler med alle spreading factors, plus én hurtig LoRa-kanal og én FSK-kanal |
+| Frekvensbånd | Vores version er 868 MHz (EU868, 863-873 MHz). Der findes også 915- og 923-versioner til andre lande |
+| Forbindelse til internettet ([backhaul]{lang="en"}) | Ethernet eller Wi-Fi (og mobilnet med en USB-dongle) |
+| Styresystem | **KerOS**, Kerlinks egen embedded Linux |
+| Antenne | LoRa-antenne udvendigt, Wi-Fi-antenne indbygget |
+
+"8 kanaler" betyder, at gatewayen kan lytte på 8 frekvenser og modtage pakker på dem samtidig. En billig enkeltkanals-gateway kan kun én ad gangen og misser derfor de fleste pakker.
+
+**KerOS** findes i to hovedversioner, som opfører sig ret forskelligt: KerOS 5 (ældre, med sysVinit og `.ipk`-pakker) og KerOS 6 (nyere, med `systemd`, `apt` og webgrænsefladen Cockpit). Forskellene er beskrevet på siden [KerOS](keros.qmd). På denne side står kun det, du skal bruge for at komme i gang.
+
+### Gatewayens datablad
+
+Underviseren har et ark for hver gateway, **databladet**. Det er ikke Kerlinks datablad, men skolens eget. Det indeholder:
+
+| Felt | Eksempel |
+|---|---|
+| Hostname | `klk-wifc-091642` |
+| IP-adresse (fra DHCP, kan ændre sig) | `192.168.0.36` |
+| Gateway EUI | `7276FF0039091642` |
+| Gateway ID i TTN | `tec-kerlink-091642` |
+| KerOS-version | 5.11 eller 6.6 |
+| Login (brugernavn og password) | står kun på arket |
+
+Passwords står ikke på denne side. Dem får du på databladet af underviseren.
+
+## Mærkaten
+
+På bagsiden af gatewayen sidder en mærkat med gatewayens id'er. De vigtigste er:
+
+- **Board ID**: printkortets id, fx `BEi091642`. De **6 sidste tegn** bruges i hostname (og på KerOS 5 også i root-passwordet, se [Sikkerhed](#sikkerhed)).
+- **MAC-adresse**: Ethernet-portens adresse, fx `70:76:FF:02:30:76`. De første tre bytes, `70:76:FF`, er Kerlinks producent-præfiks (OUI). Wi-Fi-chippen har sin egen MAC-adresse med et andet præfiks.
+- **Serienummer / EUI**: gatewayens **EUI** (Extended Unique Identifier) er 8 bytes, skrevet som 16 hex-tegn. Den er `7276FF00` efterfulgt af serienummeret, fx `7276FF00` + `39091642` = `7276FF0039091642`. Det er den, TTN kender gatewayen på.
+
+<!-- TJEK: Står EUI'en på skolens mærkater, eller kun serienummeret? Tilpas teksten. -->
+
+Hostname regnes ud sådan:
+
+```
+klk-wifc-  +  6 sidste tegn af board ID
+klk-wifc-  +  091642                     =  klk-wifc-091642
+```
+
+Bemærk, at EUI'ens `7276FF` næsten er Kerlinks MAC-præfiks `7076FF`. Forskellen er én bit i første byte (`0x70` → `0x72`), den bit, der markerer en lokalt tildelt adresse.
+<!-- TJEK: Kerlink dokumenterer ikke, hvordan EUI-præfikset er valgt. Det passer med U/L-bitten i IEEE's EUI-64, men er vores egen tolkning. -->
+
+Hold styr på forskellen mellem de tre id'er, der ligner hinanden:
+
+| Id | Eksempel | Hvem bruger det |
+|---|---|---|
+| Hostname | `klk-wifc-091642` | Dig, når du skal finde gatewayen på netværket |
+| Gateway EUI | `7276FF0039091642` | TTN og gatewayens software (LoRaWAN) |
+| Gateway ID | `tec-kerlink-091642` | Kun TTN Console. Valgt af underviseren ved registreringen |
+
+Alle tre er offentlige id'er. De må gerne stå i en rapport. Se [LoRaWAN-nøgler](lorawan-noegler.qmd) for, hvilke værdier der er hemmelige.
+
+::: {.billede-mangler}
+Mærkaten på bagsiden af en iFemtoCell, hvor board ID, MAC-adresse og serienummer/EUI er markeret med pile.
+:::
+
+## LED'er, knapper og stik
+
+<!-- TJEK: LED'ernes navne og betydning. Kerlink beskriver kun backhaul-LED'ens farver for Basic Station og den røde/grønne LED under migrering (lærerens README). -->
+
+| LED | Betydning (det, vi har set) |
+|---|---|
+| Power (grøn) | Lyser fast, når gatewayen er startet |
+| Status (rød) | Blinker under opgradering/migrering |
+| Backhaul | Med LoRa Basics Station: grøn = forbundet til netværksserveren (TTN), rød = ikke forbundet endnu, eller forbindelsen er tabt |
+| Alle | Blinker hurtigt, når gatewayen går i fabriksnulstilling |
+
+Knapper og stik:
+
+- **WPS-knappen** bruges til fabriksnulstilling (se nedenfor). Navnet kommer fra Wi-Fi Protected Setup, men på denne gateway er det den knap, du bruger til at nulstille.
+- **Reset-knappen** genstarter gatewayen. På KerOS 5 indgår den i nulstillingen.
+- **Ethernet** (RJ45) til det kablede netværk.
+- **Strøm** fra den medfølgende strømforsyning.
+- **USB** til fx en mobilnet-dongle. Vi bruger den ikke.
+
+::: {.billede-mangler}
+Forsiden af gatewayen med LED'erne tændt, med navn på hver LED.
+:::
+
+::: {.billede-mangler}
+Stik og knapper på gatewayen (strøm, Ethernet, USB, WPS og Reset), med navn på hver.
+:::
+
+## Find gatewayen på netværket {#find-gatewayen}
+
+Gatewayen får sin IP-adresse fra netværkets DHCP-server. Adressen kan ændre sig, fx efter en genstart eller fabriksnulstilling. Prøv metoderne i denne rækkefølge.
+
+**1. Hostname med mDNS.** Gatewayen annoncerer sig selv som `<hostname>.local` (mDNS, multicast DNS). Det virker på samme lokale net uden DNS-server:
+
+```{.bash}
+ping klk-wifc-091642.local
+```
+
+Virker det, kan du bruge navnet i stedet for IP-adressen i alle kommandoer herunder. På Linux kræver det Avahi (`avahi-daemon` og `libnss-mdns`). macOS og nyere Windows kan det selv. Inde i en devcontainer virker `.local` sjældent.
+<!-- TJEK: ping til *.local fra skolens Windows-PC'er. -->
+
+**2. Routerens DHCP-liste.** Har du adgang til routeren (fx hjemme eller på et testnet), så log ind og find listen over DHCP-klienter. Kig efter hostname `klk-wifc-…` eller en MAC-adresse, der starter med `70:76:FF`.
+
+**3. ARP-tabellen på din egen PC.** Din PC husker MAC-adressen på de maskiner, den har talt med for nylig:
+
+```{.bash}
+ip neigh | grep -i 70:76:ff
+```
+
+`-i` gør søgningen ufølsom for store og små bogstaver. Står gatewayen ikke i tabellen, har din PC ikke talt med den endnu. Så prøv metode 4 først og kør kommandoen igen.
+
+**4. Skan nettet med nmap.** `nmap -sn` finder de maskiner, der svarer, uden at skanne porte. Køres den med `sudo` på et lokalt net, bruger nmap ARP og viser også MAC-adresse og producent:
+
+```{.bash}
+sudo nmap -sn 192.168.0.0/24
+```
+
+Ret `192.168.0.0/24` til dit eget net (se din egen adresse med `ip addr`). Kig efter en linje med `Kerlink` eller `70:76:FF`.
+
+::: {.callout-warning}
+Skan kun det net, du har fået lov til at skanne. På skolens net er det det LoRaWAN-net, underviseren anviser.
+:::
+
+**5. Nødvej: gatewayens eget Wi-Fi.** I den første time efter opstart sender gatewayen sit eget Wi-Fi-net med navnet `klk-wifc-XXXXXX` (samme som hostname). Passphrasen står i databladet. På KerOS 6 når du så webgrænsefladen på <https://192.168.120.1>. Adgangspunktet giver kun adgang til selve gatewayen, ikke til internettet. Efter en time slukker adgangspunktet; genstart gatewayen, hvis du har brug for det igen.
+<!-- En time, SSID og 192.168.120.1 står i Kerlinks First steps og Web UI (læst 7.12.2026). Kerlink skriver, at passphrasen er Ethernet-MAC'en med store bogstaver uden mellemrum; den er flyttet til databladet efter lærerens regel om passwords. TJEK: om adgangspunktet giver DHCP på KerOS 6. På KerOS 5 skriver Kerlink, at det ikke har en DHCP-server. -->
+
+## Log ind
+
+Hvordan du logger ind, afhænger af KerOS-versionen. Den står på databladet.
+
+| | KerOS 5 | KerOS 6 |
+|---|---|---|
+| Web | "Configuration Panel" på `http://<ip>/`, bruger `admin` | Cockpit på `https://<ip>/`, bruger `admin` |
+| SSH | Bruger `root` med password | Bruger `admin` **kun med SSH-nøgle**. Brug `sudo` til administration |
+| `root` | Må logge ind med SSH | Kun web og seriel konsol. Ikke SSH |
+
+På KerOS 6 bruger webgrænsefladen et **selvsigneret certifikat**. Browseren advarer derfor første gang. På skolens lukkede net er det forventet; acceptér advarslen for netop denne adresse.
+
+::: {.billede-mangler}
+Cockpit-loginskærmen på KerOS 6 (`https://klk-wifc-XXXXXX.local`), inkl. browserens certifikatadvarsel.
+:::
+
+### KerOS 5
+
+```{.bash}
+ssh root@klk-wifc-091642.local     # password: se databladet
+```
+
+### KerOS 6
+
+SSH med password er slået fra. Du skal først lægge din **offentlige** nøgle på gatewayen via webgrænsefladen:
+
+1. Lav et nøglepar på din PC (hvis du ikke har et):
+
+   ```{.bash}
+   ssh-keygen -t ed25519 -f ~/.ssh/kerlink_ed25519
+   ```
+
+2. Log ind på Cockpit som `admin` med passwordet fra databladet.
+3. Gå til **Accounts** → `admin` → *Authorized public SSH keys* → **Add key**, og indsæt indholdet af `~/.ssh/kerlink_ed25519.pub`.
+4. Log ind:
+
+   ```{.bash}
+   ssh -i ~/.ssh/kerlink_ed25519 admin@klk-wifc-091642.local
+   ```
+
+Den præcise fremgangsmåde står i opgaven [LoRaWAN-gateway 0: KerOS 6](../Opgaver/LoRaWAN_gateway_0_KerOS6.qmd), og forskellene på brugere og rettigheder på [KerOS](keros.qmd).
+
+## Aflæs EUI på gatewayen
+
+Tjek, at EUI'en på mærkaten og databladet passer med det, gatewayen selv mener. På KerOS 6:
+
+```{.bash}
+grep EUI64 /run/boardinfo.env
+```
+
+På KerOS 5 står gatewayens oplysninger i `/tmp/board_info.json`:
+
+```{.bash}
+cat /tmp/board_info.json
+```
+<!-- TJEK: feltnavnet for EUI i /tmp/board_info.json på KerOS 5, så kommandoen kan blive en grep. -->
+
+EUI'en skal være den samme i alle tre: mærkaten, gatewayen og gatewayens side i TTN Console. Er den ikke det, kan TTN ikke kende gatewayens pakker.
+
+## Sikkerhed: et password man kan læse på mærkaten {#sikkerhed}
+
+På KerOS 5 er standard-passwordet for `root` et fast præfiks, som er det samme på alle Kerlink-gateways, efterfulgt af **de 6 sidste tegn af board ID'et**. Det står i Kerlinks offentlige dokumentation. Det betyder:
+
+- Alle, der kan se mærkaten (eller hostname på netværket, som indeholder de samme 6 tegn!), kan regne root-passwordet ud.
+- Hostname bliver annonceret med mDNS til alle på nettet. Så skal man ikke engang se boksen.
+- `root` har fuld kontrol over gatewayen. En angriber kan ændre, hvor pakkerne sendes hen, eller bruge boksen som springbræt ind i netværket.
+
+Det er et eksempel på et **forudsigeligt standard-password**, en af de mest almindelige sikkerhedsfejl i IoT-udstyr. Kerlink har rettet det i flere trin:
+
+- KerOS 6 tillader ikke password-login som `root` over SSH. `admin` skal bruge en SSH-nøgle.
+- På KerOS 6 er `admin`-passwordet tomt fra fabrikken (på gateways produceret før KerOS 6.4) og **skal** sættes ved første login. Gateways produceret med KerOS 6.4 eller senere har i stedet et unikt fabrikspassword fra Kerlink.
+- Passwordet skal opfylde en password-politik (`pam_pwquality`). Fx afvises et password, der indeholder brugernavnet.
+
+Best practice for den slags udstyr er: skift standard-passwords med det samme, brug nøgler i stedet for passwords til SSH, og hold styresystemet opdateret (målpind 8). Til undervisningen bruger vi kendte passwords, så underviseren kan nulstille gatewayen mellem holdene. På et rigtigt firmanetværk ville det ikke være acceptabelt.
+
+## Fabriksnulstilling
+
+En **fabriksnulstilling** ([factory reset]{lang="en"}) sletter alt, hvad der er ændret på gatewayen: passwords, SSH-nøgler, LoRa-opsætning og filer. Det er sådan, underviseren gør en gateway klar igen efter et hold.
+
+::: {.callout-important}
+Fabriksnulstil kun, når underviseren beder dig om det. Gatewayen skal bagefter sættes op igen, og andre kan være afhængige af den.
+:::
+
+### Med WPS-knappen på KerOS 6
+
+1. Sluk gatewayen (træk strømstikket).
+2. Hold **WPS**-knappen inde.
+3. Sæt strømmen i igen, og bliv ved med at holde knappen. Vent et par sekunder, til LED'erne blinker hurtigt.
+4. Slip knappen, og tryk på den **én gang** til.
+5. Vent. Gatewayen genstarter og er tilbage på netværket efter nogle minutter.
+
+### Med WPS-knappen på KerOS 5
+
+1. Hold **WPS**-knappen inde.
+2. Tryk kort (ca. 1 sekund) på **Reset**.
+3. Slip WPS.
+4. Tryk på WPS igen inden for 10 sekunder.
+
+<!-- TJEK: Kerlinks KerOS 5-wiki (Recovery mode & backup features) beskriver samme sekvens som KerOS 6 (sluk, hold WPS, tænd, slip og tryk én gang, ca. 2 minutter). Sekvensen ovenfor er den, læreren har afprøvet på 5.11. -->
+
+### Fra kommandolinjen (KerOS 6)
+
+```{.bash}
+sudo reboot factory-reset
+```
+
+<!-- TJEK: Virker "reboot factory-reset" også som root på KerOS 5? -->
+
+### Hvad nulstillingen gør
+
+- Gatewayen geninstallerer den **senest installerede version** af KerOS (Kerlink: den seneste, der er installeret med fabriksmetoden). En gateway på KerOS 6.6 forbliver på 6.6, og en på 5.11 forbliver på 5.11. Nulstillingen er altså ikke en nedgradering.
+- Alle ændringer er væk: passwords, SSH-nøgler på `admin`, filer i `/etc` og `/var/lib`, LoRa-opsætning.
+- **KerOS 5**: standard-passwords for `admin` og `root` virker igen.
+- **KerOS 6**: `admin`-passwordet er **tomt** (på gateways, der er produceret med KerOS 6.4 eller senere, er det i stedet fabrikspasswordet fra Kerlink), og du bliver tvunget til at vælge et nyt ved første login. Det skal gøres **inden for en time** efter opstart. Ellers lukker webgrænsefladen ("This service has been deactivated for security reason") indtil næste genstart.
+- Gatewayen får en ny SSH-hostnøgle. Din PC vil derfor advare næste gang du logger ind (se [Typiske fejl](#typiske-fejl)).
+
+::: {.callout-warning}
+**Sluk aldrig gatewayen under en opgradering** (fx fra KerOS 5 til 6). Kerlink skriver: *"DO NOT UNPOWER your gateway during the installation."* Vent, til den grønne LED lyser fast, og webgrænsefladen svarer igen. En afbrudt opgradering kan efterlade gatewayen, så den ikke kan starte.
+:::
+
+## Eksempel: fra mærkat til login
+
+Gatewayen `klk-wifc-091642` på KerOS 6, set fra en Linux-PC på samme net.
+
+```{.bash}
+# 1. Hostname fra board ID BEi091642 -> klk-wifc-091642
+ping -c 3 klk-wifc-091642.local
+
+# 2. Virker .local ikke: find IP-adressen via MAC-præfikset
+sudo nmap -sn 192.168.0.0/24
+ip neigh | grep -i 70:76:ff
+# 192.168.0.36 dev eth0 lladdr 70:76:ff:02:30:76 REACHABLE
+
+# 3. Log ind (nøglen er lagt på i Cockpit under Accounts -> admin)
+ssh -i ~/.ssh/kerlink_ed25519 admin@192.168.0.36
+
+# 4. På gatewayen: version og EUI
+cat /etc/os-release
+grep EUI64 /run/boardinfo.env
+```
+
+Sammenlign EUI'en fra trin 4 med mærkaten og databladet.
+
+## Øvelser
+
+1. **Mærkaten.** Find board ID, MAC-adresse og EUI på jeres gateways mærkat. Regn hostname ud. Skriv de tre værdier og hostname ned, og sammenlign med databladet.
+2. **Find gatewayen.** Find gatewayens IP-adresse med mindst to af metoderne fra [Find gatewayen på netværket](#find-gatewayen). Notér, hvilke metoder der virkede, og hvilke der ikke gjorde, og giv et bud på hvorfor.
+3. **Log ind.** Log ind på webgrænsefladen og med SSH, som beskrevet for jeres KerOS-version. Aflæs EUI'en på gatewayen, og vis, at den passer med mærkaten og gatewayens side i TTN Console.
+4. **Sikkerhed.** Forklar med egne ord, hvorfor KerOS 5's standard-password for `root` er dårlig sikkerhed. Beskriv to ting, Kerlink har ændret i KerOS 6, og hvad de beskytter mod. Hvad ville du gøre med gatewayen, hvis den skulle sættes op i et rigtigt firma? (5-10 linjer.)
+5. *Ekstra (kun sammen med underviseren):* Fabriksnulstil gatewayen. Notér, hvordan LED'erne opfører sig, hvor lang tid det tager, før den svarer på netværket igen, og om den har fået samme IP-adresse. Log ind og sæt et nyt `admin`-password. Hvad sker der, når du logger ind med SSH igen?
+
+## Typiske fejl
+
+- **`.local` virker ikke.** mDNS virker kun på samme lokale net og ikke gennem VPN eller fra en devcontainer. Brug `ip neigh` eller `nmap` i stedet.
+- **Gatewayen står ikke i `ip neigh`.** Din PC har ikke talt med den endnu. Kør `nmap -sn` eller ping hele nettet først.
+- **Forveksling af id'er.** MAC-adressen (`70:76:FF:…`), EUI'en (`7276FF00…`) og Gateway ID'et i TTN (`tec-kerlink-…`) er tre forskellige ting. TTN skal have EUI'en.
+- **`http` i stedet for `https`.** KerOS 6 bruger `https://`. KerOS 5 bruger `http://`.
+- **`Permission denied (publickey)` på KerOS 6.** Password-login over SSH er slået fra. Læg din offentlige nøgle på `admin` i Cockpit, og brug `ssh admin@…`, ikke `root@…`.
+- **`WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`** efter en fabriksnulstilling. Gatewayen har fået en ny hostnøgle. Fjern den gamle med `ssh-keygen -R <ip-eller-hostname>` og log ind igen.
+- **"This service has been deactivated for security reason".** Der blev ikke sat et password inden for en time efter opstart. Genstart gatewayen, og log ind med det samme.
+- **"There were too many logins for 'admin'".** Cockpit tillader kun et begrænset antal samtidige logins for samme bruger. Log ud i de andre faner, eller vent et par minutter.
+- **Nyt password bliver afvist.** KerOS 6 kræver et stærkt password, der fx ikke indeholder brugernavnet.
+- **Store og små bogstaver.** Board ID og passwords skelner mellem store og små bogstaver.
+
+## Læs videre
+
+### The Things Network: Kerlink Wirnet iFemtoCell
+
+<https://thethingsnetwork.org/docs/gateways/kerlink/ifemtocell> giver en kort opsætning: strøm, Ethernet eller Wi-Fi-adgangspunktet den første time, og login.
+
+Pas på: Siden er markeret som forældet. Den hører til TTN V2, som er lukket, og den beskriver KerOS 5 (login som `root` med password over SSH). På KerOS 6 virker det ikke: der logger du ind som `admin` med SSH-nøgle. Brug den kun til at forstå hostname og Wi-Fi-adgangspunktet.
+
+## Kilder
+
+- Kerlink KerOS 6: [First steps](https://keros.docs.kerlink.com/getting-started/first-steps), [Web UI](https://keros.docs.kerlink.com/system/webui), [SSH connection](https://keros.docs.kerlink.com/system/login), [Firmware management](https://keros.docs.kerlink.com/system/firmware), [Migration from KerOS 5.x](https://keros.docs.kerlink.com/getting-started/migration), [Password management during migration](https://keros.docs.kerlink.com/getting-started/migration-password)
+- Kerlink KerOS 5 (Wirnet productline wiki): [Connection credentials](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:systeme_mana:connection_credentials), [Recovery mode & backup features](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:systeme_mana:features), [iFemtoCell hardware architecture](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:ifemtocell:hardware_arch_ifemto), [iFemtoCell product information](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:ifemtocell:product_info_ifemto), [Connect to the gateway](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:ifemtocell:connect_ifemto), [Basic Station forwarder](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:lora:basic_station_forwarder) (LED'er)
+- The Things Network: [Kerlink Wirnet iFemtoCell](https://thethingsnetwork.org/docs/gateways/kerlink/ifemtocell) (V2, forældet)
+- Nmap: [Host Discovery](https://nmap.org/book/man-host-discovery.html) (`-sn`, ARP på lokalt net)
+- MAC-præfiks 70:76:FF: [maclookup.app](https://maclookup.app/macaddress/7076FF)
+- Underviserens afprøvning af gatewayen `klk-wifc-091642`, 6.12.2026 (demoer/kerlink-gateway)

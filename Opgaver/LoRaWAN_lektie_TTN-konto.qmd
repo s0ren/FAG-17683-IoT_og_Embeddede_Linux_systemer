@@ -1,0 +1,33 @@
+---
+title: "LoRaWAN: Lektie, opret en TTN-konto"
+subtitle: "Gøres hjemme, før LoRaWAN-forløbet starter"
+date: 2026-12-06
+draft: true
+maalpinde: [7]
+---
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/ttn-konto.md. Læreren har valgt at have den begge steder: ret begge. -->
+
+I skal bruge en konto på The Things Network (TTN) i LoRaWAN-forløbet. TTN er det netværk, jeres node sender data igennem (se [Intro til LoRaWAN](../Emner/lorawan.qmd)). Gør det hjemme, før forløbet starter.
+
+## Trin
+
+1. Gå til <https://www.thethingsnetwork.org/>, og vælg **Sign up**.
+2. Vælg et **brugernavn** (user ID). Kun små bogstaver, tal og bindestreg. Vælg noget, I kan huske, og som ikke er hele jeres navn, fx `tec-<fornavn>-<tal>`.
+3. Brug en e-mail, I selv læser, og **bekræft den** via mailen fra TTN. Uden bekræftet e-mail virker kontoen ikke fuldt ud.
+4. Log ind på konsollen: <https://eu1.cloud.thethings.network/console> (vælg *Europe 1*, hvis I bliver spurgt).
+5. Send jeres **brugernavn** til underviseren (som aftalt, fx på itslearning). Send aldrig jeres password.
+
+## Hvad sker der så?
+
+Underviseren melder jer ind i skolens TTN-organisation **`tec-iot`** og giver jer adgang til jeres gruppes gateway. I forløbet opretter I gruppens applikation i `tec-iot` (ikke på jeres egen konto):
+
+Console → **Applications** → **+ Create application** → *Owner*: **`tec-iot`** → Application ID: `tec-<hold>-gruppe-<nr>`.
+
+**Hvorfor i organisationen?** Skolens noder og gateways har faste id'er (EUI'er), som kun kan være registreret ét sted på TTN. Ligger de på jeres egen konto, kan næste hold ikke bruge udstyret. Når de ligger i `tec-iot`, kan underviseren rydde op efter forløbet.
+
+## Efter forløbet
+
+Underviseren fjerner jer fra `tec-iot`. Jeres egen TTN-konto beholder I og kan bruge til egne projekter.
+
+Næste skridt: [LoRaWAN-opgave 00: Jeres node på TTN](LoRaWAN_00_node.qmd).

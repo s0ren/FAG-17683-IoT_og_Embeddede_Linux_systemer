@@ -1,0 +1,219 @@
+---
+title: "Projekt: Serverrumsovervågning med LoRaWAN"
+subtitle: "Sensor, LoRaWAN, TTN, egen backend og alarm-downlink på én dag"
+date: 2026-12-06
+draft: true
+maalpinde: [7, 8]
+format: {html: default, typst: default}
+---
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/README.md. Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: Trin 2c og 4 taler om "den fælles applikation" og en API-nøgle fra underviseren, mens LoRaWAN-opgave 00 lader hver gruppe oprette sin egen applikation i tec-iot. Skal projektet bruge gruppens applikation fra opgave 00? Så kan 2c erstattes af et link, og API-nøglen laves af gruppen (Integrations → MQTT). -->
+<!-- TJEK: Downlink-alarmen gennem de nye gateways (UDP og Basic Station) er ikke afprøvet (underviser/uafproevet.md). -->
+
+I dag bygger I en IoT-løsning, der overvåger temperaturen i et serverrum. Jeres node måler temperaturen og sender den trådløst via **LoRaWAN** til **The Things Network (TTN)**. Derfra henter jeres egen backend data, gemmer dem og sender en alarm tilbage til noden, når det bliver for varmt.
+
+```
+[The Things Uno + DS1820] ~~LoRa~~> [Gateway] --> [TTN] --MQTT--> [Jeres backend] --> database
+            ^                                                            |
+            +------------------------- downlink (alarm) -----------------+
+```
+
+Baggrund: [Intro til LoRaWAN](../Emner/lorawan.qmd) og [LoRaWAN-nøgler og id'er](../Emner/lorawan-noegler.qmd).
+
+## Formål
+
+Når dagen er slut, har jeres gruppe:
+
+1. En node, der sender temperaturen via LoRaWAN
+2. En payload formatter i TTN, der laver bytes om til °C
+3. En backend, der modtager data via MQTT og gemmer dem i en database
+4. En alarm: Når temperaturen overstiger en grænse, sender backenden en downlink, og LED'en på noden tænder
+
+## Det skal I bruge
+
+- The Things Uno (LoRaWAN-board) og USB-kabel
+- DS1820 temperatursensor og en 4,7 kΩ modstand
+- Breadboard og ledninger
+- En TTN-konto (oprettet som [lektie](LoRaWAN_lektie_TTN-konto.qmd)) på <https://eu1.cloud.thethings.network>
+- VS Code med **PlatformIO** og startkoden `firmware/` fra underviseren. Bibliotekerne hentes automatisk ved første build.
+- Et udviklingsmiljø til backend i valgfrit sprog, fx C# eller Python
+
+## Trin 1: LoRaWAN-begreber og airtime (lektion 1)
+
+Underviseren gennemgår arkitekturen og viser en live-demo. Besvar derefter i gruppen:
+
+- Hvad er forskellen på en **gateway**, en **network server** og en **application server**?
+- Hvad betyder **spreading factor (SF)** for rækkevidde og airtime?
+- TTN's fair use policy tillader ca. **30 sekunders airtime** og **10 downlinks** pr. node pr. døgn. En besked med 2 bytes på SF7 tager ca. 50 ms. **Hvor ofte må jeres node sende?**
+
+## Trin 2: Sensor og join (lektion 2)
+
+### 2a. Tilslut sensoren
+
+| DS1820-ben | The Things Uno |
+|---|---|
+| GND | GND |
+| DQ (data) | D2 |
+| VDD | 5V |
+
+Sæt **4,7 kΩ-modstanden mellem DQ og 5V** (pull-up). Uden den virker sensoren ikke.
+
+![Tilslutning af DS1820 til The Things Uno](images/lorawan-tilslutning-ds1820.png){fig-alt="Breadboard-diagram: En Arduino Leonardo (står for The Things Uno) med 5V og GND ført ud på breadboardets røde og blå strømskinner. En DS18B20-temperatursensor er forbundet til GND, 5V og D2, og en modstand sidder mellem sensorens datapin og 5V."}
+
+I diagrammet går 5V og GND ud på breadboardets strømskinner (rød = 5V, blå = GND). Derfra går korte ledninger til sensoren og modstanden.
+
+::: {.callout-note}
+Fritzing har ingen The Things Uno, så diagrammet viser en **Arduino Leonardo** i stedet. Den har samme stikben. Sensoren er tegnet som en **DS18B20**, som har samme benrækkefølge som DS1820.
+:::
+
+::: {.callout-warning}
+Tjek benforbindelserne i databladet for jeres sensor. Hvis I vender den forkert, bliver den meget varm.
+:::
+
+### 2b. Åbn startkoden i PlatformIO
+
+1. Åbn mappen `firmware/` i VS Code med **File → Open Folder**. PlatformIO genkender projektet ud fra `platformio.ini`.
+2. Kopiér `include/secrets.h.example` til `include/secrets.h`. Indtil videre skal den bare indeholde nullerne, for I har ikke fået en AppKey endnu.
+3. Klik **Upload** (pilen → i den blå statuslinje nederst). Ved første upload hentes værktøjer og biblioteker, og det tager et par minutter.
+4. Klik derefter **Monitor** (stikket 🔌) **inden for 10 sekunder**. Skriv **DevEUI** ned fra outputtet.
+
+Brug **Upload** og **Monitor** hver for sig, ikke "Upload and Monitor". Boardet genstarter efter upload og dukker op på en ny port, og så kan monitoren hænge på den gamle.
+
+I monitoren ser I nu `Join not accepted`. Det er forventet, fordi enheden ikke er oprettet i TTN endnu.
+
+### 2c. Opret jeres enhed i TTN
+
+I den fælles applikation, som underviseren har givet jer adgang til:
+
+1. Vælg **Register end device** og derefter **Enter end device specifics manually**.
+2. Frequency plan: **Europe 863-870 MHz (SF9 for RX2 - recommended)**
+3. LoRaWAN version: **1.0.2**, Regional Parameters: **RP001 rev B**
+4. JoinEUI: `0000000000000000`
+5. DevEUI: det, I skrev ned fra monitoren
+6. AppKey: tryk **Generate**
+7. End device ID: fx `gruppe-3-node`
+
+Kopiér AppKey ind i `include/secrets.h`. Upload igen, og følg med i monitoren og TTN-konsollen, om join lykkes. I monitoren skal der stå `Join accepted`.
+
+::: {.callout-warning}
+**Sikkerhed:** AppKey er en hemmelighed. Derfor ligger den i `secrets.h`, som står i `.gitignore` og ikke kommer med i Git. Bemærk, at TTN-biblioteket også skriver AppKey ud i monitoren. Vis ikke det vindue på storskærm.
+:::
+
+**Klar til næste trin, når:** TTN-konsollen viser, at jeres enhed har joinet.
+
+## Trin 3: Payload og payload formatter (lektion 3)
+
+LoRaWAN-beskeder skal være små, så I sender bytes og ikke JSON eller tekst.
+
+Firmwaren sender temperaturen som et **int16** ganget med 100, i rækkefølgen mest betydende byte først (big-endian):
+
+| Temperatur | Heltal | Bytes (hex) |
+|---|---|---|
+| 23,50 °C | 2350 | `09 2E` |
+| -5,00 °C | -500 | `FE 0C` |
+
+**Opgave:** Skriv en **payload formatter** i TTN under *Payload formatters → Uplink → Custom JavaScript formatter*, som omsætter bytes til:
+
+```json
+{ "temperature": 23.5 }
+```
+
+Tip: Funktionen hedder `decodeUplink(input)`, og bytes ligger i `input.bytes`. Husk negative temperaturer. Brug *Test*-funktionen i konsollen med eksemplerne fra tabellen.
+
+**Klar til næste trin, når:** Live data i TTN viser temperaturen i °C.
+
+## Trin 4: Backend, modtag og gem data (lektion 4)
+
+Skriv et program i valgfrit sprog, der forbinder til TTN via MQTT:
+
+| | |
+|---|---|
+| Server | `eu1.cloud.thethings.network`, port **8883** (TLS) |
+| Brugernavn | `<app-id>@ttn` |
+| Adgangskode | API-nøgle (fås af underviseren) |
+| Abonnér på | `v3/<app-id>@ttn/devices/<jeres-device-id>/up` |
+
+Forslag til biblioteker: **MQTTnet** til C# eller **paho-mqtt** til Python.
+
+Beskederne er JSON. Find disse felter:
+
+- `end_device_ids.device_id`: hvilken enhed beskeden kommer fra
+- `received_at`: tidspunkt
+- `uplink_message.decoded_payload.temperature`: temperaturen fra jeres formatter
+- `uplink_message.rx_metadata`: én post pr. gateway, der hørte beskeden, med `rssi` og `snr`
+
+Gem som minimum tidspunkt, enhed og temperatur i en database, fx SQLite.
+
+::: {.callout-warning}
+**Sikkerhed:** API-nøglen må ikke stå i koden. Læs den fra en miljøvariabel eller en `.env`-fil.
+:::
+
+**Klar til næste trin, når:** Nye målinger dukker op i jeres database.
+
+## Trin 5: Downlink og alarm (lektion 5)
+
+Når temperaturen overstiger en grænse, fx 27 °C, skal backenden sende en kommando til noden.
+
+Publicér JSON til topic `v3/<app-id>@ttn/devices/<jeres-device-id>/down/replace`:
+
+```json
+{"downlinks":[{"f_port":1,"frm_payload":"AQ==","priority":"NORMAL"}]}
+```
+
+`frm_payload` er base64-kodet: `AQ==` er byten `0x01` (alarm TIL), og `AA==` er `0x00` (alarm FRA).
+
+**Opgave i firmwaren:** Udfyld funktionen `onDownlink` i `src/main.cpp`, så LED'en (`LED_BUILTIN`) tænder, når noden modtager byten `0x01` på port 1, og slukker ved `0x00`. Tjek også, at beskeden har den forventede port og længde, før I bruger den.
+
+Tip: I kan teste firmwaren uden backend ved at sende en downlink manuelt fra TTN-konsollen under jeres enhed → *Messaging → Downlink* (FPort 1, payload `01`).
+
+**Test:** Varm sensoren op i hånden. Hvor lang tid går der, før LED'en tænder? Hvorfor?
+
+::: {.callout-note}
+Der er kun ca. 10 downlinks pr. node pr. døgn. Send derfor kun en kommando, når alarmtilstanden **ændrer sig**, og ikke ved hver måling.
+:::
+
+**Klar til næste trin, når:** LED'en tænder ved varme og slukker igen, når temperaturen falder.
+
+## Trin 6: Demo og refleksion (lektion 6)
+
+Vis jeres løsning for holdet, og forbered svar på:
+
+1. Hvorfor tænder LED'en ikke med det samme, når backenden sender alarmen? (Stikord: Class A)
+2. Hvor mange gateways modtog jeres beskeder? Hvorfor ender data alligevel kun ét sted?
+3. Hvor er data krypteret, og hvem kan læse dem?
+4. Nævn en opgave, hvor LoRaWAN er et godt valg, og en, hvor Wi-Fi, BLE eller NB-IoT er bedre.
+
+## Ekstraopgaver
+
+- Lav et simpelt web-dashboard med aktuel temperatur og graf
+- Send en advarsel, hvis noden ikke har sendt i 5 minutter (heartbeat)
+- Vis RSSI og SNR for hver gateway
+- Gør det muligt at ændre måleintervallet via downlink på port 2
+- Skriv unit tests af jeres decoder-logik
+
+## Aflevering
+
+- Koden i Git, **uden** AppKey og API-nøgler
+- En kort README med jeres arkitektur, og hvordan løsningen startes
+- Demo for holdet
+
+## Bedømmelse
+
+Checklisten findes også som [selvstændig side og PDF](Serverrumsovervaagning_checkliste.qmd).
+
+{{< include _checkliste_serverrumsovervaagning.qmd >}}
+
+## Fejlfinding
+
+| Problem | Prøv dette |
+|---|---|
+| Sensoren giver -127 °C eller 85 °C | Tjek ledninger og pull-up-modstand. 85 °C betyder, at sensoren ikke nåede at måle |
+| Upload fejler med `permission denied` på `/dev/ttyACM0` | PC'en mangler PlatformIO's udev-regler. Spørg underviseren |
+| Upload går i stå eller fejler med `programmer is not responding` | Tryk på reset-knappen på boardet, og upload igen. Prøv en anden USB-port eller et andet kabel |
+| Monitoren viser ingenting efter upload | Luk monitoren, og åbn den igen. Brug Upload og Monitor hver for sig |
+| Join lykkes ikke | Tjek DevEUI og AppKey (tegn for tegn), frekvensplan, og at gatewayen er online |
+| Ingen data i TTN, men `Successful transmission` i monitoren | Er gatewayen *Connected* i TTN? |
+| `decoded_payload` mangler | Fejl i payload formatter. Test den i TTN-konsollen |
+| MQTT-forbindelse afvises | Tjek brugernavn (`<app-id>@ttn`), API-nøgle og port 8883 med TLS |
+| Downlink kommer aldrig frem | Den sendes først efter næste uplink. Vent et måleinterval |

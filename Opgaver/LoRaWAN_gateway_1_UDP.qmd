@@ -1,0 +1,123 @@
+---
+title: "Gateway-opgave 1: Kerlink på TTN med UDP"
+subtitle: "lorafwd og Semtech UDP, uden nøgler"
+date: 2026-12-06
+draft: true
+maalpinde: [2, 3, 7]
+format: {html: default, typst: default}
+---
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/gateway-1-udp.md. Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: UDP på en helt frisk KerOS 6-gateway, og at eleverne kan rette /etc/lorafwd.toml uden dobbelte nøgler, er ikke afprøvet (underviser/uafproevet.md). Collaborator-modellen er kun afprøvet med ejerkontoen. -->
+
+I får jeres egen Kerlink iFemtoCell-gateway og forbinder den til The Things Network (TTN) med den simpleste protokol, **Semtech UDP**. Der skal ingen nøgler eller certifikater til. Målet er at se data fra jeres node komme frem i TTN med så få trin som muligt.
+
+```
+[The Things Uno] ~~LoRa~~> [Kerlink: lorad -> lorafwd] --UDP 1700--> [TTN eu1]
+```
+
+Baggrund: [LoRaWAN-gateways](../Emner/lorawan-gateways.qmd). Hvad de enkelte id'er og nøgler er, står i [LoRaWAN-nøgler og id'er](../Emner/lorawan-noegler.qmd).
+
+## Det skal I bruge
+
+- En Kerlink iFemtoCell med KerOS 6, strøm og netværkskabel ([gateway-opgave 0](LoRaWAN_gateway_0_KerOS6.qmd) er løst). Gatewayens datablad (hostname, EUI, login) får I af underviseren.
+- Login til gatewayen som `admin` (webgrænseflade og SSH med nøgle).
+- Jeres TTN-konto på <https://eu1.cloud.thethings.network/console>. Underviseren har tilføjet jer som **collaborators** på jeres gateway, som er registreret i skolens TTN-organisation.
+- Jeres node fra [LoRaWAN-opgave 00](LoRaWAN_00_node.qmd) (The Things Uno), som allerede er oprettet i TTN.
+
+## Baggrund: to programmer på gatewayen
+
+| Program | Opgave |
+|---|---|
+| `lorad` | Styrer radioen: modtager og sender LoRa-pakker. Er allerede sat op til EU868 |
+| `lorafwd` | Sender pakkerne videre til netværksserveren med **Semtech UDP** (port 1700) |
+
+## Trin 1: Log ind på gatewayen
+
+Web: `https://<hostname>.local/` (acceptér det selvsignerede certifikat), login `admin`.
+
+SSH kræver en nøgle. Har I ikke gjort det i opgave 0, så læg jeres offentlige nøgle ind i webgrænsefladen under **Accounts → admin → Authorized public SSH keys → Add key**, og log så ind:
+
+```bash
+ssh admin@<hostname>.local
+```
+
+Find gatewayens EUI (står også på mærkaten og i databladet):
+
+```bash
+grep EUI64 /run/boardinfo.env        # fx export EUI64="7276FF0039091642"
+```
+
+## Trin 2: Find jeres gateway i TTN
+
+Gatewayene er registreret i skolens TTN-organisation, så de bliver på skolen, når forløbet er slut. I er tilføjet som *collaborators* på jeres gateway.
+
+Console → **Gateways**. Jeres gateway står på listen med ID'et fra databladet (fx `tec-kerlink-091642`). Åbn den, og tjek:
+
+| Hvor | Hvad | Skal være |
+|---|---|---|
+| Overview | **Gateway EUI** | Det samme som `EUI64` på gatewayen (trin 1) |
+| General settings | **Frequency plan** | *Europe 863-870 MHz (SF9 for RX2 - recommended)* |
+| General settings | **Require authenticated connection** | **Ikke** sat. UDP kan ikke logge ind |
+| Collaborators | Jeres TTN-brugere | Står på listen |
+
+Ret frequency plan og *Require authenticated connection*, hvis de ikke passer. I kan ikke slette gatewayen. Det er med vilje.
+
+::: {.callout-note}
+**Hvorfor en organisation?** En gateway-EUI kan kun være registreret ét sted på TTN. Registrerede I gatewayen på jeres egen konto, ville den være "optaget", når næste hold skal bruge den, og kun I kunne frigive den.
+:::
+
+## Trin 3: Sæt `lorafwd` op
+
+```bash
+sudo nano /etc/lorafwd.toml
+```
+
+Ret disse steder. Filen findes allerede: ret værdierne, og tilføj ikke nye linjer med samme navn.
+
+```{.toml filename="/etc/lorafwd.toml"}
+[gateway]
+id = 0x<EUI>                         # fx 0x7276FF0039091642
+
+[gwmp]
+node = "eu1.cloud.thethings.network"
+
+[gwmp.service]
+uplink = 1700
+downlink = 1700
+```
+
+`[gateway]`-sektionen findes måske ikke. Så skriv den øverst i filen.
+
+## Trin 4: Start `lorafwd`
+
+```bash
+sudo systemctl disable --now basicstation     # kun én forwarder må sende til TTN
+sudo systemctl enable --now lorafwd
+systemctl status lorafwd --no-pager
+sudo journalctl -u lorafwd -f
+```
+
+I loggen skal I se `Heartbeat (…) sent` og `… acknowledged`. Det er TTN, der svarer. Efter et halvt minut skal gatewayen stå som **Connected** i TTN Console, og under **Live data** kommer der status- og uplink-beskeder. Tænd jeres node, og se jeres egne uplinks.
+
+`lorafwd` skriver hver pakke, den modtager, i loggen: kanal, SF, RSSI, SNR og for LoRaWAN-pakker også `DevAddr` og `FCnt`. I vil også se pakker fra andre noder end jeres egen.
+
+## Spørgsmål
+
+1. Find en af jeres egne uplinks i `lorafwd`-loggen. Hvordan kan I se, at det er jeres? Find også en pakke fra en anden node. Kan I læse dens data?
+2. Hvilke oplysninger bruger TTN til at kende jeres gateway (se gatewayens side i Console)? Hvad har I *ikke* givet TTN?
+3. Kig på trafikken: Hvilken port og protokol bruger `lorafwd`? Er der kryptering mellem gateway og TTN?
+4. Hvis en anden kender jeres gateways EUI, hvad kunne de så gøre?
+5. Hvorfor ser TTN stadig ikke indholdet af jeres temperaturmålinger, selvom forbindelsen fra gatewayen er ukrypteret? (Tip: hvem har AppSKey?)
+
+## Fejlfinding
+
+| Symptom | Se efter |
+|---|---|
+| Gateway står som *Disconnected* | `systemctl status lorafwd`, `node` og porte i `/etc/lorafwd.toml`, at EUI i filen er den samme som i TTN |
+| `lorafwd` vil ikke starte | Fejl i TOML-filen (fx samme nøgle to gange): `journalctl -u lorafwd -n 20` |
+| *Connected*, men ingen uplinks | Er "Require authenticated connection" slået fra? Kører `lorad` (`systemctl status lorad`)? |
+| Kan ikke se gatewayen i Console, eller felterne er låste | Er I tilføjet som collaborators? Spørg underviseren. Gå ind via gatewayens menu til venstre (fx **General settings**, **API keys**) |
+| Dobbelte eller manglende pakker | Kører `basicstation` stadig (`systemctl status basicstation`)? |
+
+Næste skridt: [Gateway-opgave 2: Basic Station](LoRaWAN_gateway_2_BasicStation.qmd).

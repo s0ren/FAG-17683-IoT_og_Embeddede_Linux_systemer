@@ -1,0 +1,147 @@
+---
+title: "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+subtitle: "Opgradér Kerlink-gatewayen fra KerOS 5 til 6, og log ind med SSH-nøgle"
+date: 2026-12-06
+draft: true
+maalpinde: [1, 3, 5, 8]
+format: {html: default, typst: default}
+---
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/gateway-0-keros6.md, men uden passwords (de står i databladet). Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: Det valgfrie trin (nøgle med over via /keros/keros-installer-data) og ssh-keygen/~/.ssh/config på elevernes Windows-PC'er er ikke afprøvet (underviser/uafproevet.md). -->
+
+Jeres Kerlink iFemtoCell kører **KerOS 5**. I opgraderer den til **KerOS 6** med Kerlinks *Magic Link* og sætter SSH op med en nøgle til brugeren `admin`. På KerOS 6 kan man nemlig kun logge ind med SSH-nøgle, ikke med password.
+
+Baggrund: [Kerlink iFemtoCell](../Emner/kerlink-ifemtocell.qmd) og [KerOS 5 og KerOS 6](../Emner/keros.qmd). Hvad de enkelte id'er og nøgler er, står i [LoRaWAN-nøgler og id'er](../Emner/lorawan-noegler.qmd). Bagefter fortsætter I med [gateway-opgave 1](LoRaWAN_gateway_1_UDP.qmd).
+
+## Det skal I bruge
+
+- Kerlink iFemtoCell på kablet netværk med internet, og **stabil strøm**
+- Gatewayens datablad fra underviseren: hostname (`klk-wifc-XXXXXX`), IP, EUI og standard-passwords
+- En PC på samme netværk med en SSH-klient (Linux/macOS: Terminal. Windows: PowerShell, som har `ssh` og `ssh-keygen`)
+
+::: {.callout-important}
+**Sluk aldrig for gatewayen under opgraderingen.** Strømsvigt midt i en opgradering kan ødelægge den.
+:::
+
+## KerOS 5 og KerOS 6
+
+| | KerOS 5 | KerOS 6 |
+|---|---|---|
+| Webgrænseflade | `http://<hostname>.local/` ("Configuration Panel") | `https://<hostname>.local/` (Cockpit, selvsigneret certifikat) |
+| Web-login | `admin`, password fra databladet | `admin`, samme password (det følger med fra KerOS 5) |
+| SSH | `root` med password fra databladet | `admin` **kun med nøgle**, `sudo` til root-opgaver |
+| Tjenester | sysVinit (`/etc/init.d/…`) | systemd (`systemctl`, `journalctl`) |
+| Pakker | `.ipk` | `apt` |
+
+## Del 1: Lav jeres SSH-nøgle (på PC'en)
+
+En SSH-nøgle består af to filer: en **privat** nøgle, som aldrig må forlade jeres PC, og en **offentlig** nøgle (`.pub`), som I lægger på gatewayen.
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/kerlink_ed25519 -C "gruppe-<nr>"
+```
+
+Vælg en passphrase (eller tryk Enter for ingen). Se den offentlige nøgle:
+
+```bash
+cat ~/.ssh/kerlink_ed25519.pub      # Windows: type $env:USERPROFILE\.ssh\kerlink_ed25519.pub
+```
+
+Den ligner `ssh-ed25519 AAAAC3Nza… gruppe-<nr>`. Det er den, I skal kopiere til gatewayen.
+
+## Del 2: Tjek gatewayen før opgradering (KerOS 5)
+
+```bash
+ssh root@<hostname>.local          # root-password fra databladet
+```
+
+På gatewayen:
+
+```bash
+cat /etc/version                   # KerOS-version, fx 5.12.5_…
+grep -o "sb_lock=[0-9]" /proc/cmdline    # skal være sb_lock=0
+date -u                            # rigtig tid? Lige efter opstart kan der stå 2018
+curl -sI https://upgrade.wanesy.com/keros6 | head -1     # HTTP/1.1 200 OK
+```
+
+- Står der `sb_lock=1`: træk strømmen, vent 10 sekunder, sæt den i igen, og tjek igen.
+- Står uret på 2018: vent 1-2 minutter, til uret er sat. Ellers fejler `https`.
+
+### Valgfrit: tag jeres SSH-nøgle med over i KerOS 6
+
+Opgraderingen kan flytte en nøgle til `admin` i KerOS 6. Så kan I logge ind med SSH med det samme bagefter. Læg den offentlige nøgle her **før** opgraderingen (som root på KerOS 5):
+
+```bash
+mount -o remount,rw /keros
+mkdir -p /keros/keros-installer-data/credentials
+echo "ssh-ed25519 AAAA…  gruppe-<nr>" > /keros/keros-installer-data/credentials/admin.ssh_authorized_keys.user
+```
+
+(Indsæt hele linjen fra jeres `.pub`-fil.) Springer I dette over, lægger I nøglen på i Del 4 i stedet. Fremgangsmåden er fra Kerlinks dokumentation ([Password management during migration](https://keros.docs.kerlink.com/getting-started/migration-password)).
+
+## Del 3: Opgradér med Magic Link
+
+Stadig som root på gatewayen:
+
+```bash
+curl --compressed -s https://upgrade.wanesy.com/keros6 | sh
+```
+
+- Scriptet henter KerOS 6-installeren (ca. 105 MB), tjekker den og genstarter gatewayen.
+- **Luk ikke terminalen, før forbindelsen afbrydes af sig selv.** Noget af arbejdet sker i baggrunden efter de sidste linjer.
+- Opgraderingen tager 5-10 minutter og genstarter flere gange. Den røde LED blinker undervejs. Til sidst lyser den grønne LED fast.
+
+Vent, til `https://<hostname>.local/` svarer (prøv med `ping <hostname>.local` imens).
+
+## Del 4: Første login på KerOS 6 og SSH-nøgle til admin
+
+1. Åbn `https://<hostname>.local/`, og acceptér advarslen om certifikatet (det er selvsigneret).
+2. Log ind som `admin` med passwordet fra databladet.
+3. Gå til **Accounts** → `admin` → **Authorized public SSH keys** → **Add key**, og indsæt hele linjen fra `kerlink_ed25519.pub`.
+4. Log ind med SSH fra PC'en:
+
+```bash
+ssh-keygen -R <hostname>.local     # glem gatewayens gamle nøgle (den er ny efter opgraderingen)
+ssh -i ~/.ssh/kerlink_ed25519 admin@<hostname>.local
+```
+
+På gatewayen:
+
+```bash
+cat /etc/os-release                # VERSION_ID=6.x
+cat ~/.ssh/authorized_keys         # jeres offentlige nøgle
+sudo systemctl status lorad --no-pager
+```
+
+`sudo` spørger efter admin-passwordet.
+
+Gør det nemmere med en linje i `~/.ssh/config` på PC'en:
+
+```{.default filename="~/.ssh/config"}
+Host <hostname>
+    HostName <hostname>.local
+    User admin
+    IdentityFile ~/.ssh/kerlink_ed25519
+```
+
+Så er det bare `ssh <hostname>`.
+
+## Spørgsmål
+
+1. Hvorfor kan man ikke bare bruge `ssh-copy-id` til at lægge nøglen på KerOS 6?
+2. Hvad er forskellen på den private og den offentlige nøgle? Hvad sker der, hvis den private nøgle bliver lækket?
+3. Hvorfor fik I en advarsel om `REMOTE HOST IDENTIFICATION HAS CHANGED`, da I forbandt efter opgraderingen? Hvornår skal man tage den advarsel alvorligt?
+4. Root-passwordet på KerOS 5 er dannet ud fra board ID, som står på mærkaten (se databladet). Hvorfor er det dårlig sikkerhed? Hvordan løser KerOS 6 det?
+5. Find i `systemctl list-units --type=service` de tjenester, der har med LoRa at gøre. Hvad laver hver af dem?
+
+## Fejlfinding
+
+| Symptom | Se efter |
+|---|---|
+| Stadig KerOS 5 efter opgraderingen | `/.update/update.log` på gatewayen. "SB Lock detected": træk strømmen og kør Magic Link igen |
+| `Permission denied (publickey)` | Er nøglen lagt på `admin`? Bruger I `-i ~/.ssh/kerlink_ed25519` og brugeren `admin`? |
+| `Host key verification failed` | `ssh-keygen -R <hostname>.local` (og evt. `-R <ip>`) |
+| Webgrænsefladen svarer "There were too many logins for 'admin'" | For mange samtidige logins. Log ud i andre faner, og vent et par minutter |
+| Webgrænsefladen siger "This service has been deactivated" | Admin-passwordet var tomt (fx efter fabriksnulstilling), og der blev ikke sat et nyt inden for en time efter opstart. Genstart gatewayen |
+| `<hostname>.local` findes ikke | Brug IP-adressen fra databladet eller routeren |

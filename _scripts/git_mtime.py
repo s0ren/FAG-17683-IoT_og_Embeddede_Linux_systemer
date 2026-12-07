@@ -44,7 +44,12 @@ def main():
 
     for path, ts in last_commit.items():
         if path not in dirty:
-            os.utime(path, (ts, ts))
+            try:
+                os.utime(path, (ts, ts))
+            except PermissionError:
+                # Fx filer ejet af root i en bind-mount i devcontaineren:
+                # så beholder filen sin egen ændringstid, og render fortsætter.
+                pass
 
 
 if __name__ == "__main__":

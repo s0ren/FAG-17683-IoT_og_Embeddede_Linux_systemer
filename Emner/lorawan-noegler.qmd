@@ -1,0 +1,119 @@
+---
+title: "LoRaWAN-nøgler og id'er"
+subtitle: "Hvad, hvorfra og hvorhen: node, gateway, TTN og backend"
+date: 2026-12-06
+draft: true
+maalpinde: [7, 8]
+---
+
+<!-- Samme indhold som demoer/lorawan-iot-demo/elev/lorawan-noegler.md, men uden standard-passwords. Læreren har valgt at have den begge steder: ret begge. -->
+
+I LoRaWAN-opgaverne møder I en del id'er og nøgler. Her står for hver af dem: hvad den er, hvor den kommer fra, hvor I kan aflæse den, og hvor den skal skrives ind (PlatformIO-koden, gatewayen eller TTN). Brug siden som opslag undervejs i opgaverne.
+
+## Formål
+
+- Du kan skelne mellem id'er, som alle må se, og nøgler, som er hemmelige.
+- Du kan finde og skrive hver værdi ind det rigtige sted.
+- Du kan forklare, hvem der kender hvad, og derfor hvem der kan læse jeres data.
+
+## Målpinde
+
+Siden arbejder med målpind 7 og 8 (se [Læringsmål](../laeringsmaal.qmd)).
+
+## Grundregel
+
+Et **id** (EUI, ID) må alle gerne se. En **nøgle** (AppKey, NwkKey, API-nøgle, password) er hemmelig: den må ikke i Git, på skærmbilleder eller på storskærm.
+
+## Overblik
+
+```
+                 AppKey (+ NwkKey)                          Gateway EUI          API-nøgle
+ [Node] ---------- kun ved join ----------> [TTN] <-- UDP / Basic Station -- [Gateway]      [Backend]
+  DevEUI, JoinEUI                            |                                (LNS/CUPS-nøgle)    |
+  efter join: DevAddr, NwkSKey, AppSKey      +------------- MQTT (application-API-nøgle) ----------+
+```
+
+## Noden (The Things Uno, Heltec, Olimex)
+
+| Hvad | Hemmelig | Hvor kommer den fra | Hvor aflæses den | Hvor skal den skrives ind |
+|---|---|---|---|---|
+| **DevEUI** (enhedens id, 8 bytes / 16 hex) | Nej | **The Things Uno:** RN2483-modulets indbyggede EUI (`hweui`). **ESP32-boards:** regnes ud fra chippens MAC-adresse (`FFFE` sættes ind i midten) | Skrives ud i seriel monitor ved **programstart** (`ttn.showStatus()` på Uno'en, `DevEUI` på ESP32) | **TTN:** ved registrering af enheden. **Koden:** ikke på Uno'en (modulet kender den selv). På ESP32 regnes den ud i koden |
+| **JoinEUI** (tidligere AppEUI, 8 bytes) | Nej | I vælger den. Vi bruger `0000000000000000` | `include/secrets.h` | **TTN:** ved registrering. **Koden:** `appEui` i `include/secrets.h` |
+| **AppKey** (rodnøgle, 16 bytes / 32 hex) | **Ja** | **TTN genererer den** (*Generate*) ved registrering af enheden | TTN Console → enheden → *Overview* (klik på øjet) | **Koden:** `appKey` i `include/secrets.h`. Den forlader aldrig noden og TTN |
+| **NwkKey** (kun LoRaWAN 1.1, fx Heltec/Olimex) | **Ja** | TTN genererer den sammen med AppKey | Som AppKey | **Koden:** i `include/secrets.h` ved siden af AppKey |
+| **LoRaWAN-version / Regional Parameters** | Nej | Bestemmes af biblioteket i firmwaren (Uno: 1.0.2, RP001 rev B. RadioLib: 1.1.0, RP002 1.0.4) | Opgaveteksten | **TTN:** ved registrering. Skal passe, ellers fejler join |
+| **Frequency plan** | Nej | EU868, som TTN kalder *Europe 863-870 MHz (SF9 for RX2 - recommended)* | | **TTN:** ved registrering |
+
+### Det, der skabes ved join (skal I ikke skrive ind)
+
+Ved OTAA-join laver noden og TTN tre ting ud fra AppKey (og NwkKey):
+
+| Hvad | Hemmelig | Hvad den bruges til | Hvor kan den ses |
+|---|---|---|---|
+| **DevAddr** (4 bytes) | Nej | Nodens adresse i netværket, sendes med hver pakke | TTN Live data, gatewayens log (`lorafwd`) |
+| **NwkSKey** (sessionsnøgle) | **Ja** | Netværket tjekker, at pakken er ægte (MIC) | TTN Console → enheden → *Session information* |
+| **AppSKey** (sessionsnøgle) | **Ja** | Krypterer jeres data (payload) | Samme sted |
+
+Derfor kan gatewayen se `DevAddr` og `FCnt`, men ikke jeres temperatur: den har ikke AppSKey.
+
+### `include/secrets.h` (PlatformIO)
+
+```{.c filename="include/secrets.h"}
+// The Things Uno (LoRaWAN 1.0.2)
+const char *appEui = "0000000000000000";
+const char *appKey = "<AppKey fra TTN, 32 hex-tegn>";
+```
+
+Filen står i `.gitignore`. Brug `include/secrets.h.example` som skabelon. ESP32-projektet har sin egen `secrets.h` med AppKey og NwkKey som bytes for hvert board.
+
+## Gatewayen (Kerlink iFemtoCell)
+
+Se også [Kerlink iFemtoCell](kerlink-ifemtocell.qmd).
+
+| Hvad | Hemmelig | Hvor kommer den fra | Hvor aflæses den | Hvor skal den skrives ind |
+|---|---|---|---|---|
+| **Gateway EUI** (8 bytes) | Nej | Fabrikken. `7276FF00` + serienummer | Mærkaten, **datablad**, på gatewayen: `grep EUI64 /run/boardinfo.env` (KerOS 6) | **Gatewayen (UDP):** `[gateway] id = 0x<EUI>` i `/etc/lorafwd.toml`. **TTN:** gatewayens registrering (er gjort af underviseren) |
+| **Gateway ID** | Nej | Valgt ved registrering i TTN, fx `tec-kerlink-091633` | **Datablad**, TTN Console → Gateways | Kun i TTN |
+| **Hostname** `klk-wifc-XXXXXX` | Nej | De 6 sidste tegn af board ID | Datablad, `hostname` | `ssh admin@<hostname>.local` |
+| **Login** (`root` på KerOS 5, `admin` på KerOS 6) | **Ja** | Kerlinks standard / det, I selv sætter | Datablad | SSH og webgrænsefladen |
+| **SSH-nøgle** (privat + offentlig) | Privat: **ja** | I laver den selv med `ssh-keygen` ([gateway-opgave 0](../Opgaver/LoRaWAN_gateway_0_KerOS6.qmd)) | `~/.ssh/kerlink_ed25519.pub` på jeres PC | **Gatewayen:** den *offentlige* i webgrænsefladen under Accounts → admin |
+| **LNS-nøgle** (API-nøgle, `NNSXS.…`) | **Ja** | I laver den i TTN: gatewayen → **API keys** ([gateway-opgave 2](../Opgaver/LoRaWAN_gateway_2_BasicStation.qmd)) | Vises kun én gang ved oprettelse | **TTN:** gatewayen → General settings → *LoRa Basics Station LNS Authentication Key*. CUPS sender den videre til gatewayen (`/etc/station/tc.key`) |
+| **CUPS-nøgle** (API-nøgle) | **Ja** | Samme sted (gateway-opgave 2) | Vises kun én gang | **Gatewayen:** `/etc/station/cups.key` som `Authorization: Bearer NNSXS.…` + CRLF |
+| **CUPS/LNS-adresser** | Nej | Faste for TTN eu1 | | `https://eu1.cloud.thethings.network:443` i `klk_bs_config --cups-uri`. LNS-adressen kommer selv via CUPS |
+
+UDP ([gateway-opgave 1](../Opgaver/LoRaWAN_gateway_1_UDP.qmd)) bruger **ingen nøgler**. TTN kender kun gatewayen på dens EUI.
+
+## Backend og MQTT (jeres program)
+
+| Hvad | Hemmelig | Hvor kommer den fra | Hvor skal den skrives ind |
+|---|---|---|---|
+| **Application ID** | Nej | I vælger det, når applikationen oprettes | `.env` (`TTN_APP_ID`), MQTT-brugernavn `<app-id>@ttn`, topics `v3/<app-id>@ttn/devices/+/up` |
+| **End device ID** | Nej | I vælger det ved registrering af noden | Topics, logs |
+| **Application-API-nøgle** (MQTT-password) | **Ja** | TTN: applikationen → **Integrations → MQTT → Generate new API key** | `.env` (`TTN_API_KEY`). Aldrig i koden eller Git |
+| **MQTT-server** | Nej | Fast: `eu1.cloud.thethings.network`, port 8883 (TLS) | Koden / `.env` |
+
+## Hvem kender hvad?
+
+| | Noden | Gatewayen | TTN | Jeres backend |
+|---|---|---|---|---|
+| DevEUI, JoinEUI | ✔ | (kun ved join) | ✔ | ✔ (i beskederne) |
+| AppKey / NwkKey | ✔ | | ✔ | |
+| NwkSKey / AppSKey | ✔ | | ✔ | |
+| DevAddr, FCnt | ✔ | ✔ (i loggen) | ✔ | ✔ |
+| Jeres data (dekrypteret) | ✔ | | ✔ | ✔ |
+| Gateway EUI | | ✔ | ✔ | ✔ (`rx_metadata`) |
+| LNS-/CUPS-nøgle | | ✔ | ✔ | |
+| Application-API-nøgle | | | ✔ | ✔ |
+
+## Øvelser
+
+1. Hvilke af værdierne i tabellerne ville være et problem at lægge i Git, og hvorfor?
+2. Hvorfor skal I ikke skrive DevAddr og AppSKey ind i koden, når I bruger OTAA?
+3. Hvorfor kan gatewayen ikke læse jeres temperaturdata, selvom alle pakker går gennem den?
+4. Hvad sker der, hvis to grupper registrerer den samme DevEUI eller Gateway EUI i TTN?
+
+## Kilder
+
+- The Things Stack: [MQTT-integration](https://www.thethingsindustries.com/docs/integrations/other-integrations/mqtt/), [LoRa Basics Station: CUPS](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/cups/) og [LNS](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/lns/)
+- [TheThingsNetwork Arduino-bibliotek](https://www.thethingsnetwork.org/docs/devices/arduino/usage/)
+- Kerlink: [KerOS 6 Basic Station](https://keros.docs.kerlink.com/lora/basicstation)

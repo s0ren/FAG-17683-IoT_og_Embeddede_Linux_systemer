@@ -1,0 +1,116 @@
+---
+title: "Gateway-opgave 2: Basic Station med API-nøgler"
+subtitle: "Krypteret og godkendt forbindelse mellem gateway og TTN"
+date: 2026-12-06
+draft: true
+maalpinde: [5, 7, 8]
+format: {html: default, typst: default}
+---
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/gateway-2-basic-station.md. Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: Opgaven er afprøvet med Basic Station først og UDP bagefter, af ejeren og ikke af en collaborator. Om gamle filer i /etc/station/ forstyrrer, er ikke afprøvet (underviser/uafproevet.md). -->
+
+I [gateway-opgave 1](LoRaWAN_gateway_1_UDP.qmd) forbandt I gatewayen med UDP: ukrypteret, og TTN genkendte kun gatewayen på dens EUI. Nu skifter I til **LoRa Basics Station**. Forbindelsen bliver krypteret (TLS), gatewayen logger ind med en **API-nøgle**, og TTN sender selv radioopsætningen til gatewayen.
+
+```
+                    +-- CUPS (https :443, CUPS-nøgle) --> udleverer LNS-adresse, LNS-nøgle, certifikat
+[Kerlink: lorad -> basicstation]
+                    +-- LNS  (wss :8887, LNS-nøgle)  --> uplinks og downlinks
+```
+
+Baggrund: [LoRaWAN-gateways](../Emner/lorawan-gateways.qmd). Hvad de enkelte id'er og nøgler er, står i [LoRaWAN-nøgler og id'er](../Emner/lorawan-noegler.qmd).
+
+## Forudsætning
+
+Opgave 1 er løst: gatewayen har sendt data til TTN med `lorafwd`. I er collaborators på gatewayen med ret til at ændre indstillinger og lave API-nøgler (spørg underviseren, hvis **+ Add API key** ikke giver jer nogen rettigheder at vælge).
+
+## Baggrund
+
+| | UDP (opgave 1) | Basic Station (denne opgave) |
+|---|---|---|
+| Program på gatewayen | `lorafwd` | `basicstation` |
+| Konfiguration | `/etc/lorafwd.toml` | `/etc/station/` |
+| Transport | UDP, port 1700 | WebSocket over TLS (`wss://…:8887`) + HTTPS (`:443`) |
+| Kryptering | Nej | Ja |
+| Gatewayen logger ind | Nej (kun EUI) | Ja, med API-nøgle |
+| Radioopsætning | Lokalt på gatewayen | Sendes fra TTN |
+
+To servere hos TTN:
+
+- **CUPS** (*Configuration and Update Server*): gatewayen spørger her først og får adressen og nøglen til LNS.
+- **LNS** (*LoRaWAN Network Server*): her går den egentlige trafik.
+
+## Trin 1: Stop UDP-forwarderen
+
+```bash
+sudo systemctl disable --now lorafwd
+```
+
+## Trin 2: Kræv godkendt forbindelse i TTN
+
+Console → jeres gateway → **General settings** → sæt flueben i **Require authenticated connection** → **Save changes**.
+
+Spørgsmål: Hvad sker der nu med gatewayen i TTN, og hvorfor?
+
+## Trin 3: Lav to API-nøgler
+
+Gatewayen → **API keys** (menuen til venstre) → **+ Add API key**. Kopiér hver nøgle med det samme. Den vises kun én gang.
+
+| Navn | Rettigheder |
+|---|---|
+| `lns` | *Link as Gateway to a Gateway Server for traffic exchange, i.e. write uplink and read downlink* |
+| `cups` | *View gateway information*, *Edit basic gateway settings*, *Retrieve secrets associated with a gateway* |
+
+Læg **LNS-nøglen** i TTN, så CUPS kan udlevere den til gatewayen: **General settings** → **LoRa Basics Station LNS Authentication Key** → indsæt → **Save changes**.
+
+## Trin 4: Læg CUPS-nøglen på gatewayen
+
+På jeres PC (indsæt nøglen, når der spørges. Den vises ikke):
+
+```bash
+read -rsp "CUPS-nøgle: " K; echo "Authorization: Bearer $K" | perl -p -e 's/\r\n|\n|\r/\r\n/g' > cups.key; unset K; chmod 600 cups.key
+scp cups.key admin@<hostname>.local:/tmp/
+```
+
+Filen skal indeholde én HTTP-header og slutte med CRLF (`\r\n`).
+
+<!-- TJEK: Kommandoen ovenfor er bash (Linux/macOS/Git Bash). Elever på Windows PowerShell skal have en anden version, eller køre den i WSL/Git Bash. -->
+
+På gatewayen:
+
+```bash
+sudo install -m 600 /tmp/cups.key /etc/station/cups.key && rm /tmp/cups.key
+sudo klk_bs_config --enable --cups-uri "https://eu1.cloud.thethings.network:443"
+sudo tail -f /var/log/station.log
+```
+
+## Trin 5: Følg forbindelsen i loggen
+
+Find disse linjer i `/var/log/station.log`, og forklar, hvad der sker i hver:
+
+1. `New TC credentials` og `New TC URI: wss://eu1.cloud.thethings.network:8887`
+2. `Connected to LNS wss://…/traffic/eui-<EUI>`
+3. `New message router_config`
+4. `LoRaWAN "unconfirmed data uplink" message`
+
+Første gang genstarter `lorad` med TTN's radioopsætning, og Basic Station stopper og starter igen. Det tager under et minut.
+
+Se også, hvilke filer der er kommet i `/etc/station/` (`ls -la /etc/station`). Hvor kommer `tc.uri`, `tc.key` og `tc.trust` fra?
+
+## Spørgsmål
+
+1. Hvorfor skal der to nøgler til? Hvad kan man med hver af dem?
+2. Hvad ville der ske, hvis I glemte at lægge LNS-nøglen i TTN?
+3. Sammenlign med opgave 1: Hvad kan en, der kender jeres gateways EUI, nu *ikke* længere gøre?
+4. Hvorfor er det en god idé, at radioopsætningen kommer fra netværksserveren?
+5. Hvor skal API-nøglerne opbevares, og hvor må de ikke ende (fx Git, skærmbilleder)?
+6. `cups.key` får rettighederne `600`, og ejeren er `root`. Hvad betyder det, og hvorfor er det vigtigt her?
+
+## Fejlfinding
+
+| Symptom | Se efter |
+|---|---|
+| `401` / `unauthorized` i loggen | Forkert nøgle eller rettigheder, eller `cups.key` mangler `Authorization: Bearer` eller CRLF |
+| CUPS virker, men ingen `Connected to LNS` | LNS-nøglen er ikke lagt i *LoRa Basics Station LNS Authentication Key* |
+| Ingen linjer i `station.log` | `systemctl status basicstation lorad`. Basic Station logger i `/var/log/station.log`, ikke i `journalctl` |
+| Gatewayen er *Disconnected* i TTN | Kører `lorafwd` stadig? Har gatewayen internet og rigtig tid (`timedatectl`)? |

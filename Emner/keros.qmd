@@ -1,0 +1,353 @@
+---
+title: "KerOS 5 og KerOS 6"
+subtitle: "Kerlinks embedded Linux: forskelle, kommandoer og dokumentation"
+date: 2026-12-06
+maalpinde: [2, 4, 5, 8]
+draft: true
+---
+
+<!-- IKKE AFPRØVET: eksemplerne er tjekket mod dokumentationen, men ikke kørt. (De fleste kommandoer er hentet fra lærerens afprøvede vejledning i demoer/kerlink-gateway/README.md, 6.12.2026. Kommandoer med en TJEK-kommentar stammer kun fra dokumentation eller noter.) -->
+
+<!--
+TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
+1. KerOS 5: kør kommandoerne i "Eksempel: Find version, tjenester og logs" på en gateway med 5.11/5.12.5. Især `cat /etc/version`, `monit summary`, `ls /etc/init.d` og `tail /var/log/lora.log` (TJEK).
+2. KerOS 5: findes kommandoen `get_logs`, og hvad gør den? (TJEK)
+3. KerOS 6: kør kommandoerne i eksemplet som admin (`cat /etc/os-release`, `systemctl ...`, `journalctl -u lorad`, `tail /var/log/lora.log` og `/var/log/station.log`).
+4. KerOS 6: kør `sudo keros-getlog --minimal` på 6.6.0 og se, at arkivet havner i `/var/tmp/` (dokumenteret fra 6.3.0, kræver en genstart efter opgradering til 6.3).
+5. KerOS 6: `apt list --upgradable`, `systemctl list-timers --all` og `cat /etc/apt/sources.list.d/keros-deb.list` på 6.6.0.
+6. Sikkerhedssupport: Kerlinks side siger stadig "until at least end of 2026" for KerOS 6 (læst 7.12.2026). Tjek siden igen ved næste forløb.
+7. Root i webgrænsefladen på KerOS 6: Kerlinks migreringsside siger, at root kan logge ind på web, mens Web UI-siden siger "any existing local account (excepting root)". Prøv det (TJEK).
+8. Basic Station-loggen: Kerlink skriver `sudo journalctl -fu basicstation`, men lærerens README siger, at de nyttige linjer står i `/var/log/station.log`. Tjek, at teksten passer med det, du ser.
+9. (Løst 7.12.2026: KerOS 6-siderne er læst med curl, og beskrivelserne i dokumentationstabellen er rettet efter dem. Yocto kirkstone står i release notes til 6.3.0, og pakkerne er .deb.)
+10. KerOS 5's webgrænseflade: CVE-2024-32384 siger, at versioner før 5.10 kun har http. Har 5.10+ også https, og skal tabellen nævne det? (TJEK)
+11. BILLEDE 1: skærmbillede af KerOS 5's "Configuration Panel".
+12. BILLEDE 2: skærmbillede af Cockpit-login på KerOS 6 (evt. med browserens certifikatadvarsel).
+13. BILLEDE 3: skærmbillede af Accounts -> admin -> Authorized public SSH keys i Cockpit.
+14. Løs øvelserne selv på en KerOS 5- og en KerOS 6-gateway.
+15. Fjern IKKE AFPRØVET-kommentaren, denne tjekliste og alle TJEK-kommentarer, når punkterne er afprøvet.
+-->
+
+Kerlinks LoRaWAN-gateways kører deres eget styresystem, KerOS. Det er Linux, men ikke en almindelig desktop-Linux: der er ingen skærm, filsystemet er delvist skrivebeskyttet, og producenten bestemmer, hvilke pakker der findes. Skolens gateways kom med KerOS 5 og bliver opgraderet til KerOS 6, og de to versioner er så forskellige, at kommandoer, login og dokumentation ikke kan bruges på tværs. Når en vejledning på nettet siger `/etc/init.d/lorad restart`, og din gateway svarer "command not found", er det typisk fordi vejledningen er skrevet til den anden version.
+
+## Formål
+
+- Du kan forklare, hvad KerOS er, og hvad der gør det til et embedded Linux-system.
+- Du kan finde ud af, om en gateway kører KerOS 5 eller 6, og hvilken version.
+- Du kan bruge de rigtige kommandoer til tjenester, logs og pakker på begge versioner.
+- Du kan forklare, hvordan brugere, passwords og SSH virker på hver version, og hvorfor KerOS 6 er mere sikker.
+- Du kan finde svar i Kerlinks dokumentation for den rigtige version.
+
+## Målpinde
+
+Siden arbejder med målpind 2, 4, 5 og 8 (se [Læringsmål](../laeringsmaal.qmd)).
+
+## Forudsætninger
+
+- Du kan bruge en Linux-shell: `cd`, `ls`, `cat`, `grep`, `tail` og `sudo`.
+- Du kan logge ind med SSH fra din PC (Linux/macOS: Terminal, Windows: PowerShell).
+- Du ved, hvad en LoRaWAN-gateway gør. Se [LoRaWAN](lorawan.qmd) og [LoRaWAN-gateways](lorawan-gateways.qmd).
+- Hardwaren er beskrevet på [Kerlink iFemtoCell](kerlink-ifemtocell.qmd).
+- Gatewayens datablad fra læreren: hostname (`klk-wifc-XXXXXX`), IP, EUI og standard-passwords.
+
+## KerOS: Kerlinks embedded Linux
+
+KerOS er Kerlinks navn for styresystemet på Wirnet i-serien (iFemtoCell, iStation, iBTS, iZeptoCell). Kerlinks KerOS 5-wiki beskriver det som "a Linux OS developed by Kerlink working on ARM architecture (freescale i.MX 6SoloX processor)", bygget mest af open source-programmer som BusyBox. BusyBox er ét lille program, der indeholder forenklede udgaver af mange almindelige kommandoer (`ls`, `grep`, `vi` …). Det sparer plads, men nogle kommandoer har færre tilvalg end på din PC.
+
+KerOS er bygget med [Yocto]{lang="en"}, et værktøj til at bygge sin egen Linux-distribution til en bestemt hardware. Det kan man se på KerOS 5's toolchain, som er bygget med Poky (Yoctos referencesystem), og i release-noterne til KerOS 6.3, som opdaterer "Yocto and OpenEmbedded to the latest kirkstone". KerOS er altså *ikke* Debian eller Ubuntu, selv om KerOS 6 har `apt`.
+<!-- TJEK: Yocto for KerOS 5 er udledt af toolchain-filnavnet (poky) på lastversion-siden. KerOS 6.3-citatet står i release notes til 6.3.0 (læst 7.12.2026). -->
+
+Det, der gør KerOS til et *embedded* Linux-system:
+
+- **Ingen skærm og intet tastatur.** Du arbejder over netværket (SSH eller webgrænseflade) eller på en seriel konsol.
+- **Producenten bygger systemet.** Kerlink udgiver ikke et SDK, så du kan ikke selv bygge KerOS om. Du kan installere Kerlinks pakker og egne programmer, som du har krydskompileret på en PC.
+- **Dele af filsystemet er skrivebeskyttet.** På KerOS 5 skal fx `/keros` monteres skrivbar (`mount -o remount,rw /keros`), før man kan skrive der.
+- **Fabriksnulstilling.** Gatewayen kan altid sættes tilbage til den senest installerede firmware med WPS-knappen. Det er sådan, læreren gør gatewayene klar efter et forløb.
+
+## KerOS 5 og KerOS 6 side om side
+
+| | KerOS 5 (fx 5.11, 5.12.5) | KerOS 6 (fx 6.6.0) |
+|---|---|---|
+| Webgrænseflade | "Configuration Panel" på `http://<hostname>.local/` | Cockpit på `https://<hostname>.local/` med selvsigneret certifikat |
+| Web-login | `admin` | `admin` |
+| SSH | `root` med password | `admin` **kun med nøgle**, `sudo` til root-opgaver. `root` kun på seriel konsol og web |
+| Init-system | sysVinit: scripts i `/etc/init.d/`, overvåget af `monit` | systemd: `systemctl` |
+| Logs | Filer i `/var/log/`, fx `/var/log/lora.log` | `journalctl -u <tjeneste>`, desuden `/var/log/lora.log` og `/var/log/station.log` |
+| Pakker | `.ipk`-filer lagt i `/user/.updates/` og installeret med `kerosd -u` | `apt` fra Kerlinks pakkearkiv |
+| Version | `/tmp/sys_startup_status.json` (`sw_version`), `/etc/version` | `/etc/os-release` (`VERSION_ID`) |
+| Fabriksnulstilling | WPS- og Reset-knappen | WPS-knappen eller `sudo reboot factory-reset` |
+| Dokumentation | Wiki på `docs.kerlink.com/wirnet-productline` | `keros.docs.kerlink.com` |
+
+<!-- TJEK: tabellens "monit" og "/etc/init.d/" for KerOS 5 bygger på lærerens noter (lorawan-chirpstack-projekt) og TTN-forummet, ikke på Kerlinks wiki. -->
+
+::: {.billede-mangler}
+Skærmbillede af KerOS 5's "Configuration Panel" i browseren (http). Se lignende billeder: [Kerlink: Software updates](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:keros_custo:sw_updates).
+:::
+
+::: {.billede-mangler}
+Skærmbillede af Cockpit-login på KerOS 6, gerne med browserens advarsel om det selvsignerede certifikat. Se lignende billeder: [KerOS 6: Web Administration Interface](https://keros.docs.kerlink.com/system/webui).
+:::
+
+## Brugere, passwords og SSH
+
+### KerOS 5
+
+KerOS 5 har fire brugere ifølge Kerlink:
+
+| Bruger | Bruges til |
+|---|---|
+| `root` | Fuld adgang. SSH, SCP og seriel konsol |
+| `admin` | Webgrænsefladen, SMS-kommandoer og REST API |
+| `usbuser` | Beskytter installation fra USB-nøgle |
+| `support` | Begrænset adgang. Kan ikke skifte passwords |
+
+`admin` og `usbuser` har et fast standard-password, som er det samme på alle gateways. `root`-passwordet er et fast præfiks plus de 6 sidste tegn af gatewayens board ID. De samme 6 tegn står på mærkaten, i hostnavnet (`klk-wifc-XXXXXX`) og i shell-prompten. Passwordene står i databladet fra læreren, ikke her.
+
+Det er dårlig sikkerhed: Kender man reglen, kan man regne root-passwordet ud for enhver gateway, man kan se hostnavnet på. Kerlink anbefaler derfor kraftigt at skifte passwordene med `passwd <bruger>`.
+
+### KerOS 6
+
+KerOS 6 har to brugere, du skal kende:
+
+| Bruger | Web | SSH | Seriel konsol |
+|---|---|---|---|
+| `admin` | Ja | Kun med SSH-nøgle | Ja |
+| `root` | Se nedenfor | Nej | Ja |
+
+- Kerlinks sider er uenige om, hvorvidt `root` kan logge ind på webgrænsefladen. Brug `admin`. <!-- TJEK: migration-password siger ja, system/webui siger "excepting root". -->
+- `admin` er med i `sudo`-gruppen. Opgaver, der kræver root, gøres med `sudo <kommando>`, og `sudo` spørger efter admin-passwordet.
+- SSH med password er slået fra. Du lægger din offentlige nøgle på `admin` i Cockpit: **Accounts** → `admin` → **Authorized public SSH keys** → **Add key**. Prøver du med password, svarer gatewayen `Permission denied (publickey)`.
+- `ssh-copy-id` virker derfor ikke: den skal selv logge ind med password for at lægge nøglen.
+- Passwords skal opfylde `pam_pwquality`. Et password, der indeholder brugernavnet, afvises.
+- Er admin-passwordet tomt (fx efter fabriksnulstilling), skal det sættes ved første login. Sker det ikke inden for en time efter opstart, lukker webgrænsefladen med beskeden *"This service has been deactivated for security reason"* indtil næste genstart.
+- Gateways, der er produceret med KerOS 6.4 eller senere, får et unikt fabrikspassword fra Kerlink. Det er et krav i EU's RED-direktiv om cybersikkerhed (RED Delegated Act 2022/30).
+
+Hvilket admin-password gælder på *vores* gateways? Det afhænger af historien:
+
+| Situation | admin-password på KerOS 6 |
+|---|---|
+| Lige efter migrering fra KerOS 5, hvor passwordet aldrig blev ændret | KerOS 5's admin-password følger med |
+| Efter fabriksnulstilling på KerOS 6 (gateway produceret før 6.4) | Tomt, skal skiftes ved første login |
+| Produceret med KerOS 6.4 eller senere | Unikt fabrikspassword |
+
+::: {.billede-mangler}
+Skærmbillede af Cockpit: Accounts → admin → "Authorized public SSH keys" med en nøgle tilføjet. Se lignende billeder: [KerOS 6: SSH connection](https://keros.docs.kerlink.com/system/login).
+:::
+
+## Tjenester og logs
+
+LoRa-delen af gatewayen består af tjenester (programmer, der kører i baggrunden):
+
+- `lorad` styrer radioen (LoRa-chippen). Opsætningen ligger i `/etc/lorad/lorad.json`.
+- `lorafwd` er Kerlinks UDP-forwarder (Semtechs gamle protokol). Opsætningen ligger i `/etc/lorafwd.toml`.
+- `basicstation` er LoRa Basics Station, som forbinder krypteret til netværksserveren. Den er installeret fra KerOS 6.3.1. På KerOS 5 er den en ekstra pakke.
+
+**På KerOS 5** startes tjenesterne af sysVinit-scripts i `/etc/init.d/`, og `monit` holder øje med, at de kører. Om `lorad` og `lorafwd` er slået til, står i `/etc/default/lorad` og `/etc/default/lorafwd` (`DISABLE_LORAD="yes"` betyder slået fra). Logs er almindelige tekstfiler i `/var/log/`.
+
+**På KerOS 6** styres tjenesterne af systemd med `systemctl`, og systemd's journal samler logs, som du læser med `journalctl`. Ifølge Kerlink samles logs fra alle tjenester også i `/var/log/syslog`. Basic Station skriver fra KerOS 6.3.1 til `/var/log/station.log`. Kerlinks dokumentation peger på `journalctl -u basicstation`, men på vores gateways står de nyttige linjer i `station.log`.
+
+## Pakker og opdateringer
+
+**KerOS 5** opdateres med `.ipk`-filer fra Kerlinks hjemmeside, både firmwaren (`keros_x.y.z.ipk`) og ekstra pakker. Du lægger filen i `/user/.updates/` og beder `kerosd` om at installere den ved næste genstart:
+
+```{.bash filename="KerOS 5, som root"}
+# Filen er kopieret til gatewayen med: scp <pakke>.ipk root@<ip>:/user/.updates/
+sync          # skriv alt til flash, før vi genstarter
+kerosd -u     # installér pakkerne i /user/.updates ved næste opstart
+reboot
+```
+
+Bagefter står resultatet (`OK`, `PARTIAL` eller `FAILURE`) i `/user/.update`. Det samme kan gøres fra webgrænsefladen under **Update** eller med en USB-nøgle. Kerlink advarer: *"Powering off a gateway during a major upgrade will brick it."*
+
+**KerOS 6** bruger `apt` ligesom Debian og Ubuntu, men pakkerne kommer fra Kerlinks eget pakkearkiv. Pakkerne er almindelige `.deb`-pakker. Arkivet står i `/etc/apt/sources.list.d/keros-deb.list`, og standard er kanalen `stable` (der findes også `testing`, som kun er til test). Kræver en opdatering genstart (fx en ny kernel), genstarter gatewayen selv bagefter. `unattended-upgrades` er installeret fra KerOS 6.3, men automatiske opdateringer er slået fra, indtil man selv sætter dem op.
+
+Kerlink anbefaler at opdatere med `apt` og kun geninstallere hele firmwaren (med SWUpdate), hvis gatewayen skal reddes: en geninstallation sletter alle data og indstillinger.
+
+```{.bash filename="KerOS 6, som admin"}
+sudo apt update                  # hent listen over pakker fra Kerlink
+apt list --upgradable            # hvad kan opdateres?
+sudo apt dist-upgrade            # opdatér hele systemet (gatewayen kan genstarte bagefter)
+systemctl list-timers --all      # apt's automatiske kørsler er systemd-timere
+```
+
+## Sikkerhedsopdateringer og support
+
+En gateway sidder ofte på nettet i mange år, så det er vigtigt, at producenten stadig retter sikkerhedshuller. Kerlinks side [Security](https://keros.docs.kerlink.com/security_support) siger (december 2026):
+
+- KerOS 5: *"Limited Security Support provided until at least end of 2025"*, dvs. kun kritiske huller.
+- KerOS 6: *"Security Support provided until at least end of 2026"*.
+
+<!-- Datoerne er læst på siden 7.12.2026. Tjek dem igen ved hvert forløb: KerOS 6's dato er udløbet efter december 2026. -->
+
+KerOS 5 får altså ikke længere almindelige sikkerhedsrettelser. To eksempler på huller, der er rettet i nyere KerOS 5-versioner:
+
+- [CVE-2024-32384](https://www.cve.org/CVERecord?id=CVE-2024-32384): Før 5.10 har webgrænsefladen kun http. Så kan en angriber på netværket læse og ændre trafikken, også passwords.
+- [CVE-2024-32388](https://www.cve.org/CVERecord?id=CVE-2024-32388): Før 5.12 kan særlige UDP-pakker komme forbi firewallen.
+
+## Migrering fra KerOS 5 til KerOS 6
+
+Kerlinks anbefalede vej er *Magic Link*: et script, som gatewayen henter fra Kerlinks server og kører som root på KerOS 5.
+
+```{.bash filename="KerOS 5, som root"}
+curl --compressed -s https://upgrade.wanesy.com/keros6 | sh
+```
+
+Scriptet sender gatewayens type, EUI, pakker og sikkerhedsindstillinger til Kerlink, får et skræddersyet migreringsscript tilbage og kører det. Det betyder:
+
+- **Krav før start:** KerOS 5.1 eller nyere (`cat /etc/version`), `sb_lock=0` i `/proc/cmdline` (står der `sb_lock=1`, så træk strømmen, vent 10 sekunder og start igen), rigtig tid (`date -u`; lige efter opstart kan uret stå på 2018, indtil NTP har sat det, og så fejler https), og adgang til internettet.
+- **Det tager 5-10 minutter** og genstarter gatewayen flere gange. Den røde LED blinker undervejs, og til sidst lyser den grønne fast. SSH-forbindelsen lukker af sig selv.
+- **Sluk aldrig for strømmen undervejs.** Læreren har prøvet det: gatewayen kom op på KerOS 6, men `/etc/lorad/lorad.json` var tom, så `lorad` fejlede, og gatewayen genstartede hvert 6. minut. Den måtte fabriksnulstilles.
+- **Det følger med:** admin-passwordet, roots SSH-nøgler, netværksopsætningen (så gatewayen er online bagefter), backhaul-opsætningen og LoRa-tjenesterne, hvis de kørte. (Kerlink skriver, at roots nøgle giver SSH-adgang til root på KerOS 6, men i lærerens test blev root afvist med nøgle. Brug `admin`.)
+- **Fejler migreringen**, kører gatewayen stadig KerOS 5. Se `/.update/update.log`.
+
+Selve opgraderingen laver I i [Opgave: LoRaWAN-gateway 0, KerOS 6](../Opgaver/LoRaWAN_gateway_0_KerOS6.qmd).
+
+### Tilbage til KerOS 5
+
+Kerlink har også Magic Links til at nedgradere (på siden [Resources](https://keros.docs.kerlink.com/resources)). *"All existing configurations will be deleted"*, og passwordene går tilbage til KerOS 5's standard.
+
+```{.bash filename="KerOS 6, som admin"}
+curl --compressed -s https://upgrade.wanesy.com/DowngraderToFw5.12.5 | sudo sh   # til 5.12.5
+```
+
+(`DowngraderToFw5.11.0` giver 5.11.0.) Scriptet skriver *"Done."* og starter først selve skiftet i baggrunden 20 sekunder senere. **Luk ikke sessionen**, før gatewayen selv genstarter. Lukker du for tidligt, stopper systemd baggrundsprocessen, og der sker ingenting. Hos læreren tog nedgraderingen 6.6.0 → 5.11.0 ca. 3 minutter.
+
+Det er læreren, der nedgraderer. I skal ikke gøre det i forløbet.
+
+## Hvorfor KerOS 6 er mere sikker
+
+| Problem i KerOS 5 | Løsning i KerOS 6 |
+|---|---|
+| root kan logge ind med SSH og password, og passwordet kan regnes ud fra hostnavnet | Ingen password-login over SSH. root kan slet ikke logge ind med SSH |
+| Man arbejder altid som root, så én fejl kan ødelægge alt | Man arbejder som `admin` og bruger `sudo` kun, når det er nødvendigt |
+| Samme admin-password på alle gateways | Unikt fabrikspassword (fra 6.4), ellers tvunget skift ved første login, og `pam_pwquality` afviser svage passwords |
+| Webgrænsefladen kører over http (før 5.10 kun http) | Cockpit kører altid over https |
+| En gateway med standard-password kan stå åben i årevis | Webgrænsefladen lukker, hvis der ikke er sat et password inden for en time efter opstart |
+| Opdateringer kræver, at man henter `.ipk`-filer i hånden | Opdateringer med `apt` fra Kerlinks pakkearkiv |
+| Kun begrænset sikkerhedssupport | Fuld sikkerhedssupport (se ovenfor) |
+
+Det selvsignerede certifikat betyder, at browseren advarer første gang. Forbindelsen er stadig krypteret, men browseren kan ikke vide, om det er den rigtige gateway. Accepterer du advarslen på et ukendt netværk, kan du i princippet tale med en anden maskine.
+
+## Dokumentation
+
+Kerlink har to helt adskilte dokumentationssider. Brug den, der passer til gatewayens version: kommandoer fra KerOS 5-wikien virker ofte ikke på KerOS 6, og omvendt.
+
+### KerOS 5 (firmware 5.x): Wirnet-wikien
+
+Wikien er skrevet til "KerOS firmware since v4.x", så mange eksempler viser KerOS 4. Det meste gælder også 5.x.
+
+| Side | Hvad du finder |
+|---|---|
+| [Forside](https://docs.kerlink.com/wirnet-productline/doku.php) | Hvad KerOS er, hvilke gateways wikien dækker, og menuen til resten |
+| [Last version](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:firmware:lastversion) | Nyeste KerOS 5 (5.12.5): ændringer, kendte fejl, hvilke opgraderinger der kræver liveburner, og download af pakker og toolchain med MD5-tjeksum |
+| [Software updates](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:keros_custo:sw_updates) | Opdatering med `.ipk` over netværket (`scp` + `kerosd -u`), via webgrænsefladen eller USB-nøgle, og fejlkoderne i `/user/.update` |
+| [Connection credentials](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:systeme_mana:connection_credentials) | Brugerne `root`, `admin`, `usbuser` og `support`, reglen for root-passwordet, hostnavne og SSH/SCP-adgang |
+| [Basic Station forwarder](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:lora:basic_station_forwarder) | Installation af Basic Station som `.ipk`, `klk_bs_config`, filerne i `/user/basic_station/etc/` og hvad LED'erne betyder |
+| [FAQ](https://docs.kerlink.com/faq/) | Kerlinks support-FAQ: standard-passwords, fabriksnulstilling, opsætning mod TTN, fejlfinding på noder og Wanesy Management Cockpit. Mest skrevet til firmware 3.x og 4.x, intet om KerOS 6 |
+
+### KerOS 6 (firmware 6.x): keros.docs.kerlink.com
+
+<!-- Beskrivelserne er tjekket mod siderne 7.12.2026 (hentet med curl). -->
+
+| Side | Hvad du finder |
+|---|---|
+| [Releases](https://keros.docs.kerlink.com/releases) | Alle KerOS 6-versioner med dato, hvilken der er `stable` og `testing` (pt. 6.6.0), og hvordan man skifter kanal i `keros-deb.list` |
+| [Release 6.0](https://keros.docs.kerlink.com/releases/release-6-0) | Den første KerOS 6 og de store ændringer fra KerOS 5: apt, systemd, ny webgrænseflade og ny sikkerhedspolitik |
+| [Release 6.3](https://keros.docs.kerlink.com/releases/release-6-3) | Basic Station installeret som standard, `lorafwd` ikke længere slået til, Yocto kirkstone |
+| [Release 6.6](https://keros.docs.kerlink.com/releases/release-6-6) | Den version, vores gateways kører: ændringer, kendte begrænsninger og installer-pakkerne til migrering uden internet |
+| [First steps](https://keros.docs.kerlink.com/getting-started/first-steps) | Forbind til gatewayen med Ethernet, USB-kabel eller gatewayens eget Wi-Fi, som er tændt den første time efter opstart |
+| [Migration from KerOS 5.x](https://keros.docs.kerlink.com/getting-started/migration) | Krav (5.1+, `sb_lock=0`), migrering med Magic Link, webgrænseflade eller `.ipk`, hvad der følger med, og fejlfinding i `/.update/update.log` |
+| [Password management during migration](https://keros.docs.kerlink.com/getting-started/migration-password) | Hvad `admin` og `root` må på KerOS 6, at kun admin-passwordet flyttes med, og hvordan man lægger en SSH-nøgle klar til `admin` før migreringen |
+| [Web Administration Interface](https://keros.docs.kerlink.com/system/webui) | Cockpit: adresser (`klk-wifc-XXXXXX.local`, `192.168.120.1`), certifikatadvarslen, passwords og passwordregler, lukning efter en time uden password, og hvad de enkelte menuer gør |
+| [SSH connection](https://keros.docs.kerlink.com/system/login) | Lav et nøglepar (Linux: `ssh-keygen`, Windows: PuTTYgen), læg den offentlige nøgle ind i Cockpit, og SSH-certifikater |
+| [Firmware management](https://keros.docs.kerlink.com/system/firmware) | Geninstallation med SWUpdate, nedgradering, fabriksnulstilling (WPS-knappen eller `sudo reboot factory-reset`) og `reboot restore` |
+| [Packages management](https://keros.docs.kerlink.com/system/package) | `apt`, Kerlinks pakkearkiv, kanalerne `stable` og `testing`, automatisk genstart og automatiske opdateringer |
+| [LoRa daemon](https://keros.docs.kerlink.com/lora/lorad) | `lorad`, frekvensplaner (`EU868.json`) og `/etc/lorad/lorad.json` |
+| [Packet forwarder (lorafwd)](https://keros.docs.kerlink.com/lora/lorafwd) | UDP-forwarderen: `/etc/lorafwd.toml` med forklaring af alle felter, og værktøjet `lorafwdctl` |
+| [Basic Station](https://keros.docs.kerlink.com/lora/basicstation) | Kerlinks Basic Station: `klk_bs_config`, CUPS og LNS, filerne i `/etc/station/`, `cups.key` med TTN, og logs |
+| [LoRa use cases](https://keros.docs.kerlink.com/lora/use-cases) | Opsætning mod netværksservere (ChirpStack, TTN, Loriot, AWS, Actility). Til TTN findes `klk_ttn_config`, som kun kan bruges én gang pr. gateway |
+| [Troubleshooting](https://keros.docs.kerlink.com/troubleshooting) | Logs med `journalctl -u <tjeneste>` og i `/var/log/syslog`, nyttige kommandoer, og `keros-getlog` til Kerlink-support |
+| [Security](https://keros.docs.kerlink.com/security_support) | Hvor længe KerOS 5 og KerOS 6 får sikkerhedsopdateringer |
+| [Resources](https://keros.docs.kerlink.com/resources) | Magic Links til nedgradering til KerOS 5.12.5 |
+
+## Eksempel: Find version, tjenester og logs
+
+De samme spørgsmål stillet til de to versioner. Log ind som beskrevet ovenfor (KerOS 5: `ssh root@<hostname>.local`, KerOS 6: `ssh admin@<hostname>.local` med din nøgle).
+
+```{.bash filename="KerOS 5, som root"}
+grep sw_version /tmp/sys_startup_status.json   # firmwareversion, fx 5.11.0_20240220160321
+cat /etc/version                               # samme version som tekst
+hostname                                       # klk-wifc-XXXXXX
+ls /etc/init.d/                                # tjenesternes startscripts
+monit summary                                  # hvilke tjenester monit overvåger, og om de kører
+grep DISABLE_ /etc/default/lorad /etc/default/lorafwd   # "yes" = slået fra
+tail -20 /var/log/lora.log                     # de sidste 20 linjer fra lorad og lorafwd
+```
+<!-- TJEK: monit summary, ls /etc/init.d og /var/log/lora.log på KerOS 5. (/etc/version nævnes af Kerlinks migreringsside.) -->
+
+```{.bash filename="KerOS 6, som admin"}
+cat /etc/os-release                            # VERSION_ID=6.6.0
+hostname
+systemctl list-units --type=service            # alle tjenester og deres tilstand
+systemctl status lorad lorafwd basicstation --no-pager
+sudo journalctl -u lorad -n 20 --no-pager      # de sidste 20 linjer fra lorad
+sudo tail -20 /var/log/station.log             # Basic Station logger her
+```
+
+## Nyttige kommandoer side om side
+
+| Opgave | KerOS 5 (som root) | KerOS 6 (som admin) |
+|---|---|---|
+| Log ind med SSH | `ssh root@<host>` (password) | `ssh admin@<host>` (nøgle) |
+| Version | `grep sw_version /tmp/sys_startup_status.json` | `cat /etc/os-release` |
+| Board-info (EUI m.m.) | `cat /tmp/board_info.json` | `cat /run/boardinfo.env` (også som miljøvariabler: `env \| grep EUI64`) |
+| Tjenesters tilstand | `monit summary` | `systemctl status <tjeneste>` |
+| Genstart en tjeneste | `/etc/init.d/lorafwd restart` | `sudo systemctl restart lorafwd` |
+| Slå en tjeneste til/fra ved opstart | `DISABLE_LORAFWD` i `/etc/default/lorafwd` | `sudo systemctl enable --now lorafwd` / `disable --now` |
+| Følg LoRa-loggen | `tail -f /var/log/lora.log` | `sudo journalctl -fu lorad` eller `sudo tail -f /var/log/lora.log` |
+| Basic Station-log | <!-- TJEK: logfil for Basic Station på KerOS 5 --> se wikien | `sudo tail -f /var/log/station.log` |
+| Logs til Kerlink-support | `get_logs` <!-- TJEK: findes get_logs på KerOS 5? --> | `sudo keros-getlog` (arkiv i `/var/tmp/`), eller Cockpit → *Diagnostic reports* |
+| Installér software | `.ipk` i `/user/.updates/`, `kerosd -u`, `reboot` | `sudo apt install <pakke>` |
+| Opdatér | ny `keros_x.y.z.ipk` som ovenfor | `sudo apt update && sudo apt dist-upgrade` |
+| Resultat af opdatering | `cat /user/.update` | `apt list --upgradable` (tom = alt opdateret) |
+| Skift password | `passwd <bruger>` | `passwd` (egen) eller `sudo passwd <bruger>` |
+| Tid og NTP | `date -u` | `timedatectl` |
+| Sikkerhedsindstilling før migrering | `cat /proc/cmdline` (`sb_lock=0`) | (ikke relevant) |
+| Fabriksnulstilling | WPS- og Reset-knappen | WPS-knappen eller `sudo reboot factory-reset` |
+
+## Øvelser
+
+KerOS 5-delene laver I, før I opgraderer jeres gateway i opgaven, eller på lærerens KerOS 5-gateway.
+
+1. **Hvilken version?** Log ind på en KerOS 5- og en KerOS 6-gateway, og find versionen på hver. Aflevér de to kommandoer og deres output.
+2. **Tjenester.** Find de tjenester, der har med LoRa at gøre, på begge versioner (KerOS 5: `/etc/init.d/` og `monit summary`, KerOS 6: `systemctl list-units --type=service`). Skriv for hver tjeneste én linje om, hvad den laver, og om den kører.
+3. **Logs.** Vis de sidste 20 linjer af `lorad`'s log på begge versioner. Hvor står de, og hvilken kommando brugte du? Prøv også `journalctl -u basicstation` og `/var/log/station.log` på KerOS 6. Hvor står Basic Stations log?
+4. **Find svaret i den rigtige dokumentation.** Brug kun Kerlinks sider under [Dokumentation](#dokumentation). Skriv svaret og linket til siden:
+
+   a. Hvad er den nyeste KerOS 5-version?
+   b. Hvordan fabriksnulstiller man en KerOS 6-gateway fra kommandolinjen?
+   c. Hvilke brugere findes på KerOS 5, og hvad bruges `support` til?
+   d. Hvad betyder den grønne og den røde LED, når Basic Station kører?
+   e. Hvor længe får KerOS 5 og KerOS 6 sikkerhedsopdateringer?
+5. **Sikkerhed.** Forklar med dine egne ord, hvorfor KerOS 5's root-password er et problem, og hvilke tre ting i KerOS 6 der løser det. Hvorfor virker `ssh-copy-id` ikke på KerOS 6?
+6. *Ekstra:* **Opdateringer.** Kør `sudo apt update` og `apt list --upgradable` på KerOS 6, og se `systemctl list-timers`. Skal en gateway, der sidder ude hos en kunde, opdatere sig selv automatisk? Skriv tre argumenter for og tre imod (tænk på genstarter, nedetid og sikkerhedshuller).
+
+## Typiske fejl
+
+- **Kommandoen findes ikke.** `systemctl` på KerOS 5 eller `/etc/init.d/…` på KerOS 6: tjek versionen først.
+- **`Permission denied (publickey)` på KerOS 6.** Du prøver med password, med `root` eller med den forkerte nøgle. Brug `admin` og `-i <din private nøgle>`.
+- **`REMOTE HOST IDENTIFICATION HAS CHANGED`.** Gatewayen har fået en ny SSH-hostnøgle efter opgradering eller fabriksnulstilling. Fjern den gamle med `ssh-keygen -R <hostname>.local` (og `-R <ip>`). Får du advarslen uden at have gjort noget ved gatewayen, så stop og spørg.
+- **`Permission denied` eller "must be root" på KerOS 6.** Du har glemt `sudo`.
+- **Webgrænsefladen siger "This service has been deactivated".** Admin-passwordet var tomt, og ingen satte det inden for en time. Genstart gatewayen.
+- **"There were too many logins for 'admin'".** Cockpit tillader kun et begrænset antal samtidige logins. Log ud i andre faner, og vent et par minutter.
+- **Magic Link fejler med https.** Uret står forkert lige efter opstart. Vent 1-2 minutter, og tjek `date -u`.
+- **Migreringen afbrudt af strømsvigt.** Gatewayen kan komme op med ødelagte filer (fx en tom `/etc/lorad/lorad.json`). Sig det til læreren, som fabriksnulstiller den.
+- **Vejledningen passer ikke.** Mange vejledninger på nettet er skrevet til KerOS 4 eller 5 (fx TTN's gamle side om KerOS). Se efter, hvilken version de bruger.
+
+## Kilder
+
+- Kerlink, KerOS 5-wiki: [Forside](https://docs.kerlink.com/wirnet-productline/doku.php), [Last version](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:firmware:lastversion), [Software updates](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:keros_custo:sw_updates), [Connection credentials](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:systeme_mana:connection_credentials), [Basic Station forwarder](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:lora:basic_station_forwarder), [FAQ](https://docs.kerlink.com/faq/)
+- Kerlink, KerOS 6: [Releases](https://keros.docs.kerlink.com/releases), [Release 6.0](https://keros.docs.kerlink.com/releases/release-6-0), [Release 6.3](https://keros.docs.kerlink.com/releases/release-6-3), [Release 6.6](https://keros.docs.kerlink.com/releases/release-6-6), [First steps](https://keros.docs.kerlink.com/getting-started/first-steps), [Migration from KerOS 5.x](https://keros.docs.kerlink.com/getting-started/migration), [Password management during migration](https://keros.docs.kerlink.com/getting-started/migration-password), [Web UI](https://keros.docs.kerlink.com/system/webui), [SSH connection](https://keros.docs.kerlink.com/system/login), [Firmware management](https://keros.docs.kerlink.com/system/firmware), [LoRa daemon](https://keros.docs.kerlink.com/lora/lorad), [lorafwd](https://keros.docs.kerlink.com/lora/lorafwd), [Packages management](https://keros.docs.kerlink.com/system/package), [Basic Station](https://keros.docs.kerlink.com/lora/basicstation), [LoRa use cases](https://keros.docs.kerlink.com/lora/use-cases), [Troubleshooting](https://keros.docs.kerlink.com/troubleshooting), [Security](https://keros.docs.kerlink.com/security_support), [Resources](https://keros.docs.kerlink.com/resources)
+- Kerlink: [KerOS 6.4-notifikation](https://notification.docs.kerlink.com/october-16th-2025-keros-6-4/) (unikt fabrikspassword, RED Cyber, genstart efter apt)
+- CVE: [CVE-2024-32384](https://www.cve.org/CVERecord?id=CVE-2024-32384), [CVE-2024-32388](https://www.cve.org/CVERecord?id=CVE-2024-32388)
+- ThingPark: [Kerlink base stations](https://docs.thingpark.com/thingpark-enterprise/latest/docs/user-guide/base-stations/connect-new-base-station/install-thingpark-image/kerlink-base-stations) (versionskommandoer for KerOS 5 og 6, `sb_lock`, `reboot factory-reset`)
+- Lærerens afprøvning 6.12.2026: migrering 5.11 → 6.6.0, fabriksnulstilling på begge versioner, nedgradering 6.6.0 → 5.11.0 og Basic Station mod TTN

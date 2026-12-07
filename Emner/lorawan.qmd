@@ -1,0 +1,368 @@
+---
+title: "Intro til LoRaWAN"
+subtitle: "Langtrækkende radio med lavt strømforbrug, og hvad det koster"
+date: 2026-12-06
+maalpinde: [7, 8]
+draft: true
+---
+
+<!-- IKKE AFPRØVET: eksemplerne er tjekket mod dokumentationen, men ikke kørt. -->
+
+<!--
+TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
+1. Kør airtime.py (python3 airtime.py) og sammenlign tallene med tabellen i afsnittet "Airtime i tal" og med TTN's airtime-calculator (EU868, uplink, 2 bytes).
+2. Kør payload.py og tjek, at den skriver 09 2e og fe 0c.
+2a. TJEK: airtime-formlen i airtime.py er skrevet efter Semtechs SX127x-datablad uden at være hentet fra kilden. Tallene for 2 bytes passer med lærerens materiale (≈ 50 ms / > 1 s), men sammenlign alle SF med airtime-calculatoren.
+2b. TJEK: airtime for 20 bytes (SF7 ≈ 72 ms, SF12 ≈ 1810 ms) i afsnittet "Små binære payloads".
+3. TJEK: maksimal payload pr. data rate i EU868 (51 bytes på SF12) mod RP002/TTN.
+4. TJEK: sammenligningstabellen LoRaWAN / NB-IoT / Wi-Fi / BLE (rækkevidde og strømforbrug er grove tommelfingerregler).
+5. TJEK: TTN's standard RX1-forsinkelse på 5 s gælder også for jeres enheder (se join-accept / enhedens MAC-indstillinger i konsollen).
+6. TJEK: _fagbeskrivelse/fagbeskrivelse.md er stadig skabelonen; målpind 7 og 8 er taget fra noter/17683-IoT og Embeddede Linux systemer.md.
+7. TJEK: linkene til lorawan-gateways.qmd, kerlink-ifemtocell.qmd, keros.qmd, lorawan-noegler.qmd og de to opgaver virker, når siderne findes.
+8. BILLEDE: noden og gatewayen på bordet.
+9. BILLEDE: Live data i TTN-konsollen med en uplink, der er hørt af flere gateways.
+10. BILLEDE: TTN's airtime-calculator med 2 bytes på EU868.
+11. Fjern IKKE AFPRØVET, denne tjekliste og alle TJEK/BILLEDE-kommentarer.
+-->
+
+Forestil dig et serverrum i kælderen, en mark uden for byen eller en vandmåler i en brønd. Der er ingen Wi-Fi, ingen strømstik, og sensoren skal køre på batteri i flere år. Det er den slags opgaver, LoRaWAN er lavet til: små beskeder, sjældent, over lang afstand og med meget lavt strømforbrug. Til gengæld må du næsten ingenting sende, og det skal du designe dit system efter.
+
+## Formål
+
+- Du kan forklare forskellen på LoRa og LoRaWAN.
+- Du kan vurdere, hvornår LoRaWAN er et godt valg, og hvornår Wi-Fi, BLE eller NB-IoT er bedre.
+- Du kan tegne og forklare kæden fra node til jeres egen backend: end device, gateway, network server, application server og join server.
+- Du kan forklare spreading factor, airtime og duty cycle, og regne ud, hvor ofte en node må sende på The Things Network.
+- Du kan forklare, hvorfor en Class A-node først får en downlink efter sin næste uplink.
+- Du kan forklare, hvem der kan læse hvad i et LoRaWAN-netværk, og hvorfor payloads skal være små og binære.
+
+## Målpinde
+
+Siden arbejder med målpind 7 og 8 (se [Læringsmål](../laeringsmaal.qmd)).
+
+<!-- TJEK: _fagbeskrivelse/fagbeskrivelse.md er endnu ikke udfyldt. Numrene er taget fra lærerens noter: 7 = IoT-system med sensorer, der sender til en skyløsning; 8 = sikkerhed og best practice. -->
+
+## Forudsætninger
+
+- Du kan programmere i C# eller Python og kender JSON.
+- Du ved, hvad bits, bytes og hexadecimale tal er.
+- En TTN-konto på <https://eu1.cloud.thethings.network> (lektien før forløbet).
+- Resten forklares på siden. De id'er og nøgler, som LoRaWAN bruger, er samlet på [LoRaWAN-nøgler og id'er](lorawan-noegler.qmd).
+
+## LoRa og LoRaWAN
+
+De to ord bliver tit blandet sammen, men de er to lag:
+
+- **LoRa** (*Long Range*) er selve radioteknikken, altså måden bits bliver lavet om til radiobølger på. LoRa bruger [Chirp Spread Spectrum]{lang="en"} (CSS): hvert symbol er en tone, der glider op i frekvens (en *chirp*). Det gør signalet svært at forstyrre, så en modtager kan høre det, selv når det er svagere end støjen. LoRa er udviklet af firmaet Semtech.
+- **LoRaWAN** er protokollen ovenpå (MAC-laget). Den bestemmer, hvordan beskederne ser ud, hvordan en node melder sig på netværket, hvordan data krypteres, og hvornår noden må sende og lytte. LoRaWAN er en åben standard, som vedligeholdes af LoRa Alliance.
+
+Sammenlign med Wi-Fi: radiodelen og protokollen er også to ting dér, men du ser dem sjældent hver for sig. Med LoRa kan du godt sende rå LoRa-pakker mellem to boards uden LoRaWAN. Så får du bare ingen netværk, ingen kryptering og ingen gateways.
+
+## LPWAN: hvornår er LoRaWAN et godt valg?
+
+LoRaWAN er et **LPWAN** ([Low Power Wide Area Network]{lang="en"}): et netværk til enheder, der skal nå langt og bruge meget lidt strøm. TTN skriver, at en gateway kan nå over 10 km på landet og op til 3 km i tæt by. Indendørs, gennem beton og ned i kældre, er det meget mindre. Til gengæld er datahastigheden lav: fra nogle få hundrede bit/s til omkring 5,5 kbit/s.
+
+| | LoRaWAN | NB-IoT | Wi-Fi | BLE |
+|---|---|---|---|---|
+| Rækkevidde | km | km (mobilnettet) | 10-50 m | 10-30 m |
+| Strømforbrug | meget lavt | lavt | højt | meget lavt |
+| Datamængde | få bytes, sjældent | lidt mere | meget | moderat |
+| Frekvens | gratis bånd (868 MHz) | teleselskabets bånd | gratis (2,4/5 GHz) | gratis (2,4 GHz) |
+| Pris pr. enhed i drift | gratis på TTN | abonnement/SIM | gratis | gratis |
+| Egen infrastruktur | gateway (eller andres) | nej, mobilmaster | router | telefon eller hub |
+
+<!-- TJEK: tallene i tabellen er grove tommelfingerregler, ikke fra en officiel kilde. Ret dem, hvis I bruger andre tal i undervisningen. -->
+
+**Godt valg:** temperatur i et serverrum, fugt i en mark, fyldniveau i skraldespande, vandlækage, en dør der er åben eller lukket. Fælles for dem: få bytes, få gange i timen, og det gør ikke noget, hvis en enkelt måling går tabt.
+
+**Dårligt valg:**
+
+- Billeder, lyd, video eller firmwareopdateringer: alt for meget data.
+- Noget, der skal reagere med det samme, fx at låse en dør op fra en app. En downlink kan tage minutter (se [Class A](#enhedsklasser-a-b-og-c)).
+- Betalinger og andet, hvor hver besked *skal* frem. LoRaWAN giver ingen garanti for levering.
+- En enhed, der alligevel står ved siden af en router og har strøm: så er Wi-Fi nemmere.
+
+## Arkitekturen
+
+LoRaWAN er bygget som en "stjerne af stjerner": mange noder sender til mange gateways, og alle gateways sender videre til én central server. Sådan ser jeres opstilling ud:
+
+```{mermaid}
+%%| fig-cap: "Kæden fra node til backend. Begge gateways hører den samme uplink; network serveren beholder kun én kopi."
+flowchart LR
+  N["End device<br>The Things Uno + DS1820"] -. "LoRa, EU868" .-> G1["Gateway<br>Kerlink iFemtoCell"]
+  N -. "LoRa, EU868" .-> G2["Anden gateway<br>(fx nabogruppens)"]
+  G1 -- "internet" --> NS
+  G2 -- "internet" --> NS
+  subgraph TTN["The Things Network, cluster eu1"]
+    JS["Join Server<br>join og nøgler"] --- NS["Network Server<br>fjerner dubletter"]
+    NS --> AS["Application Server<br>dekrypterer, payload formatter"]
+  end
+  AS -- "MQTT over TLS" --> B["Jeres backend<br>C# eller Python"]
+  B --> DB[("Database")]
+  B -. "downlink (alarm)" .-> AS
+```
+
+**End device** (node): sensoren eller aktuatoren. Hos jer er det The Things Uno, et Arduino Leonardo-board med et Microchip RN2483 LoRaWAN-modul og en DS1820-temperatursensor. Noden kører typisk på batteri og sover det meste af tiden.
+
+**Gateway**: en radio-modtager med internetforbindelse. Den lytter på flere kanaler på én gang og sender alt, hvad den hører, videre til network serveren. Den forstår ikke indholdet og kan ikke læse payloaden. Hos jer er det en Kerlink Wirnet iFemtoCell (se [Kerlink iFemtoCell](kerlink-ifemtocell.qmd) og [LoRaWAN-gateways](lorawan-gateways.qmd)).
+
+En node er **ikke** forbundet til en bestemt gateway, som en telefon er forbundet til en Wi-Fi-router. Den sender bare ud i luften, og alle gateways inden for rækkevidde, der er tilsluttet TTN, sender beskeden videre, også selvom gatewayen tilhører en anden. Derfor kan jeres node komme på TTN via underviserens gateway, uden at I har adgang til den.
+
+**Network Server**: hjernen i netværket. Den tjekker, at beskeden er ægte og ikke set før, **fjerner dubletter**, når flere gateways har hørt den samme besked, og vælger hvilken gateway der skal sende en eventuel downlink. I TTN's MQTT-besked kan I se, hvor mange gateways der hørte beskeden: `rx_metadata` har én post pr. gateway, men beskeden kommer kun én gang.
+
+**Application Server**: dekrypterer payloaden, kører jeres **payload formatter** (et lille JavaScript, der laver bytes om til fx `{"temperature": 23.5}`) og sender resultatet videre til jeres egen backend, fx via MQTT. Downlinks fra backenden går den anden vej.
+
+**Join Server**: kender nodens hemmelige rodnøgle (AppKey) og står for selve indmeldingen (*join*), hvor der laves nye sessionsnøgler.
+
+I TTN kører network server, application server og join server alle hos TTN. Den del, I selv skriver, starter ved MQTT.
+
+::: {.billede-mangler}
+Noden (The Things Uno med DS1820 på breadboard) og Kerlink-gatewayen på bordet, så eleverne kan se begge ender af radioforbindelsen. Se lignende billeder: [The Things Uno](https://www.thethingsnetwork.org/docs/devices/uno/).
+:::
+
+## Radio: EU868, spreading factor og airtime
+
+### EU868
+
+I Europa sender LoRaWAN i det licensfri bånd 863-870 MHz, kaldet **EU868**. Licensfrit betyder, at alle må bruge det uden tilladelse, men med regler for, hvor meget man må sende. TTN's frekvensplan for Europa har otte LoRa-kanaler mellem 867,1 og 868,5 MHz til uplinks. Downlinks i det andet modtagevindue (RX2) sendes på 869,525 MHz med SF9. Det er det, "SF9 for RX2" i navnet på frekvensplanen *Europe 863-870 MHz (SF9 for RX2 - recommended)* betyder. Standarden siger SF12 her, så noden skal kende TTN's valg. Det får den, når den joiner.
+
+### Spreading factor
+
+**Spreading factor** (SF) bestemmer, hvor lang hver chirp er. LoRaWAN bruger SF7 til SF12 (på 125 kHz båndbredde):
+
+- Ét trin højere SF halverer datahastigheden, så den samme besked tager cirka dobbelt så lang tid at sende.
+- Til gengæld kan en modtager høre et svagere signal: SF12 når længere end SF7.
+
+Kort sagt: **høj SF = lang rækkevidde, men lang airtime og mere strøm**. Tæt på en gateway, som i klasselokalet, bruger noden SF7. Med [Adaptive Data Rate]{lang="en"} (ADR) kan network serveren bede noden skrue ned for SF'en, når signalet er godt nok.
+
+### Airtime
+
+**Airtime** ([time on air]{lang="en"}) er den tid, radioen sender. Det er airtime, der bruger strøm og optager kanalen for alle andre. Airtime afhænger af SF, båndbredde og antallet af bytes. LoRaWAN lægger 13 bytes oveni jeres egen payload (header, tæller, port og en kontrolsum, MIC), så selv en besked på 2 bytes fylder 15 bytes i luften.
+
+Airtime for 2 bytes payload, EU868, 125 kHz:
+
+| SF | Airtime | Beskeder pr. døgn inden for 30 s (fair use) |
+|---|---|---|
+| SF7 | ca. 46 ms | ca. 650 |
+| SF8 | ca. 93 ms | ca. 320 |
+| SF9 | ca. 165 ms | ca. 180 |
+| SF10 | ca. 330 ms | ca. 90 |
+| SF11 | ca. 660 ms | ca. 45 |
+| SF12 | ca. 1155 ms | ca. 25 |
+
+Tallene er regnet med Python-scriptet i [Eksempel: beregn airtime](#eksempel-beregn-airtime). Du kan også slå dem op i TTN's [airtime-calculator](https://www.thethingsnetwork.org/airtime-calculator): vælg EU868, *Uplink* og skriv antallet af bytes.
+
+Jo højere SF, jo færre bytes må en besked også fylde. På SF12 er grænsen 51 bytes. <!-- TJEK: max payload 51 bytes for DR0-DR2 i EU868, jf. LoRaWAN Regional Parameters (RP001/RP002). TTN's airtime-calculator viser "remaining bytes". -->
+
+::: {.billede-mangler}
+Skærmbillede af TTN's airtime-calculator med EU868, Uplink og 2 bytes payload, hvor tabellen over alle data rates kan ses. Se: [LoRaWAN airtime calculator](https://www.thethingsnetwork.org/airtime-calculator).
+:::
+
+### Duty cycle
+
+Reglerne for EU868 begrænser, hvor stor en del af tiden en sender må være tændt: det er **duty cycle**. På de kanaler, LoRaWAN bruger til uplinks, er grænsen **1 %**. Har noden sendt i 46 ms, skal den vente mindst 99 × 46 ms ≈ 4,6 s, før den sender igen i samme delbånd. På SF12 er ventetiden næsten 2 minutter. Det er lov, ikke en anbefaling, og det gælder både noder og gateways. RN2483-modulet og TTN-biblioteket holder selv styr på det: sender du for tit, bliver beskeden afvist eller udsat.
+
+### TTN's fair use policy
+
+TTN er gratis, og alle deler de samme gateways. Derfor har TTN en **fair use policy**, som er langt strengere end duty cycle:
+
+- højst **30 sekunders uplink-airtime** pr. node pr. døgn (i gennemsnit)
+- højst **10 downlinks** pr. node pr. døgn. Bekræftelser (ACK) på [confirmed uplinks]{lang="en"} tæller med.
+
+På SF7 svarer 1 % duty cycle til 864 s airtime pr. døgn, men fair use giver kun 30 s. Det er fair use, der bestemmer, hvor ofte jeres node må sende.
+
+### Regneeksempel
+
+En besked på 2 bytes på SF7 tager ca. 46 ms. Rund op til 50 ms, så har du lidt luft:
+
+- 30 s / 0,05 s = **600 beskeder pr. døgn**
+- 24 × 60 × 60 s / 600 = 144 s, altså **én besked hver 2½ minut**
+
+Står noden langt fra gatewayen og skal bruge SF12, tager samme besked over 1 sekund. Så rækker budgettet kun til omkring 25 beskeder i døgnet, dvs. én pr. time. Derfor er det vigtigt at sende få bytes og placere gatewayen fornuftigt.
+
+## Aktivering: OTAA og ABP
+
+Før en node kan sende, skal den have en adresse på netværket (DevAddr) og to sessionsnøgler. Det kan ske på to måder:
+
+- **OTAA** ([Over-The-Air Activation]{lang="en"}): noden kender sit DevEUI, et JoinEUI og en hemmelig AppKey. Den sender en *join-request*, og netværket svarer med en *join-accept*. Begge sider regner så de samme nye sessionsnøgler ud, uden at nøglerne bliver sendt i luften. Hver ny join giver nye nøgler og nye tællere. TTN anbefaler OTAA, og det er det, I bruger.
+- **ABP** ([Activation By Personalization]{lang="en"}): adresse og sessionsnøgler skrives fast ind i noden. Ingen join. Det lyder nemt, men nøglerne kan ikke skiftes, og noden skal huske sin beskedtæller, også når strømmen går. Starter tælleren forfra, afviser netværket beskederne som gentagelser.
+
+Hvad hvert id og hver nøgle er, og hvor I finder dem, står på [LoRaWAN-nøgler og id'er](lorawan-noegler.qmd).
+
+## Enhedsklasser A, B og C
+
+LoRaWAN har tre klasser for, hvornår noden lytter efter downlinks:
+
+| Klasse | Hvornår lytter noden? | Strøm | Forsinkelse på downlink |
+|---|---|---|---|
+| **A** | kun i to korte vinduer lige efter sin egen uplink | lavest | høj: først efter næste uplink |
+| **B** | som A, plus faste tidspunkter (*ping slots*) styret af beacons fra gatewayene | mellem | lav |
+| **C** | næsten hele tiden, undtagen når den selv sender | højest (typisk strømforsyning) | lavest |
+
+Alle noder kan Class A, og det er den, I bruger. Det vigtige at forstå:
+
+1. Noden sender en uplink.
+2. Efter en fast forsinkelse åbner den et kort modtagevindue (RX1) og lidt senere et til (RX2). I TTN er forsinkelsen til RX1 normalt 5 sekunder. <!-- TJEK: The Things Stack sætter Rx1Delay til 5 s som standard (MAC settings-dokumentationen). Tjek værdien for jeres enheder i konsollen. -->
+3. Hører den ingenting, sover den til næste uplink.
+
+Når jeres backend sender en downlink, kan TTN altså ikke bare sende den. Den lægges i kø og sendes først i vinduet efter nodens **næste** uplink. Sender noden hvert minut, kan der gå op til et minut, før alarm-LED'en tænder. Sender den hver time, kan der gå en time. Det er prisen for, at noden kan sove og køre på batteri.
+
+## Sikkerhed
+
+LoRaWAN krypterer og signerer alle beskeder med AES-128. Der er to sessionsnøgler (i LoRaWAN 1.0.x, som jeres noder bruger):
+
+- **NwkSKey** (Network Session Key) deles mellem noden og network serveren. Den bruges til MIC'en, en kryptografisk kontrolsum, der viser, at beskeden kommer fra den rigtige node og ikke er ændret undervejs.
+- **AppSKey** (Application Session Key) deles mellem noden og application serveren. Den krypterer selve payloaden.
+
+Det betyder:
+
+- **Gatewayen kan ikke læse payloaden.** Den videresender bare krypterede bytes. Derfor er det ufarligt, at en fremmed gateway sender jeres beskeder videre, og at jeres gateway sender andres.
+- **Network serveren kan heller ikke læse payloaden**, kun tjekke at den er ægte.
+- Payloaden er krypteret **end-to-end** mellem noden og application serveren. Men læg mærke til, at på TTN kører application serveren hos TTN. TTN dekrypterer altså jeres data for at køre payload formatteren. Har du brug for, at ingen andre end dig kan læse data, skal du selv kryptere payloaden eller drive din egen application server.
+- Vejen fra TTN til jeres backend beskyttes af TLS (MQTT på port 8883) og en API-nøgle.
+
+Hemmelighederne er AppKey (i firmwaren) og API-nøglen (i backenden). De skal aldrig i koden eller i Git: læg dem i en fil, der står i `.gitignore`, eller i en miljøvariabel.
+
+## Små binære payloads
+
+Med 30 sekunders airtime om dagen tæller hver byte. Sammenlign:
+
+| Format | Indhold | Bytes |
+|---|---|---|
+| JSON | `{"temperature":23.5}` | 20 |
+| Tekst | `23.50` | 5 |
+| int16, °C × 100 | `09 2E` | 2 |
+
+Med JSON bliver beskeden 33 bytes i luften (20 + 13), med int16 kun 15. På SF7 er det forskellen på ca. 72 ms og 46 ms, og på SF12 på ca. 1,8 s og 1,2 s. <!-- TJEK: tallene for 20 bytes er regnet i hånden med formlen i airtime.py (SF7 ≈ 72 ms, SF12 ≈ 1810 ms). Kontrollér i airtime-calculatoren. -->
+
+Derfor sender noden tal som bytes, og application serveren laver dem om til JSON med payload formatteren. Så betaler kun internettet for de lange feltnavne, ikke radioen. To ting skal begge ender være enige om:
+
+- **Byterækkefølge** ([endianness]{lang="en"}): sendes den mest betydende byte først (big-endian) eller sidst?
+- **Fortegn**: kan tallet være negativt? Et `int16` kan være fra -32768 til 32767.
+
+Fast komma er et godt trick: gang med 100 og send et heltal, i stedet for at sende et kommatal.
+
+## Eksempel: beregn airtime
+
+Scriptet regner airtime for en LoRaWAN-uplink ud fra formlen i Semtechs datablad for LoRa-radioer og viser <!-- TJEK: formlen er ikke hentet fra Semtechs datablad, men skrevet efter hukommelsen og regnet efter i hånden. Sammenlign output med TTN's airtime-calculator. -->, hvor mange beskeder der er plads til i TTN's fair use. Opret `airtime.py` i en tom mappe:
+
+```{.python filename="airtime.py"}
+"""Airtime for en LoRaWAN-uplink i EU868 og antal beskeder inden for TTN's fair use."""
+import math
+
+PAYLOAD_BYTES = 2            # jeres egen payload (temperatur som int16)
+LORAWAN_OVERHEAD = 13        # MHDR 1 + FHDR 7 + FPort 1 + MIC 4
+BANDWIDTH_HZ = 125_000       # EU868 bruger 125 kHz på SF7-SF12
+CODING_RATE = 1              # 1 betyder 4/5, som LoRaWAN bruger
+PREAMBLE_SYMBOLS = 8         # LoRaWAN's præambel
+FAIR_USE_SECONDS = 30        # TTN: uplink-airtime pr. node pr. døgn
+
+
+def airtime_ms(payload_bytes, sf):
+    """Tid i luften i millisekunder for en uplink (eksplicit header og CRC slået til)."""
+    symbol_ms = (2 ** sf) / BANDWIDTH_HZ * 1000
+    # Ved lange symboler (SF11 og SF12 på 125 kHz) skal radioen bruge
+    # "low data rate optimize", som pakker færre bits i hvert symbol
+    low_dr = 1 if symbol_ms > 16 else 0
+    phy_bytes = payload_bytes + LORAWAN_OVERHEAD
+    bits = 8 * phy_bytes - 4 * sf + 28 + 16      # +16 for CRC, header er med
+    payload_symbols = 8 + max(math.ceil(bits / (4 * (sf - 2 * low_dr))) * (CODING_RATE + 4), 0)
+    return (PREAMBLE_SYMBOLS + 4.25 + payload_symbols) * symbol_ms
+
+
+def main():
+    print(f"Payload: {PAYLOAD_BYTES} bytes (+{LORAWAN_OVERHEAD} bytes LoRaWAN)")
+    for sf in range(7, 13):
+        ms = airtime_ms(PAYLOAD_BYTES, sf)
+        per_day = int(FAIR_USE_SECONDS * 1000 // ms)
+        interval_s = 24 * 60 * 60 / per_day
+        print(f"SF{sf:<2}  {ms:7.1f} ms  {per_day:4d} beskeder/døgn  "
+              f"højst hver {interval_s:6.0f} s")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Kør det med `python3 airtime.py`. Du skal se cirka 46 ms og 647 beskeder på SF7 og cirka 1155 ms og 25 beskeder på SF12. Ret `PAYLOAD_BYTES` og se, hvad der sker.
+
+## Eksempel: temperatur som to bytes
+
+Sådan pakker du en temperatur som et big-endian `int16`, ganget med 100. Det er samme format, som firmwaren i opgaven sender. Opret `payload.py`:
+
+```{.python filename="payload.py"}
+"""Pak og pak en temperatur ud som int16 big-endian (°C × 100)."""
+import struct
+
+FORMAT = ">h"   # > = big-endian, h = int16 med fortegn
+
+
+def pack_temperature(celsius):
+    # Fast komma: 23.50 °C bliver til heltallet 2350
+    return struct.pack(FORMAT, round(celsius * 100))
+
+
+def unpack_temperature(data):
+    (raw,) = struct.unpack(FORMAT, data)
+    return raw / 100
+
+
+for temp in (23.5, -5.0):
+    data = pack_temperature(temp)
+    print(f"{temp:6.2f} °C -> {data.hex(' ')} -> {unpack_temperature(data)} °C")
+```
+
+`python3 payload.py` skal skrive `09 2e` for 23,50 °C og `fe 0c` for -5,00 °C. I opgaven skriver I det samme i JavaScript i TTN's payload formatter. Her har Python klaret fortegnet for jer; i JavaScript skal I selv.
+
+## Øvelser
+
+1. **LoRa eller LoRaWAN?** Forklar med dine egne ord forskellen på LoRa og LoRaWAN. Hvilken af dem bestemmer, at payloaden er krypteret?
+2. **Rollerne.** Hvad er forskellen på en gateway, en network server og en application server? Hvem af dem kan læse temperaturen i klartekst?
+3. **Mange gateways.** Tre gateways i lokalet hører jeres node. Hvor mange gange får jeres backend beskeden? Hvor i MQTT-beskeden kan I se, at tre gateways hørte den?
+4. **Teknologivalg.** Vælg den bedste teknologi (LoRaWAN, NB-IoT, Wi-Fi eller BLE) og begrund kort: (a) fugtmåler i en kornsilo 2 km fra gården, (b) overvågningskamera i et lager, (c) pulsmåler, der sender til en telefon, (d) GPS-tracker på en lastbil, der kører gennem hele Europa.
+5. **Airtime.** Åbn TTN's [airtime-calculator](https://www.thethingsnetwork.org/airtime-calculator). Vælg EU868 og *Uplink*. Find airtime for 2 bytes og for 20 bytes (JSON-versionen) på SF7 og på SF12. Hvor mange gange længere tager SF12 end SF7?
+6. **Sendeinterval.** Noden sender 2 bytes på SF7. Hvor ofte må den sende, (a) hvis den kører hele døgnet, og (b) hvis den kun kører de 6 timer, undervisningen varer? Er et interval på 60 s i orden på selve dagen? Aflever udregningen.
+7. **SF12.** Samme node flyttes ned i kælderen og skal bruge SF12. Hvor ofte må den nu sende? Hvor lang er pausen, som 1 % duty cycle kræver efter hver besked?
+8. **Class A.** Jeres backend sender en alarm-downlink kl. 10:00:30. Noden sender hvert minut, sidst kl. 10:00:00. Hvornår tænder LED'en tidligst? Hvad ville ændre sig med Class C, og hvorfor bruger I ikke den?
+9. **Downlink-budget.** Hvorfor må backenden ikke sende en alarm-downlink efter *hver* måling over grænsen? Hvordan undgår I det?
+10. *Ekstra:* Kør `airtime.py` og ret den, så den også udskriver, hvor længe noden skal vente for at overholde 1 % duty cycle. Sammenlign med kolonnen *Duty cycle* i airtime-calculatoren.
+
+## Typiske fejl
+
+- **"Vi skal forbinde noden til vores gateway."** En LoRaWAN-node parres ikke med en gateway. Alle TTN-gateways inden for rækkevidde sender beskeden videre. Kommer der ingen data, så tjek først, at en gateway i nærheden står som *Connected* i TTN.
+- **JSON eller tekst i payloaden.** Det sluger airtime. Send bytes, og lav JSON i payload formatteren.
+- **Sende for tit.** "Hvert 5. sekund" bryder både duty cycle og fair use. Regn intervallet ud, før I skriver koden.
+- **At vente på en downlink, der aldrig kommer.** En Class A-node får først downlinken efter næste uplink. Vent et helt måleinterval.
+- **En downlink ved hver måling.** Der er kun 10 om dagen. Send kun, når tilstanden ændrer sig.
+- **Forkert byterækkefølge eller glemt fortegn.** Bytes i forkert rækkefølge gør 23,5 °C til 117,85 °C, og et glemt fortegn gør -5 °C til 650,36 °C. Test med både positive og negative tal.
+- **Forkert frekvensplan.** Enheden skal oprettes med *Europe 863-870 MHz (SF9 for RX2 - recommended)*, ellers fejler join og downlinks.
+- **Nøgler i Git.** AppKey og API-nøgler hører hjemme i `secrets.h`, `.env` eller miljøvariabler, aldrig i koden.
+
+## Videre i forløbet
+
+- Gatewayen og hvordan den taler med TTN: [LoRaWAN-gateways](lorawan-gateways.qmd), [Kerlink iFemtoCell](kerlink-ifemtocell.qmd) og [KerOS](keros.qmd).
+- Alle id'er og nøgler: [LoRaWAN-nøgler og id'er](lorawan-noegler.qmd).
+- Første opgave, en node på TTN: [LoRaWAN 00: node](../Opgaver/LoRaWAN_00_node.qmd).
+- Hele kæden med backend og alarm: [Serverrumsovervågning](../Opgaver/Serverrumsovervaagning.qmd).
+
+## Læs videre
+
+### The Things Network: LoRaWAN-dokumentationen
+
+TTN's egen gennemgang af LoRaWAN, kapitel for kapitel: [What are LoRa and LoRaWAN?](https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/), [arkitektur](https://www.thethingsnetwork.org/docs/lorawan/architecture/), [spreading factors](https://www.thethingsnetwork.org/docs/lorawan/spreading-factors/), [duty cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/), [enhedsklasser](https://www.thethingsnetwork.org/docs/lorawan/classes/) og [sikkerhed](https://www.thethingsnetwork.org/docs/lorawan/security/). Teksten er på engelsk og går mere i dybden end denne side, med små quizzer til sidst. Vær opmærksom på, at sikkerhedskapitlet kun beskriver LoRaWAN 1.0 og stadig bruger ordet *Handler* fra TTN's gamle version (V2) om det, der i dag hedder application server. Siden om duty cycle bruger også det gamle navn *The Things Stack Sandbox* om fair use policy.
+
+## Kilder
+
+- LoRa Alliance: [About LoRaWAN](https://lora-alliance.org/about-lorawan/)
+- The Things Network: [What are LoRa and LoRaWAN?](https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/)
+- The Things Network: [LoRaWAN Architecture](https://www.thethingsnetwork.org/docs/lorawan/architecture/)
+- The Things Network: [Spreading Factors](https://www.thethingsnetwork.org/docs/lorawan/spreading-factors/)
+- The Things Network: [Duty Cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/) (duty cycle i EU868 og fair use policy)
+- The Things Network: [Frequency Plans](https://www.thethingsnetwork.org/docs/lorawan/frequency-plans/)
+- The Things Network: [Device Classes](https://www.thethingsnetwork.org/docs/lorawan/classes/)
+- The Things Network: [Security](https://www.thethingsnetwork.org/docs/lorawan/security/)
+- The Things Network: [End Device Activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/)
+- The Things Network: [LoRaWAN airtime calculator](https://www.thethingsnetwork.org/airtime-calculator)
+- The Things Network forum: [Fair Use Policy explained](https://www.thethingsnetwork.org/forum/t/fair-use-policy-explained/1300) (ACK tæller med i de 10 downlinks)
+- The Things Industries: [ABP vs OTAA](https://www.thethingsindustries.com/docs/hardware/devices/concepts/abp-vs-otaa/)
+- The Things Industries: [MAC Settings](https://www.thethingsindustries.com/docs/hardware/devices/configuring-devices/mac-settings/) (Rx1Delay på 5 s)

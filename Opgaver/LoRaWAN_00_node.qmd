@@ -1,0 +1,108 @@
+---
+title: "LoRaWAN-opgave 00: Jeres node på TTN"
+subtitle: "The Things Uno sender data gennem underviserens gateway"
+date: 2026-12-06
+draft: true
+maalpinde: [7]
+format: {html: default, typst: default}
+---
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/gateway-00-node.md. Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: Ifølge underviser/uafproevet.md er det ikke afprøvet, at en elev med egen TTN-konto og egen applikation får uplinks gennem tec-kerlink-091633 og kan se gateway_id i rx_metadata. -->
+
+Før I selv arbejder med en gateway, får I jeres **The Things Uno** til at sende data til The Things Network (TTN). Det foregår gennem en gateway, der allerede er sat op og forbundet til TTN: underviserens Kerlink-gateway `tec-kerlink-091633`. I skal ikke røre gatewayen. Målet er at se jeres egne data i TTN så hurtigt som muligt.
+
+```
+[Jeres The Things Uno] ~~LoRa~~> [Underviserens gateway] ---> [TTN eu1] ---> [Jeres TTN-applikation]
+```
+
+Læs [Intro til LoRaWAN](../Emner/lorawan.qmd) først. Hvad alle id'er og nøgler er, står i [LoRaWAN-nøgler og id'er](../Emner/lorawan-noegler.qmd).
+
+## Det skal I bruge
+
+- The Things Uno og USB-kabel (DS1820-sensoren er ikke nødvendig endnu. Uden sensor sender noden `-127`)
+- VS Code med PlatformIO og startkoden `firmware/` fra underviseren
+- Jeres egen TTN-konto på <https://eu1.cloud.thethings.network/console>, meldt ind i skolens organisation `tec-iot` (se [lektien](LoRaWAN_lektie_TTN-konto.qmd))
+- At underviserens gateway står i lokalet og er tændt
+
+## Baggrund: hvem ejer hvad?
+
+| Del | Ejer | Hvad den ved |
+|---|---|---|
+| Noden og dens **AppKey** | Jer | Alt: nøglerne og data |
+| Gatewayen | Underviseren | Kun at der kom en LoRa-pakke: DevAddr, FCnt, signalstyrke. Ikke indholdet |
+| TTN-netværket | The Things Network | Videresender pakken til den applikation, noden tilhører |
+| Applikationen (i organisationen `tec-iot`) | Jer og underviseren | Jeres data, dekrypteret |
+
+I TTN's community-netværk videresender alle gateways pakker for alle noder. Jeres node kan derfor bruge underviserens gateway, uden at I har adgang til den.
+
+## Trin 1: Opret gruppens applikation i TTN
+
+Console → **Applications** → **+ Create application**:
+
+- **Owner:** `tec-iot` (skolens organisation, ikke jeres egen bruger)
+- **Application ID:** `tec-<hold>-gruppe-<nr>` (små bogstaver, tal og bindestreg)
+
+Applikationen skal ligge i `tec-iot`, fordi nodens DevEUI kun kan være registreret ét sted på TTN. Så kan underviseren rydde op, når forløbet er slut, og næste hold kan bruge noden.
+
+## Trin 2: Find nodens DevEUI
+
+1. Åbn mappen `firmware/` i VS Code (**File → Open Folder**).
+2. Kopiér `include/secrets.h.example` til `include/secrets.h` (med nullerne indtil videre).
+3. Klik **Upload** (→ i den blå statuslinje), og klik derefter **Monitor** (🔌) inden for 10 sekunder.
+4. Skriv **DevEUI** ned fra outputtet (linjen med `DevEUI` eller `hweui`).
+
+I monitoren står der `Join not accepted`. Det er forventet: TTN kender ikke noden endnu.
+
+## Trin 3: Registrér noden i jeres applikation
+
+Applikationen → **+ Register end device** → **Enter end device specifics manually**:
+
+| Felt | Værdi |
+|---|---|
+| Frequency plan | Europe 863-870 MHz (SF9 for RX2 - recommended) |
+| LoRaWAN version | 1.0.2 |
+| Regional Parameters version | RP001 Regional Parameters 1.0.2 revision B |
+| JoinEUI | `0000000000000000` |
+| DevEUI | det, I skrev ned |
+| AppKey | tryk **Generate** |
+| End device ID | fx `gruppe-<nr>-uno` |
+
+Kopiér AppKey ind i `include/secrets.h`:
+
+```{.c filename="include/secrets.h"}
+const char *appEui = "0000000000000000";
+const char *appKey = "<jeres AppKey, 32 hex-tegn>";
+```
+
+::: {.callout-warning}
+AppKey er hemmelig. `secrets.h` står i `.gitignore`. Vis ikke monitoren på storskærm, for biblioteket skriver AppKey ud.
+:::
+
+## Trin 4: Join og første data
+
+Upload igen, og åbn Monitor. Følg med i TTN: applikationen → jeres enhed → **Live data**.
+
+- I monitoren: `Join accepted`, derefter `Temperatur: …` og `Successful transmission` hvert minut.
+- I TTN: et *join*-event og derefter *uplink*-beskeder med payload (fx `08 8C`).
+
+Klik på en uplink i Live data, og find `rx_metadata`. Hvilken gateway hørte jeres besked?
+
+## Spørgsmål
+
+1. Hvilken gateway modtog jeres beskeder (`gateway_id`), og hvad var RSSI og SNR? Flyt noden længere væk. Hvad sker der med tallene?
+2. Underviseren kan se trafikken på sin gateway. Hvad kan underviseren se om jeres beskeder, og hvad kan underviseren *ikke* se?
+3. Hvorfor kunne jeres node bruge en gateway, I ikke har adgang til?
+4. Hvad sker der, hvis to gateways hører samme besked? (Tip: se `rx_metadata`, når flere gateways er tændt.)
+5. Noden sender hvert minut. Er det inden for TTN's fair use policy (ca. 30 sekunders airtime pr. døgn)? Regn efter med airtime på ca. 50 ms pr. besked.
+
+## Fejlfinding
+
+| Symptom | Se efter |
+|---|---|
+| `Join not accepted` bliver ved | DevEUI, JoinEUI og AppKey skal passe præcist. LoRaWAN-version 1.0.2. Står gatewayen tændt i lokalet? |
+| `no_free_ch` i monitoren | LoRa-modulet har brugt sin sendekvote. Tag USB-kablet ud, og sæt det i igen |
+| Monitoren viser intet | Upload og Monitor hver for sig. Boardet skifter port efter upload |
+| Uplinks i monitoren, men ikke i TTN | Er noden registreret i den rigtige applikation? Er gatewayen *Connected* (spørg underviseren)? |
+
+Næste skridt: [Gateway-opgave 0](LoRaWAN_gateway_0_KerOS6.qmd), hvor I sætter jeres egen gateway op.

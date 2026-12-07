@@ -1,0 +1,11 @@
+---
+title: "Checkliste: Serverrumsovervågning med LoRaWAN"
+subtitle: "Spørgsmål som indgår i bedømmelsen"
+date: 2026-12-06
+draft: true
+format: {html: default, typst: default}
+---
+
+Hører til [Projekt: Serverrumsovervågning med LoRaWAN](Serverrumsovervaagning.qmd).
+
+{{< include _checkliste_serverrumsovervaagning.qmd >}}

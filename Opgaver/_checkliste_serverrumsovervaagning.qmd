@@ -1,0 +1,23 @@
+<!-- Bedømmelseskriterier for Serverrumsovervaagning (LoRaWAN-projektet).
+     Inkluderes i Serverrumsovervaagning.qmd og Serverrumsovervaagning_checkliste.qmd. Ret kun her.
+     Forslag ud fra "Mål for dagen" og "Aflevering" i demoer/lorawan-iot-demo/elev/README.md. -->
+
+-   [ ] Node
+    -   [ ] DS1820 er tilsluttet med pull-up og giver fornuftige målinger
+    -   [ ] noden joiner TTN med OTAA og sender temperaturen som int16
+    -   [ ] sendeintervallet overholder TTN's fair use policy (regnet efter)
+-   [ ] TTN
+    -   [ ] payload formatteren dekoder også negative temperaturer
+-   [ ] Backend
+    -   [ ] modtager uplinks via MQTT med TLS
+    -   [ ] gemmer tidspunkt, enhed og temperatur i en database
+    -   [ ] sender kun downlink, når alarmtilstanden ændrer sig
+-   [ ] Alarm
+    -   [ ] LED'en tænder ved varme og slukker igen
+    -   [ ] firmwaren tjekker port og længde på downlinken
+-   [ ] Sikkerhed
+    -   [ ] AppKey og API-nøgler er ikke i koden eller i Git
+    -   [ ] I kan forklare, hvem der kan læse data hvor
+-   [ ] Dokumentation og præsentation
+    -   [ ] README med arkitektur, og hvordan løsningen startes
+    -   [ ] demo for holdet med svar på refleksionsspørgsmålene

@@ -1,0 +1,340 @@
+---
+title: "LoRaWAN-gateways"
+subtitle: "Fra radio til netværksserver: Semtech UDP og LoRa Basics Station"
+date: 2026-12-06
+maalpinde: [2, 7, 8]
+draft: true
+---
+
+<!-- IKKE AFPRØVET: eksemplerne er tjekket mod dokumentationen, men ikke kørt. Kommandoerne og konfigurationen er taget fra lærerens noter (demoer/lorawan-iot-demo/elev/gateway-1-udp.md, gateway-2-basic-station.md og demoer/kerlink-gateway/README.md trin 6), som er afprøvet 6.12.2026. -->
+
+<!--
+TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
+1. TJEK: Hvilken concentrator-chip sidder i skolens iFemtoCell, SX1308 eller SX1301? Skriv den ind i tabellen i afsnittet "Concentrator og host". Se fx starten af /var/log/lora.log eller Kerlinks datablad.
+2. TJEK: "En gateway-EUI kan kun være registreret ét sted på TTN" står i lærerens noter, men jeg har ikke fundet sætningen i TTN's dokumentation.
+3. TJEK: Sikkerhedsafsnittet om UDP: at en, der sender PULL_DATA med jeres EUI, kan få downlinks sendt til sig i stedet for til jeres gateway. Det følger af protokollen (ingen godkendelse), men TTN beskriver ikke præcist, hvilken adresse downlinks går til.
+4. (Løst 7.12.2026: Kerlinks KerOS 6-sider om lorad, lorafwd, basicstation og use-cases er læst. klk_bs_config, /etc/station/, cups.key mod TTN og station.log passer. Kerlink skriver dog `journalctl -fu basicstation` som logkommando, mens lærerens noter siger, at de nyttige linjer står i station.log.)
+5. Kør kommandoerne i "Eksempel: lorafwd" og "Eksempel: Basic Station" på en gateway, og tjek, at log-linjerne stadig ser sådan ud.
+6. TJEK: Tjek uplink-eksemplet (rx_metadata) mod en rigtig besked fra TTN (python3 ttn_subscribe.py app --raw), og at feltnavnene passer. Den anden gateway i eksemplet er opdigtet.
+7. Tjek, at øvelse 5 (PUSH_DATA-headeren) kan løses med det, der står på siden.
+8. BILLEDE: Foto af gatewayen med antenne, netværkskabel og LED'er.
+9. BILLEDE: Skærmbillede af gatewayens Live data i TTN Console (status og uplinks).
+10. BILLEDE: Skærmbillede af General settings med "Require authenticated connection" (uden nøgler i billedet).
+11. BILLEDE: Skærmbillede af et uplink i TTN, hørt af to gateways (rx_metadata med to elementer).
+12. Fjern IKKE AFPRØVET, denne tjekliste og alle TJEK/BILLEDE-kommentarer, og fjern draft: true.
+-->
+
+Når jeres node sender en temperaturmåling, er der ingen direkte forbindelse til The Things Network (TTN). Pakken går gennem en **gateway**: en lille boks med radio og antenne, der lytter efter LoRa-pakker og sender dem videre over internettet. Inde i boksen sidder en embedded Linux-computer med tjenester, konfigurationsfiler og logs, præcis som dem I arbejder med i resten af faget. Siden forklarer, hvad gatewayen gør, og hvordan den taler med netværksserveren med de to protokoller, I møder i opgaverne: **Semtech UDP** og **LoRa Basics Station**.
+
+## Formål
+
+- Du kan forklare, hvad en gateway gør, og hvad den *ikke* gør (den kan ikke læse jeres data).
+- Du kan beskrive, hvordan en gateway er bygget op: radio (concentrator) og en Linux-computer med en packet forwarder.
+- Du kan sammenligne Semtech UDP og LoRa Basics Station: porte, kryptering, godkendelse og hvor radioopsætningen kommer fra.
+- Du kan vurdere sikkerheden ved de to protokoller og forklare, hvorfor TTN anbefaler Basics Station.
+- Du kan finde tjenester, konfiguration og logs for forwarderne på en Kerlink-gateway med KerOS 6.
+
+## Målpinde
+
+Siden arbejder med målpind 2, 7 og 8 (se [Læringsmål](../laeringsmaal.qmd)).
+
+<!-- Valg af målpinde: 2 (filstruktur og shell: /etc, /var/log, systemctl, journalctl), 7 (gatewayen er leddet, der sender sensordata videre til skyen), 8 (sikkerhedsvurdering af UDP mod Basics Station). -->
+
+## Forudsætninger
+
+- Du kender LoRaWAN-kæden node → gateway → netværksserver → applikation: [LoRaWAN](lorawan.qmd).
+- Du ved, hvilke id'er og nøgler der findes, og hvilke der er hemmelige: [LoRaWAN-nøgler og id'er](lorawan-noegler.qmd).
+- Du kan logge ind på gatewayen med SSH og bruge `systemctl` og `journalctl`: [KerOS](keros.qmd) og [Kerlink iFemtoCell](kerlink-ifemtocell.qmd).
+
+## Hvad en gateway gør
+
+En LoRaWAN-gateway er et bindeled mellem radio og internet:
+
+- **Uplink** (fra node til server): Gatewayen lytter på alle sine kanaler på én gang. Den modtager *alle* LoRa-pakker, den kan høre, også fra noder, der slet ikke hører til jer. Hver pakke sendes videre til netværksserveren sammen med målinger af signalet: RSSI (signalstyrke i dBm), SNR (signal/støj-forhold i dB), frekvens og spreading factor (SF).
+- **Downlink** (fra server til node): Netværksserveren beder gatewayen om at sende en pakke til en node på et bestemt tidspunkt og en bestemt frekvens, fx et join-svar eller en bekræftelse.
+
+Gatewayen kender ikke indholdet. Jeres data er krypteret med AppSKey, som kun noden og TTN har (se [LoRaWAN-nøgler og id'er](lorawan-noegler.qmd)). Gatewayen kan se nodens adresse (`DevAddr`) og pakketælleren (`FCnt`), men ikke temperaturen. Den ved heller ikke, om pakken er ægte. Det tjekker netværksserveren.
+
+Der er ingen fast kobling mellem en node og en gateway. Noden sender bare ud i luften, og alle gateways, der hører pakken, sender den videre. Det vender vi tilbage til under [Flere gateways og deduplikering](#flere-gateways-og-deduplikering).
+
+```{mermaid}
+flowchart LR
+  A["Node A"] -- "LoRa" --> R1
+  B["Node B"] -- "LoRa" --> R1
+  B -- "LoRa" --> G2["Gateway 2"]
+  subgraph GW1["Gateway 1: Kerlink, embedded Linux"]
+    R1["Concentrator"] --> LD["lorad"] --> FW["lorafwd eller basicstation"]
+  end
+  FW -- "UDP eller wss" --> NS["Netværksserver (TTN)"]
+  G2 -- "internet" --> NS
+  NS --> AS["Applikationsserver"] -- "MQTT" --> BE["Jeres backend"]
+```
+
+::: {.billede-mangler}
+Skolens Kerlink iFemtoCell med antenne og netværkskabel sat i, så LED'erne kan ses. Se lignende billeder: [Kerlink: Wirnet iFemtoCell](https://www.kerlink.com/product/wirnet-ifemtocell/).
+:::
+
+## Concentrator og host
+
+En gateway består af to dele:
+
+| Del | Hvad den er | På Kerlink iFemtoCell |
+|---|---|---|
+| **Concentrator** | Radiochippen. Den kan modtage på 8 kanaler samtidig og med alle spreading factors på én gang. Typisk Semtechs SX1301 eller den mindre SX1308 | Radiodelen af gatewayen |
+| **Host** | En almindelig Linux-computer, der styrer radioen og har netværksforbindelsen | ARM-processor med KerOS (Kerlinks Linux) |
+
+<!-- TJEK: SX1308 eller SX1301 i skolens iFemtoCell? Skriv chippen ind i tabellen. -->
+
+En almindelig LoRa-node (fx RN2483 på The Things Uno) kan kun lytte på én kanal med én SF ad gangen. En concentrator kan høre mange noder samtidig. Det er det, der gør en gateway til en gateway.
+
+På host-computeren kører en **packet forwarder**: et program, der henter pakkerne fra radioen og sender dem videre til netværksserveren over internettet, og den anden vej med downlinks. Det er her, de to protokoller kommer ind.
+
+## Semtech UDP
+
+Den ældste og simpleste måde. Protokollen hedder officielt *Gateway Messaging Protocol* (GWMP) og kommer fra Semtechs packet forwarder. Den kaldes oftest bare "Semtech UDP" eller "UDP packet forwarder".
+
+- **Transport:** UDP. TTN bruger port 1700 både op og ned.
+- **Beskeder:** Gatewayen sender `PUSH_DATA` med modtagne pakker (`rxpk`) og status (`stat`) som JSON. Serveren svarer `PUSH_ACK`. Hvert par sekunder sender gatewayen `PULL_DATA`, så serveren kan nå den gennem en router med NAT. Downlinks kommer som `PULL_RESP`, og gatewayen svarer med `TX_ACK`.
+- **Identifikation:** Hver besked starter med en lille header: protokolversion, et tilfældigt token, beskedtypen og gatewayens EUI (8 bytes). EUI'en er det eneste, serveren kender gatewayen på.
+- **Sikkerhed:** Ingen. Semtechs egen beskrivelse siger: "There is no authentication of the gateway or the server." Alt sendes ukrypteret.
+- **Radioopsætning:** Ligger lokalt på gatewayen. Står den forkert, opdager netværksserveren det ikke.
+
+Et uplink i `PUSH_DATA` ser sådan ud (forkortet). `data` er hele LoRaWAN-pakken, base64-kodet. Gatewayen pakker den ikke ud:
+
+```{.json}
+{"rxpk":[{
+  "tmst": 3512348611,
+  "chan": 2, "rfch": 0, "freq": 868.500000,
+  "stat": 1, "modu": "LORA", "datr": "SF7BW125", "codr": "4/5",
+  "rssi": -37, "lsnr": 11.5, "size": 14,
+  "data": "QDDaAShABgABDF2U4xE="
+}]}
+```
+
+TTN regner med en `PULL_DATA` cirka hvert 5. sekund. Mangler der tre i træk, står gatewayen som *Disconnected* i Console.
+
+## LoRa Basics Station
+
+Basics Station er Semtechs nyere packet forwarder og protokol, og det er den måde, TTN anbefaler. Den bruger to forbindelser til to slags servere:
+
+```
+                      +-- CUPS (https :443, CUPS-nøgle) --> udleverer LNS-adresse, LNS-nøgle og certifikat
+[Kerlink: lorad -> basicstation]
+                      +-- LNS  (wss :8887, LNS-nøgle)  --> uplinks og downlinks
+```
+
+- **CUPS** ([Configuration and Update Server]{lang="en"}): Gatewayen spørger her først, over HTTPS på port 443. Den logger ind med **CUPS-nøglen** (en API-nøgle fra TTN). CUPS svarer med adressen på LNS, **LNS-nøglen** og serverens certifikat. CUPS kan også opdatere opsætning og firmware.
+- **LNS** ([LoRaWAN Network Server]{lang="en"}): Her går den egentlige trafik, over en WebSocket med TLS (`wss://`) på port 8887. Gatewayen logger ind med LNS-nøglen.
+- **Radioopsætning fra serveren:** Når gatewayen har forbundet til LNS, sender serveren en `router_config`-besked med kanalplanen: frekvenser, datarater og hvordan kanalerne fordeles på radioen. Står frekvensplanen forkert, retter man den ét sted, i TTN.
+- **Pakkerne pakkes ud:** Basics Station sender ikke bare rå bytes. Uplinks sendes som `updf` (data) og `jreq` (join) med felterne `DevAddr`, `FCnt` osv. Indholdet er stadig krypteret.
+
+Hvorfor to nøgler? CUPS-nøglen må læse gatewayens hemmeligheder (bl.a. LNS-nøglen) og rette dens indstillinger. LNS-nøglen må kun sende uplinks og hente downlinks. Den, der kun har LNS-nøglen, kan altså ikke ændre noget. Hvilke rettigheder hver nøgle skal have, står i [LoRaWAN-nøgler og id'er](lorawan-noegler.qmd) og i opgaven.
+
+Nøglerne ligger som filer på gatewayen. Basics Station bruger faste filnavne: `cups.uri`, `cups.key` og `cups.trust` til CUPS og `tc.uri`, `tc.key` og `tc.trust` til LNS ("tc" står for *traffic controller*). En `.key`-fil indeholder en HTTP-header (`Authorization: Bearer …`), og TTN kræver, at den slutter med CRLF (`\r\n`). `tc.*`-filerne skal I ikke lave selv. Dem skriver Basics Station, når CUPS har svaret.
+
+## Sammenligning
+
+| | Semtech UDP | LoRa Basics Station |
+|---|---|---|
+| Program på Kerlink | `lorafwd` | `basicstation` |
+| Konfiguration på Kerlink | `/etc/lorafwd.toml` | `/etc/station/` |
+| Transport og port | UDP, port 1700 | HTTPS :443 (CUPS) og WebSocket over TLS :8887 (LNS) |
+| Kryptering mellem gateway og server | Nej | Ja, TLS |
+| Gatewayen logger ind | Nej, kun EUI'en i hver besked | Ja, med API-nøgle (CUPS-nøgle og LNS-nøgle) |
+| Radioopsætning | Lokalt på gatewayen | Sendes fra netværksserveren (`router_config`) |
+| Opdatering af opsætning og firmware | I hånden på hver gateway | Kan ske centralt via CUPS |
+| Uplinks sendes som | Rå pakke, base64 (`rxpk`) | Udpakket header (`updf`, `jreq`) |
+| "Require authenticated connection" i TTN | Skal være slået **fra** | Kan (og bør) være slået til |
+
+## Sikkerhed: hvad kan man med en EUI?
+
+En gateways EUI er ikke hemmelig. Den står på mærkaten, i TTN og i hver besked, gatewayen sender. Med UDP er EUI'en til gengæld det eneste, der beviser, hvem gatewayen er. TTN skriver selv i sin fejlfindingsguide, at UDP ikke har godkendelse, så en anden gateway med samme EUI ikke kan blokeres.
+
+Det betyder, at en, der kender jeres EUI, med UDP kan:
+
+- sende falske status- og uplink-beskeder, så det ser ud, som om de kommer fra jeres gateway (fx en forkert position eller falske signalmålinger)
+- sende `PULL_DATA` i jeres gateways navn og måske få downlinks, der var til jeres noder <!-- TJEK: præcis hvordan TTN vælger adresse til downlinks, når to afsendere bruger samme EUI. -->
+- aflytte trafikken på netværket mellem gateway og TTN, fordi intet er krypteret
+
+Det kan de *ikke*:
+
+- læse jeres data. Payload er krypteret med AppSKey hele vejen fra node til TTN.
+- lave en falsk pakke fra jeres node. Netværksserveren tjekker hver pakkes MIC (en kontrolsum lavet med NwkSKey) og pakketælleren, så falske og gentagne pakker bliver afvist.
+
+Med Basics Station skal gatewayen logge ind med en nøgle, og forbindelsen er krypteret. EUI'en alene er ikke længere nok. I TTN slår man det fast med **Require authenticated connection** under gatewayens *General settings*. Er det slået til, kan UDP-gateways ikke forbinde, og Basics Station og MQTT-gateways skal bruge en nøgle.
+
+Prisen er, at der nu er nøgler at passe på. CUPS- og LNS-nøglen er hemmelige: de må ikke i Git, på skærmbilleder eller i chatten. Filen `/etc/station/cups.key` skal kun kunne læses af root (`chmod 600`).
+
+::: {.billede-mangler}
+Skærmbillede af gatewayens *General settings* i TTN Console, hvor "Require authenticated connection" og feltet "LoRa Basics Station LNS Authentication Key" kan ses (feltet skal være tomt eller skjult, ingen nøgler i billedet). Se lignende billeder: [The Things Stack: CUPS](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/cups/).
+:::
+
+## Flere gateways og deduplikering
+
+Fordi alle gateways i nærheden sender den samme pakke videre, får netværksserveren ofte flere kopier. Serveren samler kopierne i et kort tidsrum (et [deduplication window]{lang="en"}) og smider senere kopier væk. Jeres applikation får derfor én besked pr. uplink, men med en liste over alle de gateways, der hørte den: `rx_metadata`.
+
+Et uplink fra TTN over MQTT ser sådan ud (forkortet, og den anden gateway er tilføjet som eksempel):
+
+<!-- TJEK: Den anden gateway (id, EUI, RSSI, SNR) er opdigtet. Erstat gerne med en rigtig besked med to gateways. -->
+
+
+```{.json}
+{
+  "end_device_ids": { "device_id": "uno-demo" },
+  "uplink_message": {
+    "f_port": 1,
+    "f_cnt": 6,
+    "frm_payload": "CIw=",
+    "decoded_payload": { "temperature": 21.88 },
+    "rx_metadata": [
+      {
+        "gateway_ids": { "gateway_id": "tec-kerlink-091642", "eui": "7276FF0039091642" },
+        "rssi": -37,
+        "channel_rssi": -37,
+        "snr": 11.45
+      },
+      {
+        "gateway_ids": { "gateway_id": "tec-kerlink-091633", "eui": "7276FF0039091633" },
+        "rssi": -98,
+        "channel_rssi": -98,
+        "snr": -4.25
+      }
+    ]
+  }
+}
+```
+
+Her har to gateways hørt pakken. Den første er tæt på (høj RSSI, positiv SNR), den anden langt væk. Når netværksserveren skal sende et downlink, vælger den én gateway til det.
+
+Det betyder også, at en node ikke "hører til" en bestemt gateway. Nogle gange vil I se jeres node i en anden gruppes gateway-log, og jeres egen gateway vil vise pakker fra andres noder.
+
+::: {.billede-mangler}
+Skærmbillede af et uplink i TTN Console (Live data for applikationen), hvor to af skolens gateways står under `rx_metadata`. Se lignende billeder: [The Things Stack: Data formats](https://www.thethingsindustries.com/docs/integrations/data-formats/).
+:::
+
+## Gateways i TTN
+
+Før TTN tager imod pakker fra en gateway, skal den være registreret med sin EUI, et **Gateway ID** og en **frequency plan** (i Europa *Europe 863-870 MHz (SF9 for RX2 - recommended)*). Gateway ID'et vælges ved registrering og er det navn, man ser i Console og i `rx_metadata`.
+
+En gateway-EUI kan kun være registreret ét sted på TTN. <!-- TJEK: kilde i TTN's dokumentation. --> Registrerer en elev gatewayen på sin egen konto, er den "optaget", når næste hold skal bruge den, og kun eleven kan frigive den. Derfor er skolens gateways registreret i skolens TTN-organisation `tec-iot`, og I bliver tilføjet som **collaborators** på jeres gateway. Så kan I rette indstillinger og lave API-nøgler, men gatewayen bliver på skolen.
+
+## Forwarderne på Kerlink KerOS 6
+
+På skolens Kerlink-gateways (KerOS 6) er radio og forwarder delt i hver sin tjeneste, styret af systemd:
+
+| Tjeneste | Opgave | Konfiguration | Log |
+|---|---|---|---|
+| `lorad` | Styrer radioen (concentratoren) | `/etc/lorad/lorad.json`, sat op til EU868 | `journalctl -u lorad`, `/var/log/lora.log` |
+| `lorafwd` | Semtech UDP | `/etc/lorafwd.toml` | `journalctl -u lorafwd` |
+| `basicstation` | LoRa Basics Station | `/etc/station/`, sættes op med Kerlinks `klk_bs_config` | `/var/log/station.log` (Kerlink nævner også `journalctl -u basicstation`, men de nyttige linjer står i filen) |
+
+<!-- Tjekket mod Kerlinks sider lora/lorad, lora/lorafwd og lora/basicstation 7.12.2026 og lærerens afprøvede noter 6.12.2026. -->
+
+Kun én forwarder ad gangen må sende til TTN. Kerlink kan godt køre begge på én gang (de kalder det *multiforwarder*), men så får TTN hver pakke to gange fra samme gateway. Slå derfor den ene fra, før I slår den anden til:
+
+```{.bash}
+systemctl status lorad lorafwd basicstation --no-pager   # hvad kører?
+sudo systemctl disable --now basicstation                # stop og slå fra ved opstart
+sudo systemctl enable --now lorafwd                      # start og slå til ved opstart
+```
+
+`--now` gør det med det samme. Uden `--now` ændrer `enable`/`disable` kun, hvad der sker ved næste opstart.
+
+## Eksempel: lorafwd (Semtech UDP)
+
+Uddrag af `/etc/lorafwd.toml`. Filen findes allerede på gatewayen. Ret værdierne, og tilføj ikke nye linjer med samme navn (TOML tillader ikke den samme nøgle to gange, og så vil `lorafwd` ikke starte):
+
+```{.toml filename="/etc/lorafwd.toml"}
+[gateway]
+id = 0x7276FF0039091642              # gatewayens EUI, fra grep EUI64 /run/boardinfo.env
+
+[gwmp]
+node = "eu1.cloud.thethings.network" # TTN's server for Europa
+
+[gwmp.service]
+uplink = 1700                        # Semtech UDP bruger 1700 begge veje
+downlink = 1700
+```
+
+Start forwarderen og følg loggen:
+
+```{.bash}
+sudo systemctl enable --now lorafwd
+sudo journalctl -u lorafwd -f
+```
+
+I loggen skal I se `Heartbeat (…) sent` og `… acknowledged`: det er TTN, der svarer. For hver pakke skriver `lorafwd` kanal, SF, RSSI og SNR, og for LoRaWAN-pakker også `DevAddr` og `FCnt`.
+
+Trin for trin, med opsætning i TTN og fejlfinding, står i opgaven [LoRaWAN-gateway 1: UDP](../Opgaver/LoRaWAN_gateway_1_UDP.qmd).
+
+## Eksempel: Basic Station
+
+Basics Station skal kun have én ting lokalt: adressen på CUPS og CUPS-nøglen. Resten henter den selv. Med `cups.key` lagt i `/etc/station/` (kun læsbar for root) slås den til med Kerlinks værktøj:
+
+```{.bash}
+sudo systemctl disable --now lorafwd
+sudo klk_bs_config --enable --cups-uri "https://eu1.cloud.thethings.network:443"
+sudo tail -f /var/log/station.log
+```
+
+`klk_bs_config --enable` sætter også `basicstation` til at starte ved opstart. I loggen kan I følge, hvad der sker:
+
+| Linje i `station.log` | Hvad der sker |
+|---|---|
+| `New TC credentials` og `New TC URI: wss://eu1.cloud.thethings.network:8887` | CUPS har godkendt CUPS-nøglen og udleveret LNS-adresse, LNS-nøgle og certifikat (`tc.uri`, `tc.key`, `tc.trust`) |
+| `Connected to LNS …/traffic/eui-<EUI>` | Gatewayen er logget ind på LNS med LNS-nøglen |
+| `New message router_config` | TTN har sendt radioopsætningen. Første gang genstarter `lorad` med den, og Basics Station starter forfra. Det tager under et minut |
+| `LoRaWAN "unconfirmed data uplink" message` | En pakke fra en node sendes videre til TTN |
+
+Advarslen `No configuration file found … Fallback to default` er ufarlig: der er ingen `station.conf`, og det er der ikke brug for.
+
+Bagefter kan I se, hvad CUPS har lagt på gatewayen:
+
+```{.bash}
+ls -la /etc/station
+```
+
+Hvordan nøglerne laves i TTN, og hvordan `cups.key` kommer over på gatewayen uden at havne i jeres shell-historik, står i opgaven [LoRaWAN-gateway 2: Basic Station](../Opgaver/LoRaWAN_gateway_2_BasicStation.qmd).
+
+::: {.billede-mangler}
+Skærmbillede af gatewayens *Live data* i TTN Console efter skiftet til Basic Station: status som *Connected* og et par uplinks. Se lignende billeder: [The Things Stack: LoRa Basics Station](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/).
+:::
+
+## Øvelser
+
+1. Tegn kæden fra jeres node til jeres backend, og skriv på hver pil, hvilken protokol og hvilken port der bruges, både med UDP og med Basics Station.
+2. Find en af jeres egne uplinks i `lorafwd`-loggen og en pakke fra en anden node. Hvordan kan I se forskel? Hvorfor kan I ikke læse indholdet af nogen af dem?
+3. Skriv for hver tjeneste (`lorad`, `lorafwd`, `basicstation`) en kommando, der viser, om den kører, og en, der viser dens log.
+4. Forklar med jeres egne ord, hvad der sker i TTN, når I sætter flueben i *Require authenticated connection*, mens gatewayen kører med `lorafwd`. Afprøv det i [opgave 2](../Opgaver/LoRaWAN_gateway_2_BasicStation.qmd), og skriv ned, hvad I ser.
+5. De første 12 bytes af en UDP-besked fra en gateway er (i hex): `02 4F 1A 00 72 76 FF 00 39 09 00 AB`. Hvilken protokolversion, hvilket token, hvilken beskedtype og hvilken gateway-EUI er det? Brug afsnittet [Semtech UDP](#semtech-udp) og typenumrene: `PUSH_DATA` = `0x00`, `PULL_DATA` = `0x02`.
+6. Find et uplink i `rx_metadata` (Live data i TTN eller jeres backend), som flere gateways har hørt. Hvilken gateway var tættest på? Hvad bruger I til at afgøre det?
+7. *Ekstra:* Skriv en kort sikkerhedsvurdering (højst en halv side) til en kunde, der vil sætte 20 gateways op på en fabrik. Anbefal UDP eller Basics Station, og begrund det med hvad en angriber kan og ikke kan i hvert tilfælde. Hvor skal API-nøglerne opbevares?
+
+## Typiske fejl
+
+- **Begge forwardere kører.** TTN får dobbelte pakker, eller gatewayen hopper mellem *Connected* og *Disconnected*. Tjek med `systemctl status lorafwd basicstation`, og slå den ene fra med `disable --now`.
+- **UDP-gateway med "Require authenticated connection".** Gatewayen kan ikke komme på, selv om loggen ser fin ud. Slå indstillingen fra, så længe I bruger `lorafwd`.
+- **Forkert EUI i `/etc/lorafwd.toml`.** TTN kender kun gatewayen på EUI'en. Sammenlign `id = 0x…` med `grep EUI64 /run/boardinfo.env` og med gatewayens side i Console.
+- **Samme nøgle to gange i TOML-filen.** `lorafwd` starter ikke. Se fejlen med `journalctl -u lorafwd -n 20`.
+- **`cups.key` i forkert format.** Giver `401` eller `unauthorized` i `station.log`. Filen skal indeholde `Authorization: Bearer …` og slutte med CRLF.
+- **LNS-nøglen er ikke lagt i TTN.** CUPS svarer, men der kommer aldrig `Connected to LNS`. LNS-nøglen skal ind i *LoRa Basics Station LNS Authentication Key* under gatewayens *General settings*, så CUPS kan udlevere den.
+- **Leder efter Basics Station-loggen i `journalctl`.** Den ligger i `/var/log/station.log`.
+- **Forkert tid på gatewayen.** TLS kan ikke tjekke serverens certifikat, hvis uret står forkert. Tjek med `timedatectl`.
+- **Nøgler i skærmbilleder eller Git.** En API-nøgle, der har været vist, skal slettes i TTN og laves på ny.
+
+## Læs videre
+
+### Semtech: PROTOCOL.TXT
+
+[Lora-net/packet_forwarder: PROTOCOL.TXT](https://github.com/Lora-net/packet_forwarder/blob/master/PROTOCOL.TXT) er selve beskrivelsen af Semtech UDP (version 1.4). Den er kort og læsbar og viser alle beskedtyper byte for byte og alle felterne i `rxpk` og `stat`. Brug den til øvelse 5. Bemærk, at den kalder gatewayens id for en "MAC address". Det er de samme 8 bytes, som TTN kalder gatewayens EUI.
+
+### Semtech: LoRa Basics Station
+
+[LoRa Basics Station: The LNS Protocol](https://doc.sm.tc/station/tcproto.html) beskriver, hvad der sendes over `wss`-forbindelsen, bl.a. `router_config`, `updf` og `dnmsg`. [Credentials](https://doc.sm.tc/station/credentials.html) forklarer filerne `cups.*` og `tc.*`. Bemærk, at Semtechs side kun siger, at `.key`-filen indeholder et "authorization token". At det skal skrives som `Authorization: Bearer …` med CRLF til sidst, er TTN's krav og står på TTN's side om CUPS.
+
+## Kilder
+
+- The Things Stack: [LoRa Basics Station](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/), [CUPS](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/cups/), [LNS](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/lora-basics-station/lns/), [Semtech UDP Packet Forwarder](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/udp/), [Gateway troubleshooting](https://www.thethingsindustries.com/docs/hardware/gateways/troubleshooting/) (port 1700, PULL_DATA, "Require authenticated connection", UDP uden godkendelse), [Adding gateways](https://www.thethingsindustries.com/docs/hardware/gateways/concepts/adding-gateways/), [Data formats](https://www.thethingsindustries.com/docs/integrations/data-formats/) (`rx_metadata`), [Network Server options](https://www.thethingsindustries.com/docs/enterprise/management/configuration/network-server/) (deduplication og cooldown window)
+- Semtech: [packet_forwarder PROTOCOL.TXT](https://github.com/Lora-net/packet_forwarder/blob/master/PROTOCOL.TXT), [LoRa Basics Station](https://doc.sm.tc/station/), [The LNS Protocol](https://doc.sm.tc/station/tcproto.html), [Credentials](https://doc.sm.tc/station/credentials.html), [SX1308](https://www.semtech.com/products/wireless-rf/lora-core/sx1308)
+- Kerlink: [KerOS 6: Basic Station](https://keros.docs.kerlink.com/lora/basicstation), [KerOS 6: LoRa use cases](https://keros.docs.kerlink.com/lora/use-cases), [KerOS 5-wiki: Basic Station forwarder](https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:lora:basic_station_forwarder)
+- Lærerens afprøvede noter (6.12.2026): `demoer/lorawan-iot-demo/elev/gateway-1-udp.md`, `gateway-2-basic-station.md`, `lorawan-noegler.md`, `demoer/kerlink-gateway/README.md` (trin 6) og `ttn-noegler.md`
