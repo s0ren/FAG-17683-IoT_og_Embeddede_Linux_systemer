@@ -1,0 +1,1920 @@
+[
+  {
+    "objectID": "laeringsmaal.html",
+    "href": "laeringsmaal.html",
+    "title": "Læringsmål",
+    "section": "",
+    "text": "Oplysningerne er hentet fra https://hentdata.stil.dk/uddannelser.\n\n\n\nNIVEAU\n3.0\n\n\nFAGKATEGORI\nUddannelsesspecifikke fag\n\n\nTILKNYTNING\nBundet, valgfrit niveau\n\n\nBIDRAGER TIL KOMPETENCEMÅL\n33, 34, 36, 37, 39, 40\n\n\nUNGDOM OG EUV3 TILKNYTNING\nTilknyttet\n\n\nUNGDOM OG EUV3\n1.2\n\n\n\n\n\n\nLærlingen kan installere og opsætte et Linux-baseret styresystem på en embedded platform.\nLærlingen kan beskrive den grundlæggende filstruktur i det Linux-baserede styresystem, og kan anvende almindeligt forekommende Shell kommandoer.\nLærlingen kan anvende et eksternt klientprogram som fx winscp og puTTY, til at arbejde på et Linux-baseret styresystem.\nLærlingen kan, via Shell kommandoer, installere, opgradere og afinstallere software på et Linux-baseret styresystem.\nLærlingen kan, i forhold til en given opgave, opsætte rettigheder og brugerprofiler på et Linux-baseret styresystem.\nLærlingen kan, i forhold til en given opgave, udvikle applikation på et Linux-baseret embedded system.\nLærlingen kan opbygge og udvikle et IoT/IIoT-baseret system, som kan indlæse data fra sensorer som fx vision-sensorer, eller data fra intelligente sensorer, behandle dataene og videresende dem til et centralt system eller en skyløsning.\nLærlingen kan, på baggrund af sin viden om sikkerhed, følge Best-Practice sikkerhedsanvisninger, og tage stilling til nødvendigheden af procedurer for løbende opdatering.\n\n\n\n\nTabellen viser de sider, der har angivet målpinde (feltet maalpinde øverst i siden).\n\n\n   \n    \n    \n      Sorter ved\n      Standard\n      \n        Overskrift\n      \n    \n  \n\n\n\n\n\n\nOverskrift\n\n\n\nMålpinde\n\n\n\n\n\n\n\n\nGateway-opgave 0: KerOS 6 og SSH-nøgle\n\n\n1, 3, 5, 8\n\n\n\n\n\n\nGateway-opgave 1: Kerlink på TTN med UDP\n\n\n2, 3, 7\n\n\n\n\n\n\nGateway-opgave 2: Basic Station med API-nøgler\n\n\n5, 7, 8\n\n\n\n\n\n\nIntro til LoRaWAN\n\n\n7, 8\n\n\n\n\n\n\nKerOS 5 og KerOS 6\n\n\n2, 4, 5, 8\n\n\n\n\n\n\nKerlink iFemtoCell\n\n\n1, 3, 5, 8\n\n\n\n\n\n\nLoRaWAN-gateways\n\n\n2, 7, 8\n\n\n\n\n\n\nLoRaWAN-nøgler og id’er\n\n\n7, 8\n\n\n\n\n\n\nLoRaWAN-opgave 00: Jeres node på TTN\n\n\n7\n\n\n\n\n\n\nLoRaWAN: Lektie, opret en TTN-konto\n\n\n7\n\n\n\n\n\n\nProjekt: Serverrumsovervågning med LoRaWAN\n\n\n7, 8\n\n\n\n\n\n\nProjektopgave, eksempel\n\n\n1, 2\n\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Hjem",
+      "Læringsmål"
+    ]
+  },
+  {
+    "objectID": "laeringsmaal.html#målpinde",
+    "href": "laeringsmaal.html#målpinde",
+    "title": "Læringsmål",
+    "section": "",
+    "text": "Lærlingen kan installere og opsætte et Linux-baseret styresystem på en embedded platform.\nLærlingen kan beskrive den grundlæggende filstruktur i det Linux-baserede styresystem, og kan anvende almindeligt forekommende Shell kommandoer.\nLærlingen kan anvende et eksternt klientprogram som fx winscp og puTTY, til at arbejde på et Linux-baseret styresystem.\nLærlingen kan, via Shell kommandoer, installere, opgradere og afinstallere software på et Linux-baseret styresystem.\nLærlingen kan, i forhold til en given opgave, opsætte rettigheder og brugerprofiler på et Linux-baseret styresystem.\nLærlingen kan, i forhold til en given opgave, udvikle applikation på et Linux-baseret embedded system.\nLærlingen kan opbygge og udvikle et IoT/IIoT-baseret system, som kan indlæse data fra sensorer som fx vision-sensorer, eller data fra intelligente sensorer, behandle dataene og videresende dem til et centralt system eller en skyløsning.\nLærlingen kan, på baggrund af sin viden om sikkerhed, følge Best-Practice sikkerhedsanvisninger, og tage stilling til nødvendigheden af procedurer for løbende opdatering.",
+    "crumbs": [
+      "Hjem",
+      "Læringsmål"
+    ]
+  },
+  {
+    "objectID": "laeringsmaal.html#hvilke-sider-dækker-hvilke-målpinde",
+    "href": "laeringsmaal.html#hvilke-sider-dækker-hvilke-målpinde",
+    "title": "Læringsmål",
+    "section": "",
+    "text": "Tabellen viser de sider, der har angivet målpinde (feltet maalpinde øverst i siden).\n\n\n   \n    \n    \n      Sorter ved\n      Standard\n      \n        Overskrift\n      \n    \n  \n\n\n\n\n\n\nOverskrift\n\n\n\nMålpinde\n\n\n\n\n\n\n\n\nGateway-opgave 0: KerOS 6 og SSH-nøgle\n\n\n1, 3, 5, 8\n\n\n\n\n\n\nGateway-opgave 1: Kerlink på TTN med UDP\n\n\n2, 3, 7\n\n\n\n\n\n\nGateway-opgave 2: Basic Station med API-nøgler\n\n\n5, 7, 8\n\n\n\n\n\n\nIntro til LoRaWAN\n\n\n7, 8\n\n\n\n\n\n\nKerOS 5 og KerOS 6\n\n\n2, 4, 5, 8\n\n\n\n\n\n\nKerlink iFemtoCell\n\n\n1, 3, 5, 8\n\n\n\n\n\n\nLoRaWAN-gateways\n\n\n2, 7, 8\n\n\n\n\n\n\nLoRaWAN-nøgler og id’er\n\n\n7, 8\n\n\n\n\n\n\nLoRaWAN-opgave 00: Jeres node på TTN\n\n\n7\n\n\n\n\n\n\nLoRaWAN: Lektie, opret en TTN-konto\n\n\n7\n\n\n\n\n\n\nProjekt: Serverrumsovervågning med LoRaWAN\n\n\n7, 8\n\n\n\n\n\n\nProjektopgave, eksempel\n\n\n1, 2\n\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Hjem",
+      "Læringsmål"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Om sitet",
+    "section": "",
+    "text": "Sitet samler undervisningsmaterialet til faget 17683 IoT og Embeddede Linux systemer på Datatekniker med speciale i programmering.",
+    "crumbs": [
+      "Hjem",
+      "Om sitet"
+    ]
+  },
+  {
+    "objectID": "about.html#sådan-bruger-du-sitet",
+    "href": "about.html#sådan-bruger-du-sitet",
+    "title": "Om sitet",
+    "section": "Sådan bruger du sitet",
+    "text": "Sådan bruger du sitet\nSiderne findes i menuen i venstre side. De er delt op sådan:\n\nForside\n\nIntroduktion til forløbet, de værktøjer vi bruger, og ugeplanen. Start her, når du skal finde ud af, hvad der sker i dag.\n\nGrundlag\n\nDet, du skal kunne fra tidligere fag og forløb. Brug siderne som opslag, når du skal genopfriske noget.\n\nEmner\n\nFagets stof: forklaringer, eksempler og øvelser.\n\nOpgaver\n\nØvelser og projektopgaver, som vi arbejder med undervejs i forløbet, med tilhørende checklister.\n\nSlides\n\nPræsentationer fra undervisningen. Hver præsentation hører til en side eller en opgave, som har hele teksten.\n\nLæringsmål\n\nFagets officielle mål, og hvilke sider der arbejder med dem.\n\nReferencer\n\nLinks til dokumentation og opslagsværker.\n\n\nDu kan søge i alle sider med søgefeltet øverst. Nogle sider kan også hentes som PDF via linket i højre side.",
+    "crumbs": [
+      "Hjem",
+      "Om sitet"
+    ]
+  },
+  {
+    "objectID": "about.html#om-sitet",
+    "href": "about.html#om-sitet",
+    "title": "Om sitet",
+    "section": "Om sitet",
+    "text": "Om sitet\nSitet er lavet af Søren Magnusson, Data, TEC.\nDet er bygget med Quarto, og kildeteksten ligger på GitHub: https://github.com/s0ren/FAG-17683-IoT_og_Embeddede_Linux_systemer. Sitet udgives på https://s0ren.github.io/FAG-17683-IoT_og_Embeddede_Linux_systemer/.\nIndholdet bliver løbende opdateret, og hvert forløb har sin egen udgave. Finder du en fejl, et dødt link eller noget, der er svært at forstå, så sig det til din lærer eller opret et issue på GitHub.",
+    "crumbs": [
+      "Hjem",
+      "Om sitet"
+    ]
+  },
+  {
+    "objectID": "Slides/eksempel_slides.html#en-slide-med-tekst-og-billede",
+    "href": "Slides/eksempel_slides.html#en-slide-med-tekst-og-billede",
+    "title": "Eksempel (slides)",
+    "section": "En slide med tekst og billede",
+    "text": "En slide med tekst og billede\n\n\n\nTeksten står til venstre\nBilledet står til højre, i sin egen kolonne\nBilleder ligger i Slides/images/\n\n\n\nBillede til højre\n\n\n\nTalenoter: vises kun i præsentationsvisningen (tasten S).",
+    "crumbs": [
+      "Hjem",
+      "Slides",
+      "Eksempel (slides)"
+    ]
+  },
+  {
+    "objectID": "Slides/eksempel_slides.html#næste-slide",
+    "href": "Slides/eksempel_slides.html#næste-slide",
+    "title": "Eksempel (slides)",
+    "section": "Næste slide",
+    "text": "Næste slide\n\nHvert kapitel (#) og dets slides (##) har samme baggrundsfarve\nLys blå #cfe8f7, lys okkergul #f3dfa2, lyserød #f8d3dc",
+    "crumbs": [
+      "Hjem",
+      "Slides",
+      "Eksempel (slides)"
+    ]
+  },
+  {
+    "objectID": "Opgaver/index.html",
+    "href": "Opgaver/index.html",
+    "title": "Opgaver",
+    "section": "",
+    "text": "Øvelser og projektopgaver i forløbet. Hver opgave kan også hentes som PDF fra opgavens side.\n\n\n\n\n\n\n   \n    \n    \n      Sorter ved\n      Standard\n      \n        Dato - Ældste\n      \n      \n        Dato - Nyeste\n      \n      \n        Overskrift\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nOverskrift\n\n\n\nUnderoverskrift\n\n\n\nDato\n\n\n\n\n\n\n\n\nGateway-opgave 0: KerOS 6 og SSH-nøgle\n\n\nOpgradér Kerlink-gatewayen fra KerOS 5 til 6, og log ind med SSH-nøgle\n\n\n6. december 2026\n\n\n\n\n\n\nGateway-opgave 1: Kerlink på TTN med UDP\n\n\nlorafwd og Semtech UDP, uden nøgler\n\n\n6. december 2026\n\n\n\n\n\n\nGateway-opgave 2: Basic Station med API-nøgler\n\n\nKrypteret og godkendt forbindelse mellem gateway og TTN\n\n\n6. december 2026\n\n\n\n\n\n\nLoRaWAN-opgave 00: Jeres node på TTN\n\n\nThe Things Uno sender data gennem underviserens gateway\n\n\n6. december 2026\n\n\n\n\n\n\nLoRaWAN: Lektie, opret en TTN-konto\n\n\nGøres hjemme, før LoRaWAN-forløbet starter\n\n\n6. december 2026\n\n\n\n\n\n\nProjekt: Serverrumsovervågning med LoRaWAN\n\n\nSensor, LoRaWAN, TTN, egen backend og alarm-downlink på én dag\n\n\n6. december 2026\n\n\n\n\n\n\nProjektopgave, eksempel\n\n\nSkabelon: kopier filerne og omdøb dem\n\n\n29. november 2026\n\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Hjem",
+      "Opgaver"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html",
+    "href": "Opgaver/Serverrumsovervaagning.html",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "",
+    "text": "I dag bygger I en IoT-løsning, der overvåger temperaturen i et serverrum. Jeres node måler temperaturen og sender den trådløst via LoRaWAN til The Things Network (TTN). Derfra henter jeres egen backend data, gemmer dem og sender en alarm tilbage til noden, når det bliver for varmt.\nBaggrund: Intro til LoRaWAN og LoRaWAN-nøgler og id’er.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#formål",
+    "href": "Opgaver/Serverrumsovervaagning.html#formål",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Formål",
+    "text": "Formål\nNår dagen er slut, har jeres gruppe:\n\nEn node, der sender temperaturen via LoRaWAN\nEn payload formatter i TTN, der laver bytes om til °C\nEn backend, der modtager data via MQTT og gemmer dem i en database\nEn alarm: Når temperaturen overstiger en grænse, sender backenden en downlink, og LED’en på noden tænder",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#det-skal-i-bruge",
+    "href": "Opgaver/Serverrumsovervaagning.html#det-skal-i-bruge",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Det skal I bruge",
+    "text": "Det skal I bruge\n\nThe Things Uno (LoRaWAN-board) og USB-kabel\nDS1820 temperatursensor og en 4,7 kΩ modstand\nBreadboard og ledninger\nEn TTN-konto (oprettet som lektie) på https://eu1.cloud.thethings.network\nVS Code med PlatformIO og startkoden firmware/ fra underviseren. Bibliotekerne hentes automatisk ved første build.\nEt udviklingsmiljø til backend i valgfrit sprog, fx C# eller Python",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#trin-1-lorawan-begreber-og-airtime-lektion-1",
+    "href": "Opgaver/Serverrumsovervaagning.html#trin-1-lorawan-begreber-og-airtime-lektion-1",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Trin 1: LoRaWAN-begreber og airtime (lektion 1)",
+    "text": "Trin 1: LoRaWAN-begreber og airtime (lektion 1)\nUnderviseren gennemgår arkitekturen og viser en live-demo. Besvar derefter i gruppen:\n\nHvad er forskellen på en gateway, en network server og en application server?\nHvad betyder spreading factor (SF) for rækkevidde og airtime?\nTTN’s fair use policy tillader ca. 30 sekunders airtime og 10 downlinks pr. node pr. døgn. En besked med 2 bytes på SF7 tager ca. 50 ms. Hvor ofte må jeres node sende?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#trin-2-sensor-og-join-lektion-2",
+    "href": "Opgaver/Serverrumsovervaagning.html#trin-2-sensor-og-join-lektion-2",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Trin 2: Sensor og join (lektion 2)",
+    "text": "Trin 2: Sensor og join (lektion 2)\n\n2a. Tilslut sensoren\n\n\n\nDS1820-ben\nThe Things Uno\n\n\n\n\nGND\nGND\n\n\nDQ (data)\nD2\n\n\nVDD\n5V\n\n\n\nSæt 4,7 kΩ-modstanden mellem DQ og 5V (pull-up). Uden den virker sensoren ikke.\n\n\n\nTilslutning af DS1820 til The Things Uno\n\n\nI diagrammet går 5V og GND ud på breadboardets strømskinner (rød = 5V, blå = GND). Derfra går korte ledninger til sensoren og modstanden.\n\n\n\n\n\n\nNote\n\n\n\nFritzing har ingen The Things Uno, så diagrammet viser en Arduino Leonardo i stedet. Den har samme stikben. Sensoren er tegnet som en DS18B20, som har samme benrækkefølge som DS1820.\n\n\n\n\n\n\n\n\nAdvarsel\n\n\n\nTjek benforbindelserne i databladet for jeres sensor. Hvis I vender den forkert, bliver den meget varm.\n\n\n\n\n2b. Åbn startkoden i PlatformIO\n\nÅbn mappen firmware/ i VS Code med File → Open Folder. PlatformIO genkender projektet ud fra platformio.ini.\nKopiér include/secrets.h.example til include/secrets.h. Indtil videre skal den bare indeholde nullerne, for I har ikke fået en AppKey endnu.\nKlik Upload (pilen → i den blå statuslinje nederst). Ved første upload hentes værktøjer og biblioteker, og det tager et par minutter.\nKlik derefter Monitor (stikket 🔌) inden for 10 sekunder. Skriv DevEUI ned fra outputtet.\n\nBrug Upload og Monitor hver for sig, ikke “Upload and Monitor”. Boardet genstarter efter upload og dukker op på en ny port, og så kan monitoren hænge på den gamle.\nI monitoren ser I nu Join not accepted. Det er forventet, fordi enheden ikke er oprettet i TTN endnu.\n\n\n2c. Opret jeres enhed i TTN\nI den fælles applikation, som underviseren har givet jer adgang til:\n\nVælg Register end device og derefter Enter end device specifics manually.\nFrequency plan: Europe 863-870 MHz (SF9 for RX2 - recommended)\nLoRaWAN version: 1.0.2, Regional Parameters: RP001 rev B\nJoinEUI: 0000000000000000\nDevEUI: det, I skrev ned fra monitoren\nAppKey: tryk Generate\nEnd device ID: fx gruppe-3-node\n\nKopiér AppKey ind i include/secrets.h. Upload igen, og følg med i monitoren og TTN-konsollen, om join lykkes. I monitoren skal der stå Join accepted.\n\n\n\n\n\n\nAdvarsel\n\n\n\nSikkerhed: AppKey er en hemmelighed. Derfor ligger den i secrets.h, som står i .gitignore og ikke kommer med i Git. Bemærk, at TTN-biblioteket også skriver AppKey ud i monitoren. Vis ikke det vindue på storskærm.\n\n\nKlar til næste trin, når: TTN-konsollen viser, at jeres enhed har joinet.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#trin-3-payload-og-payload-formatter-lektion-3",
+    "href": "Opgaver/Serverrumsovervaagning.html#trin-3-payload-og-payload-formatter-lektion-3",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Trin 3: Payload og payload formatter (lektion 3)",
+    "text": "Trin 3: Payload og payload formatter (lektion 3)\nLoRaWAN-beskeder skal være små, så I sender bytes og ikke JSON eller tekst.\nFirmwaren sender temperaturen som et int16 ganget med 100, i rækkefølgen mest betydende byte først (big-endian):\n\n\n\nTemperatur\nHeltal\nBytes (hex)\n\n\n\n\n23,50 °C\n2350\n09 2E\n\n\n-5,00 °C\n-500\nFE 0C\n\n\n\nOpgave: Skriv en payload formatter i TTN under Payload formatters → Uplink → Custom JavaScript formatter, som omsætter bytes til:\n{ \"temperature\": 23.5 }\nTip: Funktionen hedder decodeUplink(input), og bytes ligger i input.bytes. Husk negative temperaturer. Brug Test-funktionen i konsollen med eksemplerne fra tabellen.\nKlar til næste trin, når: Live data i TTN viser temperaturen i °C.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#trin-4-backend-modtag-og-gem-data-lektion-4",
+    "href": "Opgaver/Serverrumsovervaagning.html#trin-4-backend-modtag-og-gem-data-lektion-4",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Trin 4: Backend, modtag og gem data (lektion 4)",
+    "text": "Trin 4: Backend, modtag og gem data (lektion 4)\nSkriv et program i valgfrit sprog, der forbinder til TTN via MQTT:\n\n\n\nServer\neu1.cloud.thethings.network, port 8883 (TLS)\n\n\nBrugernavn\n&lt;app-id&gt;@ttn\n\n\nAdgangskode\nAPI-nøgle (fås af underviseren)\n\n\nAbonnér på\nv3/&lt;app-id&gt;@ttn/devices/&lt;jeres-device-id&gt;/up\n\n\n\nForslag til biblioteker: MQTTnet til C# eller paho-mqtt til Python.\nBeskederne er JSON. Find disse felter:\n\nend_device_ids.device_id: hvilken enhed beskeden kommer fra\nreceived_at: tidspunkt\nuplink_message.decoded_payload.temperature: temperaturen fra jeres formatter\nuplink_message.rx_metadata: én post pr. gateway, der hørte beskeden, med rssi og snr\n\nGem som minimum tidspunkt, enhed og temperatur i en database, fx SQLite.\n\n\n\n\n\n\nAdvarsel\n\n\n\nSikkerhed: API-nøglen må ikke stå i koden. Læs den fra en miljøvariabel eller en .env-fil.\n\n\nKlar til næste trin, når: Nye målinger dukker op i jeres database.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#trin-5-downlink-og-alarm-lektion-5",
+    "href": "Opgaver/Serverrumsovervaagning.html#trin-5-downlink-og-alarm-lektion-5",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Trin 5: Downlink og alarm (lektion 5)",
+    "text": "Trin 5: Downlink og alarm (lektion 5)\nNår temperaturen overstiger en grænse, fx 27 °C, skal backenden sende en kommando til noden.\nPublicér JSON til topic v3/&lt;app-id&gt;@ttn/devices/&lt;jeres-device-id&gt;/down/replace:\n{\"downlinks\":[{\"f_port\":1,\"frm_payload\":\"AQ==\",\"priority\":\"NORMAL\"}]}\nfrm_payload er base64-kodet: AQ== er byten 0x01 (alarm TIL), og AA== er 0x00 (alarm FRA).\nOpgave i firmwaren: Udfyld funktionen onDownlink i src/main.cpp, så LED’en (LED_BUILTIN) tænder, når noden modtager byten 0x01 på port 1, og slukker ved 0x00. Tjek også, at beskeden har den forventede port og længde, før I bruger den.\nTip: I kan teste firmwaren uden backend ved at sende en downlink manuelt fra TTN-konsollen under jeres enhed → Messaging → Downlink (FPort 1, payload 01).\nTest: Varm sensoren op i hånden. Hvor lang tid går der, før LED’en tænder? Hvorfor?\n\n\n\n\n\n\nNote\n\n\n\nDer er kun ca. 10 downlinks pr. node pr. døgn. Send derfor kun en kommando, når alarmtilstanden ændrer sig, og ikke ved hver måling.\n\n\nKlar til næste trin, når: LED’en tænder ved varme og slukker igen, når temperaturen falder.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#trin-6-demo-og-refleksion-lektion-6",
+    "href": "Opgaver/Serverrumsovervaagning.html#trin-6-demo-og-refleksion-lektion-6",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Trin 6: Demo og refleksion (lektion 6)",
+    "text": "Trin 6: Demo og refleksion (lektion 6)\nVis jeres løsning for holdet, og forbered svar på:\n\nHvorfor tænder LED’en ikke med det samme, når backenden sender alarmen? (Stikord: Class A)\nHvor mange gateways modtog jeres beskeder? Hvorfor ender data alligevel kun ét sted?\nHvor er data krypteret, og hvem kan læse dem?\nNævn en opgave, hvor LoRaWAN er et godt valg, og en, hvor Wi-Fi, BLE eller NB-IoT er bedre.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#ekstraopgaver",
+    "href": "Opgaver/Serverrumsovervaagning.html#ekstraopgaver",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Ekstraopgaver",
+    "text": "Ekstraopgaver\n\nLav et simpelt web-dashboard med aktuel temperatur og graf\nSend en advarsel, hvis noden ikke har sendt i 5 minutter (heartbeat)\nVis RSSI og SNR for hver gateway\nGør det muligt at ændre måleintervallet via downlink på port 2\nSkriv unit tests af jeres decoder-logik",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#aflevering",
+    "href": "Opgaver/Serverrumsovervaagning.html#aflevering",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Aflevering",
+    "text": "Aflevering\n\nKoden i Git, uden AppKey og API-nøgler\nEn kort README med jeres arkitektur, og hvordan løsningen startes\nDemo for holdet",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#bedømmelse",
+    "href": "Opgaver/Serverrumsovervaagning.html#bedømmelse",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Bedømmelse",
+    "text": "Bedømmelse\nChecklisten findes også som selvstændig side og PDF.\n\n\nNode\n\nDS1820 er tilsluttet med pull-up og giver fornuftige målinger\nnoden joiner TTN med OTAA og sender temperaturen som int16\nsendeintervallet overholder TTN’s fair use policy (regnet efter)\n\nTTN\n\npayload formatteren dekoder også negative temperaturer\n\nBackend\n\nmodtager uplinks via MQTT med TLS\ngemmer tidspunkt, enhed og temperatur i en database\nsender kun downlink, når alarmtilstanden ændrer sig\n\nAlarm\n\nLED’en tænder ved varme og slukker igen\nfirmwaren tjekker port og længde på downlinken\n\nSikkerhed\n\nAppKey og API-nøgler er ikke i koden eller i Git\nI kan forklare, hvem der kan læse data hvor\n\nDokumentation og præsentation\n\nREADME med arkitektur, og hvordan løsningen startes\ndemo for holdet med svar på refleksionsspørgsmålene",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning.html#fejlfinding",
+    "href": "Opgaver/Serverrumsovervaagning.html#fejlfinding",
+    "title": "Projekt: Serverrumsovervågning med LoRaWAN",
+    "section": "Fejlfinding",
+    "text": "Fejlfinding\n\n\n\n\n\n\n\nProblem\nPrøv dette\n\n\n\n\nSensoren giver -127 °C eller 85 °C\nTjek ledninger og pull-up-modstand. 85 °C betyder, at sensoren ikke nåede at måle\n\n\nUpload fejler med permission denied på /dev/ttyACM0\nPC’en mangler PlatformIO’s udev-regler. Spørg underviseren\n\n\nUpload går i stå eller fejler med programmer is not responding\nTryk på reset-knappen på boardet, og upload igen. Prøv en anden USB-port eller et andet kabel\n\n\nMonitoren viser ingenting efter upload\nLuk monitoren, og åbn den igen. Brug Upload og Monitor hver for sig\n\n\nJoin lykkes ikke\nTjek DevEUI og AppKey (tegn for tegn), frekvensplan, og at gatewayen er online\n\n\nIngen data i TTN, men Successful transmission i monitoren\nEr gatewayen Connected i TTN?\n\n\ndecoded_payload mangler\nFejl i payload formatter. Test den i TTN-konsollen\n\n\nMQTT-forbindelse afvises\nTjek brugernavn (&lt;app-id&gt;@ttn), API-nøgle og port 8883 med TLS\n\n\nDownlink kommer aldrig frem\nDen sendes først efter næste uplink. Vent et måleinterval",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projekt: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "",
+    "text": "I gateway-opgave 1 forbandt I gatewayen med UDP: ukrypteret, og TTN genkendte kun gatewayen på dens EUI. Nu skifter I til LoRa Basics Station. Forbindelsen bliver krypteret (TLS), gatewayen logger ind med en API-nøgle, og TTN sender selv radioopsætningen til gatewayen.\nBaggrund: LoRaWAN-gateways. Hvad de enkelte id’er og nøgler er, står i LoRaWAN-nøgler og id’er.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#forudsætning",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#forudsætning",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Forudsætning",
+    "text": "Forudsætning\nOpgave 1 er løst: gatewayen har sendt data til TTN med lorafwd. I er collaborators på gatewayen med ret til at ændre indstillinger og lave API-nøgler (spørg underviseren, hvis + Add API key ikke giver jer nogen rettigheder at vælge).",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#baggrund",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#baggrund",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Baggrund",
+    "text": "Baggrund\n\n\n\n\n\n\n\n\n\nUDP (opgave 1)\nBasic Station (denne opgave)\n\n\n\n\nProgram på gatewayen\nlorafwd\nbasicstation\n\n\nKonfiguration\n/etc/lorafwd.toml\n/etc/station/\n\n\nTransport\nUDP, port 1700\nWebSocket over TLS (wss://…:8887) + HTTPS (:443)\n\n\nKryptering\nNej\nJa\n\n\nGatewayen logger ind\nNej (kun EUI)\nJa, med API-nøgle\n\n\nRadioopsætning\nLokalt på gatewayen\nSendes fra TTN\n\n\n\nTo servere hos TTN:\n\nCUPS (Configuration and Update Server): gatewayen spørger her først og får adressen og nøglen til LNS.\nLNS (LoRaWAN Network Server): her går den egentlige trafik.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-1-stop-udp-forwarderen",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-1-stop-udp-forwarderen",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Trin 1: Stop UDP-forwarderen",
+    "text": "Trin 1: Stop UDP-forwarderen\nsudo systemctl disable --now lorafwd",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-2-kræv-godkendt-forbindelse-i-ttn",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-2-kræv-godkendt-forbindelse-i-ttn",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Trin 2: Kræv godkendt forbindelse i TTN",
+    "text": "Trin 2: Kræv godkendt forbindelse i TTN\nConsole → jeres gateway → General settings → sæt flueben i Require authenticated connection → Save changes.\nSpørgsmål: Hvad sker der nu med gatewayen i TTN, og hvorfor?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-3-lav-to-api-nøgler",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-3-lav-to-api-nøgler",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Trin 3: Lav to API-nøgler",
+    "text": "Trin 3: Lav to API-nøgler\nGatewayen → API keys (menuen til venstre) → + Add API key. Kopiér hver nøgle med det samme. Den vises kun én gang.\n\n\n\n\n\n\n\nNavn\nRettigheder\n\n\n\n\nlns\nLink as Gateway to a Gateway Server for traffic exchange, i.e. write uplink and read downlink\n\n\ncups\nView gateway information, Edit basic gateway settings, Retrieve secrets associated with a gateway\n\n\n\nLæg LNS-nøglen i TTN, så CUPS kan udlevere den til gatewayen: General settings → LoRa Basics Station LNS Authentication Key → indsæt → Save changes.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-4-læg-cups-nøglen-på-gatewayen",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-4-læg-cups-nøglen-på-gatewayen",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Trin 4: Læg CUPS-nøglen på gatewayen",
+    "text": "Trin 4: Læg CUPS-nøglen på gatewayen\nPå jeres PC (indsæt nøglen, når der spørges. Den vises ikke):\nread -rsp \"CUPS-nøgle: \" K; echo \"Authorization: Bearer $K\" | perl -p -e 's/\\r\\n|\\n|\\r/\\r\\n/g' &gt; cups.key; unset K; chmod 600 cups.key\nscp cups.key admin@&lt;hostname&gt;.local:/tmp/\nFilen skal indeholde én HTTP-header og slutte med CRLF (\\r\\n).\n\nPå gatewayen:\nsudo install -m 600 /tmp/cups.key /etc/station/cups.key && rm /tmp/cups.key\nsudo klk_bs_config --enable --cups-uri \"https://eu1.cloud.thethings.network:443\"\nsudo tail -f /var/log/station.log",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-5-følg-forbindelsen-i-loggen",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#trin-5-følg-forbindelsen-i-loggen",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Trin 5: Følg forbindelsen i loggen",
+    "text": "Trin 5: Følg forbindelsen i loggen\nFind disse linjer i /var/log/station.log, og forklar, hvad der sker i hver:\n\nNew TC credentials og New TC URI: wss://eu1.cloud.thethings.network:8887\nConnected to LNS wss://…/traffic/eui-&lt;EUI&gt;\nNew message router_config\nLoRaWAN \"unconfirmed data uplink\" message\n\nFørste gang genstarter lorad med TTN’s radioopsætning, og Basic Station stopper og starter igen. Det tager under et minut.\nSe også, hvilke filer der er kommet i /etc/station/ (ls -la /etc/station). Hvor kommer tc.uri, tc.key og tc.trust fra?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#spørgsmål",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#spørgsmål",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Spørgsmål",
+    "text": "Spørgsmål\n\nHvorfor skal der to nøgler til? Hvad kan man med hver af dem?\nHvad ville der ske, hvis I glemte at lægge LNS-nøglen i TTN?\nSammenlign med opgave 1: Hvad kan en, der kender jeres gateways EUI, nu ikke længere gøre?\nHvorfor er det en god idé, at radioopsætningen kommer fra netværksserveren?\nHvor skal API-nøglerne opbevares, og hvor må de ikke ende (fx Git, skærmbilleder)?\ncups.key får rettighederne 600, og ejeren er root. Hvad betyder det, og hvorfor er det vigtigt her?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#fejlfinding",
+    "href": "Opgaver/LoRaWAN_gateway_2_BasicStation.html#fejlfinding",
+    "title": "Gateway-opgave 2: Basic Station med API-nøgler",
+    "section": "Fejlfinding",
+    "text": "Fejlfinding\n\n\n\n\n\n\n\nSymptom\nSe efter\n\n\n\n\n401 / unauthorized i loggen\nForkert nøgle eller rettigheder, eller cups.key mangler Authorization: Bearer eller CRLF\n\n\nCUPS virker, men ingen Connected to LNS\nLNS-nøglen er ikke lagt i LoRa Basics Station LNS Authentication Key\n\n\nIngen linjer i station.log\nsystemctl status basicstation lorad. Basic Station logger i /var/log/station.log, ikke i journalctl\n\n\nGatewayen er Disconnected i TTN\nKører lorafwd stadig? Har gatewayen internet og rigtig tid (timedatectl)?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 2: Basic Station med API-nøgler"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "",
+    "text": "Jeres Kerlink iFemtoCell kører KerOS 5. I opgraderer den til KerOS 6 med Kerlinks Magic Link og sætter SSH op med en nøgle til brugeren admin. På KerOS 6 kan man nemlig kun logge ind med SSH-nøgle, ikke med password.\nBaggrund: Kerlink iFemtoCell og KerOS 5 og KerOS 6. Hvad de enkelte id’er og nøgler er, står i LoRaWAN-nøgler og id’er. Bagefter fortsætter I med gateway-opgave 1.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#det-skal-i-bruge",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#det-skal-i-bruge",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Det skal I bruge",
+    "text": "Det skal I bruge\n\nKerlink iFemtoCell på kablet netværk med internet, og stabil strøm\nGatewayens datablad fra underviseren: hostname (klk-wifc-XXXXXX), IP, EUI og standard-passwords\nEn PC på samme netværk med en SSH-klient (Linux/macOS: Terminal. Windows: PowerShell, som har ssh og ssh-keygen)\n\n\n\n\n\n\n\nVigtigt\n\n\n\nSluk aldrig for gatewayen under opgraderingen. Strømsvigt midt i en opgradering kan ødelægge den.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#keros-5-og-keros-6",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#keros-5-og-keros-6",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "KerOS 5 og KerOS 6",
+    "text": "KerOS 5 og KerOS 6\n\n\n\n\n\n\n\n\n\nKerOS 5\nKerOS 6\n\n\n\n\nWebgrænseflade\nhttp://&lt;hostname&gt;.local/ (“Configuration Panel”)\nhttps://&lt;hostname&gt;.local/ (Cockpit, selvsigneret certifikat)\n\n\nWeb-login\nadmin, password fra databladet\nadmin, samme password (det følger med fra KerOS 5)\n\n\nSSH\nroot med password fra databladet\nadmin kun med nøgle, sudo til root-opgaver\n\n\nTjenester\nsysVinit (/etc/init.d/…)\nsystemd (systemctl, journalctl)\n\n\nPakker\n.ipk\napt",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-1-lav-jeres-ssh-nøgle-på-pcen",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-1-lav-jeres-ssh-nøgle-på-pcen",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Del 1: Lav jeres SSH-nøgle (på PC’en)",
+    "text": "Del 1: Lav jeres SSH-nøgle (på PC’en)\nEn SSH-nøgle består af to filer: en privat nøgle, som aldrig må forlade jeres PC, og en offentlig nøgle (.pub), som I lægger på gatewayen.\nssh-keygen -t ed25519 -f ~/.ssh/kerlink_ed25519 -C \"gruppe-&lt;nr&gt;\"\nVælg en passphrase (eller tryk Enter for ingen). Se den offentlige nøgle:\ncat ~/.ssh/kerlink_ed25519.pub      # Windows: type $env:USERPROFILE\\.ssh\\kerlink_ed25519.pub\nDen ligner ssh-ed25519 AAAAC3Nza… gruppe-&lt;nr&gt;. Det er den, I skal kopiere til gatewayen.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-2-tjek-gatewayen-før-opgradering-keros-5",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-2-tjek-gatewayen-før-opgradering-keros-5",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Del 2: Tjek gatewayen før opgradering (KerOS 5)",
+    "text": "Del 2: Tjek gatewayen før opgradering (KerOS 5)\nssh root@&lt;hostname&gt;.local          # root-password fra databladet\nPå gatewayen:\ncat /etc/version                   # KerOS-version, fx 5.12.5_…\ngrep -o \"sb_lock=[0-9]\" /proc/cmdline    # skal være sb_lock=0\ndate -u                            # rigtig tid? Lige efter opstart kan der stå 2018\ncurl -sI https://upgrade.wanesy.com/keros6 | head -1     # HTTP/1.1 200 OK\n\nStår der sb_lock=1: træk strømmen, vent 10 sekunder, sæt den i igen, og tjek igen.\nStår uret på 2018: vent 1-2 minutter, til uret er sat. Ellers fejler https.\n\n\nValgfrit: tag jeres SSH-nøgle med over i KerOS 6\nOpgraderingen kan flytte en nøgle til admin i KerOS 6. Så kan I logge ind med SSH med det samme bagefter. Læg den offentlige nøgle her før opgraderingen (som root på KerOS 5):\nmount -o remount,rw /keros\nmkdir -p /keros/keros-installer-data/credentials\necho \"ssh-ed25519 AAAA…  gruppe-&lt;nr&gt;\" &gt; /keros/keros-installer-data/credentials/admin.ssh_authorized_keys.user\n(Indsæt hele linjen fra jeres .pub-fil.) Springer I dette over, lægger I nøglen på i Del 4 i stedet. Fremgangsmåden er fra Kerlinks dokumentation (Password management during migration).",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-3-opgradér-med-magic-link",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-3-opgradér-med-magic-link",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Del 3: Opgradér med Magic Link",
+    "text": "Del 3: Opgradér med Magic Link\nStadig som root på gatewayen:\ncurl --compressed -s https://upgrade.wanesy.com/keros6 | sh\n\nScriptet henter KerOS 6-installeren (ca. 105 MB), tjekker den og genstarter gatewayen.\nLuk ikke terminalen, før forbindelsen afbrydes af sig selv. Noget af arbejdet sker i baggrunden efter de sidste linjer.\nOpgraderingen tager 5-10 minutter og genstarter flere gange. Den røde LED blinker undervejs. Til sidst lyser den grønne LED fast.\n\nVent, til https://&lt;hostname&gt;.local/ svarer (prøv med ping &lt;hostname&gt;.local imens).",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Del 4: Første login på KerOS 6 og SSH-nøgle til admin",
+    "text": "Del 4: Første login på KerOS 6 og SSH-nøgle til admin\n\nÅbn https://&lt;hostname&gt;.local/, og acceptér advarslen om certifikatet (det er selvsigneret).\nLog ind som admin med passwordet fra databladet.\nGå til Accounts → admin → Authorized public SSH keys → Add key, og indsæt hele linjen fra kerlink_ed25519.pub.\nLog ind med SSH fra PC’en:\n\nssh-keygen -R &lt;hostname&gt;.local     # glem gatewayens gamle nøgle (den er ny efter opgraderingen)\nssh -i ~/.ssh/kerlink_ed25519 admin@&lt;hostname&gt;.local\nPå gatewayen:\ncat /etc/os-release                # VERSION_ID=6.x\ncat ~/.ssh/authorized_keys         # jeres offentlige nøgle\nsudo systemctl status lorad --no-pager\nsudo spørger efter admin-passwordet.\nGør det nemmere med en linje i ~/.ssh/config på PC’en:\n\n\n~/.ssh/config\n\nHost &lt;hostname&gt;\n    HostName &lt;hostname&gt;.local\n    User admin\n    IdentityFile ~/.ssh/kerlink_ed25519\n\nSå er det bare ssh &lt;hostname&gt;.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#spørgsmål",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#spørgsmål",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Spørgsmål",
+    "text": "Spørgsmål\n\nHvorfor kan man ikke bare bruge ssh-copy-id til at lægge nøglen på KerOS 6?\nHvad er forskellen på den private og den offentlige nøgle? Hvad sker der, hvis den private nøgle bliver lækket?\nHvorfor fik I en advarsel om REMOTE HOST IDENTIFICATION HAS CHANGED, da I forbandt efter opgraderingen? Hvornår skal man tage den advarsel alvorligt?\nRoot-passwordet på KerOS 5 er dannet ud fra board ID, som står på mærkaten (se databladet). Hvorfor er det dårlig sikkerhed? Hvordan løser KerOS 6 det?\nFind i systemctl list-units --type=service de tjenester, der har med LoRa at gøre. Hvad laver hver af dem?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#fejlfinding",
+    "href": "Opgaver/LoRaWAN_gateway_0_KerOS6.html#fejlfinding",
+    "title": "Gateway-opgave 0: KerOS 6 og SSH-nøgle",
+    "section": "Fejlfinding",
+    "text": "Fejlfinding\n\n\n\n\n\n\n\nSymptom\nSe efter\n\n\n\n\nStadig KerOS 5 efter opgraderingen\n/.update/update.log på gatewayen. “SB Lock detected”: træk strømmen og kør Magic Link igen\n\n\nPermission denied (publickey)\nEr nøglen lagt på admin? Bruger I -i ~/.ssh/kerlink_ed25519 og brugeren admin?\n\n\nHost key verification failed\nssh-keygen -R &lt;hostname&gt;.local (og evt. -R &lt;ip&gt;)\n\n\nWebgrænsefladen svarer “There were too many logins for ‘admin’”\nFor mange samtidige logins. Log ud i andre faner, og vent et par minutter\n\n\nWebgrænsefladen siger “This service has been deactivated”\nAdmin-passwordet var tomt (fx efter fabriksnulstilling), og der blev ikke sat et nyt inden for en time efter opstart. Genstart gatewayen\n\n\n&lt;hostname&gt;.local findes ikke\nBrug IP-adressen fra databladet eller routeren",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 0: KerOS 6 og SSH-nøgle"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave_checkliste.html",
+    "href": "Opgaver/Eksempelopgave_checkliste.html",
+    "title": "Checkliste: Projektopgave, eksempel",
+    "section": "",
+    "text": "Hører til Projektopgave, eksempel.\n\n\nLøsningen\n\nArkitektur\nTeknologier\n\nProgrammering\n\noverskuelig kode\nkommentarer, der forklarer hvorfor\n\nDokumentation\n\nhvordan systemet sættes op og startes\n\nPræsentation",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Checkliste: Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Grundlag/index.html",
+    "href": "Grundlag/index.html",
+    "title": "Grundlag",
+    "section": "",
+    "text": "Det grundlæggende fra tidligere fag og forløb. Brug siderne som opslag, når du skal genopfriske noget.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\nOverskrift\nUnderoverskrift\nDato\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Hjem",
+      "Grundlag"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html",
+    "href": "Emner/lorawan-noegler.html",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "",
+    "text": "I LoRaWAN-opgaverne møder I en del id’er og nøgler. Her står for hver af dem: hvad den er, hvor den kommer fra, hvor I kan aflæse den, og hvor den skal skrives ind (PlatformIO-koden, gatewayen eller TTN). Brug siden som opslag undervejs i opgaverne.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#formål",
+    "href": "Emner/lorawan-noegler.html#formål",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Formål",
+    "text": "Formål\n\nDu kan skelne mellem id’er, som alle må se, og nøgler, som er hemmelige.\nDu kan finde og skrive hver værdi ind det rigtige sted.\nDu kan forklare, hvem der kender hvad, og derfor hvem der kan læse jeres data.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#målpinde",
+    "href": "Emner/lorawan-noegler.html#målpinde",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Målpinde",
+    "text": "Målpinde\nSiden arbejder med målpind 7 og 8 (se Læringsmål).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#grundregel",
+    "href": "Emner/lorawan-noegler.html#grundregel",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Grundregel",
+    "text": "Grundregel\nEt id (EUI, ID) må alle gerne se. En nøgle (AppKey, NwkKey, API-nøgle, password) er hemmelig: den må ikke i Git, på skærmbilleder eller på storskærm.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#overblik",
+    "href": "Emner/lorawan-noegler.html#overblik",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Overblik",
+    "text": "Overblik\n                 AppKey (+ NwkKey)                          Gateway EUI          API-nøgle\n [Node] ---------- kun ved join ----------&gt; [TTN] &lt;-- UDP / Basic Station -- [Gateway]      [Backend]\n  DevEUI, JoinEUI                            |                                (LNS/CUPS-nøgle)    |\n  efter join: DevAddr, NwkSKey, AppSKey      +------------- MQTT (application-API-nøgle) ----------+",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#noden-the-things-uno-heltec-olimex",
+    "href": "Emner/lorawan-noegler.html#noden-the-things-uno-heltec-olimex",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Noden (The Things Uno, Heltec, Olimex)",
+    "text": "Noden (The Things Uno, Heltec, Olimex)\n\n\n\n\n\n\n\n\n\n\nHvad\nHemmelig\nHvor kommer den fra\nHvor aflæses den\nHvor skal den skrives ind\n\n\n\n\nDevEUI (enhedens id, 8 bytes / 16 hex)\nNej\nThe Things Uno: RN2483-modulets indbyggede EUI (hweui). ESP32-boards: regnes ud fra chippens MAC-adresse (FFFE sættes ind i midten)\nSkrives ud i seriel monitor ved programstart (ttn.showStatus() på Uno’en, DevEUI på ESP32)\nTTN: ved registrering af enheden. Koden: ikke på Uno’en (modulet kender den selv). På ESP32 regnes den ud i koden\n\n\nJoinEUI (tidligere AppEUI, 8 bytes)\nNej\nI vælger den. Vi bruger 0000000000000000\ninclude/secrets.h\nTTN: ved registrering. Koden: appEui i include/secrets.h\n\n\nAppKey (rodnøgle, 16 bytes / 32 hex)\nJa\nTTN genererer den (Generate) ved registrering af enheden\nTTN Console → enheden → Overview (klik på øjet)\nKoden: appKey i include/secrets.h. Den forlader aldrig noden og TTN\n\n\nNwkKey (kun LoRaWAN 1.1, fx Heltec/Olimex)\nJa\nTTN genererer den sammen med AppKey\nSom AppKey\nKoden: i include/secrets.h ved siden af AppKey\n\n\nLoRaWAN-version / Regional Parameters\nNej\nBestemmes af biblioteket i firmwaren (Uno: 1.0.2, RP001 rev B. RadioLib: 1.1.0, RP002 1.0.4)\nOpgaveteksten\nTTN: ved registrering. Skal passe, ellers fejler join\n\n\nFrequency plan\nNej\nEU868, som TTN kalder Europe 863-870 MHz (SF9 for RX2 - recommended)\n\nTTN: ved registrering\n\n\n\n\nDet, der skabes ved join (skal I ikke skrive ind)\nVed OTAA-join laver noden og TTN tre ting ud fra AppKey (og NwkKey):\n\n\n\n\n\n\n\n\n\nHvad\nHemmelig\nHvad den bruges til\nHvor kan den ses\n\n\n\n\nDevAddr (4 bytes)\nNej\nNodens adresse i netværket, sendes med hver pakke\nTTN Live data, gatewayens log (lorafwd)\n\n\nNwkSKey (sessionsnøgle)\nJa\nNetværket tjekker, at pakken er ægte (MIC)\nTTN Console → enheden → Session information\n\n\nAppSKey (sessionsnøgle)\nJa\nKrypterer jeres data (payload)\nSamme sted\n\n\n\nDerfor kan gatewayen se DevAddr og FCnt, men ikke jeres temperatur: den har ikke AppSKey.\n\n\ninclude/secrets.h (PlatformIO)\n\n\ninclude/secrets.h\n\n// The Things Uno (LoRaWAN 1.0.2)\nconst char *appEui = \"0000000000000000\";\nconst char *appKey = \"&lt;AppKey fra TTN, 32 hex-tegn&gt;\";\n\nFilen står i .gitignore. Brug include/secrets.h.example som skabelon. ESP32-projektet har sin egen secrets.h med AppKey og NwkKey som bytes for hvert board.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#gatewayen-kerlink-ifemtocell",
+    "href": "Emner/lorawan-noegler.html#gatewayen-kerlink-ifemtocell",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Gatewayen (Kerlink iFemtoCell)",
+    "text": "Gatewayen (Kerlink iFemtoCell)\nSe også Kerlink iFemtoCell.\n\n\n\nHvad\nHemmelig\nHvor kommer den fra\nHvor aflæses den\nHvor skal den skrives ind\n\n\n\n\nGateway EUI (8 bytes)\nNej\nFabrikken. 7276FF00 + serienummer\nMærkaten, datablad, på gatewayen: grep EUI64 /run/boardinfo.env (KerOS 6)\nGatewayen (UDP): [gateway] id = 0x&lt;EUI&gt; i /etc/lorafwd.toml. TTN: gatewayens registrering (er gjort af underviseren)\n\n\nGateway ID\nNej\nValgt ved registrering i TTN, fx tec-kerlink-091633\nDatablad, TTN Console → Gateways\nKun i TTN\n\n\nHostname klk-wifc-XXXXXX\nNej\nDe 6 sidste tegn af board ID\nDatablad, hostname\nssh admin@&lt;hostname&gt;.local\n\n\nLogin (root på KerOS 5, admin på KerOS 6)\nJa\nKerlinks standard / det, I selv sætter\nDatablad\nSSH og webgrænsefladen\n\n\nSSH-nøgle (privat + offentlig)\nPrivat: ja\nI laver den selv med ssh-keygen (gateway-opgave 0)\n~/.ssh/kerlink_ed25519.pub på jeres PC\nGatewayen: den offentlige i webgrænsefladen under Accounts → admin\n\n\nLNS-nøgle (API-nøgle, NNSXS.…)\nJa\nI laver den i TTN: gatewayen → API keys (gateway-opgave 2)\nVises kun én gang ved oprettelse\nTTN: gatewayen → General settings → LoRa Basics Station LNS Authentication Key. CUPS sender den videre til gatewayen (/etc/station/tc.key)\n\n\nCUPS-nøgle (API-nøgle)\nJa\nSamme sted (gateway-opgave 2)\nVises kun én gang\nGatewayen: /etc/station/cups.key som Authorization: Bearer NNSXS.… + CRLF\n\n\nCUPS/LNS-adresser\nNej\nFaste for TTN eu1\n\nhttps://eu1.cloud.thethings.network:443 i klk_bs_config --cups-uri. LNS-adressen kommer selv via CUPS\n\n\n\nUDP (gateway-opgave 1) bruger ingen nøgler. TTN kender kun gatewayen på dens EUI.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#backend-og-mqtt-jeres-program",
+    "href": "Emner/lorawan-noegler.html#backend-og-mqtt-jeres-program",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Backend og MQTT (jeres program)",
+    "text": "Backend og MQTT (jeres program)\n\n\n\n\n\n\n\n\n\nHvad\nHemmelig\nHvor kommer den fra\nHvor skal den skrives ind\n\n\n\n\nApplication ID\nNej\nI vælger det, når applikationen oprettes\n.env (TTN_APP_ID), MQTT-brugernavn &lt;app-id&gt;@ttn, topics v3/&lt;app-id&gt;@ttn/devices/+/up\n\n\nEnd device ID\nNej\nI vælger det ved registrering af noden\nTopics, logs\n\n\nApplication-API-nøgle (MQTT-password)\nJa\nTTN: applikationen → Integrations → MQTT → Generate new API key\n.env (TTN_API_KEY). Aldrig i koden eller Git\n\n\nMQTT-server\nNej\nFast: eu1.cloud.thethings.network, port 8883 (TLS)\nKoden / .env",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#hvem-kender-hvad",
+    "href": "Emner/lorawan-noegler.html#hvem-kender-hvad",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Hvem kender hvad?",
+    "text": "Hvem kender hvad?\n\n\n\n\nNoden\nGatewayen\nTTN\nJeres backend\n\n\n\n\nDevEUI, JoinEUI\n✔\n(kun ved join)\n✔\n✔ (i beskederne)\n\n\nAppKey / NwkKey\n✔\n\n✔\n\n\n\nNwkSKey / AppSKey\n✔\n\n✔\n\n\n\nDevAddr, FCnt\n✔\n✔ (i loggen)\n✔\n✔\n\n\nJeres data (dekrypteret)\n✔\n\n✔\n✔\n\n\nGateway EUI\n\n✔\n✔\n✔ (rx_metadata)\n\n\nLNS-/CUPS-nøgle\n\n✔\n✔\n\n\n\nApplication-API-nøgle\n\n\n✔\n✔",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#øvelser",
+    "href": "Emner/lorawan-noegler.html#øvelser",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Øvelser",
+    "text": "Øvelser\n\nHvilke af værdierne i tabellerne ville være et problem at lægge i Git, og hvorfor?\nHvorfor skal I ikke skrive DevAddr og AppSKey ind i koden, når I bruger OTAA?\nHvorfor kan gatewayen ikke læse jeres temperaturdata, selvom alle pakker går gennem den?\nHvad sker der, hvis to grupper registrerer den samme DevEUI eller Gateway EUI i TTN?",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-noegler.html#kilder",
+    "href": "Emner/lorawan-noegler.html#kilder",
+    "title": "LoRaWAN-nøgler og id’er",
+    "section": "Kilder",
+    "text": "Kilder\n\nThe Things Stack: MQTT-integration, LoRa Basics Station: CUPS og LNS\nTheThingsNetwork Arduino-bibliotek\nKerlink: KerOS 6 Basic Station",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-nøgler og id'er"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html",
+    "href": "Emner/keros.html",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "",
+    "text": "Kerlinks LoRaWAN-gateways kører deres eget styresystem, KerOS. Det er Linux, men ikke en almindelig desktop-Linux: der er ingen skærm, filsystemet er delvist skrivebeskyttet, og producenten bestemmer, hvilke pakker der findes. Skolens gateways kom med KerOS 5 og bliver opgraderet til KerOS 6, og de to versioner er så forskellige, at kommandoer, login og dokumentation ikke kan bruges på tværs. Når en vejledning på nettet siger /etc/init.d/lorad restart, og din gateway svarer “command not found”, er det typisk fordi vejledningen er skrevet til den anden version.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#formål",
+    "href": "Emner/keros.html#formål",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Formål",
+    "text": "Formål\n\nDu kan forklare, hvad KerOS er, og hvad der gør det til et embedded Linux-system.\nDu kan finde ud af, om en gateway kører KerOS 5 eller 6, og hvilken version.\nDu kan bruge de rigtige kommandoer til tjenester, logs og pakker på begge versioner.\nDu kan forklare, hvordan brugere, passwords og SSH virker på hver version, og hvorfor KerOS 6 er mere sikker.\nDu kan finde svar i Kerlinks dokumentation for den rigtige version.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#målpinde",
+    "href": "Emner/keros.html#målpinde",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Målpinde",
+    "text": "Målpinde\nSiden arbejder med målpind 2, 4, 5 og 8 (se Læringsmål).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#forudsætninger",
+    "href": "Emner/keros.html#forudsætninger",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Forudsætninger",
+    "text": "Forudsætninger\n\nDu kan bruge en Linux-shell: cd, ls, cat, grep, tail og sudo.\nDu kan logge ind med SSH fra din PC (Linux/macOS: Terminal, Windows: PowerShell).\nDu ved, hvad en LoRaWAN-gateway gør. Se LoRaWAN og LoRaWAN-gateways.\nHardwaren er beskrevet på Kerlink iFemtoCell.\nGatewayens datablad fra læreren: hostname (klk-wifc-XXXXXX), IP, EUI og standard-passwords.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#keros-kerlinks-embedded-linux",
+    "href": "Emner/keros.html#keros-kerlinks-embedded-linux",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "KerOS: Kerlinks embedded Linux",
+    "text": "KerOS: Kerlinks embedded Linux\nKerOS er Kerlinks navn for styresystemet på Wirnet i-serien (iFemtoCell, iStation, iBTS, iZeptoCell). Kerlinks KerOS 5-wiki beskriver det som “a Linux OS developed by Kerlink working on ARM architecture (freescale i.MX 6SoloX processor)”, bygget mest af open source-programmer som BusyBox. BusyBox er ét lille program, der indeholder forenklede udgaver af mange almindelige kommandoer (ls, grep, vi …). Det sparer plads, men nogle kommandoer har færre tilvalg end på din PC.\nKerOS er bygget med Yocto, et værktøj til at bygge sin egen Linux-distribution til en bestemt hardware. Det kan man se på KerOS 5’s toolchain, som er bygget med Poky (Yoctos referencesystem), og i release-noterne til KerOS 6.3, som opdaterer “Yocto and OpenEmbedded to the latest kirkstone”. KerOS er altså ikke Debian eller Ubuntu, selv om KerOS 6 har apt. \nDet, der gør KerOS til et embedded Linux-system:\n\nIngen skærm og intet tastatur. Du arbejder over netværket (SSH eller webgrænseflade) eller på en seriel konsol.\nProducenten bygger systemet. Kerlink udgiver ikke et SDK, så du kan ikke selv bygge KerOS om. Du kan installere Kerlinks pakker og egne programmer, som du har krydskompileret på en PC.\nDele af filsystemet er skrivebeskyttet. På KerOS 5 skal fx /keros monteres skrivbar (mount -o remount,rw /keros), før man kan skrive der.\nFabriksnulstilling. Gatewayen kan altid sættes tilbage til den senest installerede firmware med WPS-knappen. Det er sådan, læreren gør gatewayene klar efter et forløb.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#keros-5-og-keros-6-side-om-side",
+    "href": "Emner/keros.html#keros-5-og-keros-6-side-om-side",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "KerOS 5 og KerOS 6 side om side",
+    "text": "KerOS 5 og KerOS 6 side om side\n\n\n\n\n\n\n\n\n\nKerOS 5 (fx 5.11, 5.12.5)\nKerOS 6 (fx 6.6.0)\n\n\n\n\nWebgrænseflade\n“Configuration Panel” på http://&lt;hostname&gt;.local/\nCockpit på https://&lt;hostname&gt;.local/ med selvsigneret certifikat\n\n\nWeb-login\nadmin\nadmin\n\n\nSSH\nroot med password\nadmin kun med nøgle, sudo til root-opgaver. root kun på seriel konsol og web\n\n\nInit-system\nsysVinit: scripts i /etc/init.d/, overvåget af monit\nsystemd: systemctl\n\n\nLogs\nFiler i /var/log/, fx /var/log/lora.log\njournalctl -u &lt;tjeneste&gt;, desuden /var/log/lora.log og /var/log/station.log\n\n\nPakker\n.ipk-filer lagt i /user/.updates/ og installeret med kerosd -u\napt fra Kerlinks pakkearkiv\n\n\nVersion\n/tmp/sys_startup_status.json (sw_version), /etc/version\n/etc/os-release (VERSION_ID)\n\n\nFabriksnulstilling\nWPS- og Reset-knappen\nWPS-knappen eller sudo reboot factory-reset\n\n\nDokumentation\nWiki på docs.kerlink.com/wirnet-productline\nkeros.docs.kerlink.com\n\n\n\n\n\nSkærmbillede af KerOS 5’s “Configuration Panel” i browseren (http). Se lignende billeder: Kerlink: Software updates.\n\n\nSkærmbillede af Cockpit-login på KerOS 6, gerne med browserens advarsel om det selvsignerede certifikat. Se lignende billeder: KerOS 6: Web Administration Interface.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#brugere-passwords-og-ssh",
+    "href": "Emner/keros.html#brugere-passwords-og-ssh",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Brugere, passwords og SSH",
+    "text": "Brugere, passwords og SSH\n\nKerOS 5\nKerOS 5 har fire brugere ifølge Kerlink:\n\n\n\nBruger\nBruges til\n\n\n\n\nroot\nFuld adgang. SSH, SCP og seriel konsol\n\n\nadmin\nWebgrænsefladen, SMS-kommandoer og REST API\n\n\nusbuser\nBeskytter installation fra USB-nøgle\n\n\nsupport\nBegrænset adgang. Kan ikke skifte passwords\n\n\n\nadmin og usbuser har et fast standard-password, som er det samme på alle gateways. root-passwordet er et fast præfiks plus de 6 sidste tegn af gatewayens board ID. De samme 6 tegn står på mærkaten, i hostnavnet (klk-wifc-XXXXXX) og i shell-prompten. Passwordene står i databladet fra læreren, ikke her.\nDet er dårlig sikkerhed: Kender man reglen, kan man regne root-passwordet ud for enhver gateway, man kan se hostnavnet på. Kerlink anbefaler derfor kraftigt at skifte passwordene med passwd &lt;bruger&gt;.\n\n\nKerOS 6\nKerOS 6 har to brugere, du skal kende:\n\n\n\nBruger\nWeb\nSSH\nSeriel konsol\n\n\n\n\nadmin\nJa\nKun med SSH-nøgle\nJa\n\n\nroot\nSe nedenfor\nNej\nJa\n\n\n\n\nKerlinks sider er uenige om, hvorvidt root kan logge ind på webgrænsefladen. Brug admin. \nadmin er med i sudo-gruppen. Opgaver, der kræver root, gøres med sudo &lt;kommando&gt;, og sudo spørger efter admin-passwordet.\nSSH med password er slået fra. Du lægger din offentlige nøgle på admin i Cockpit: Accounts → admin → Authorized public SSH keys → Add key. Prøver du med password, svarer gatewayen Permission denied (publickey).\nssh-copy-id virker derfor ikke: den skal selv logge ind med password for at lægge nøglen.\nPasswords skal opfylde pam_pwquality. Et password, der indeholder brugernavnet, afvises.\nEr admin-passwordet tomt (fx efter fabriksnulstilling), skal det sættes ved første login. Sker det ikke inden for en time efter opstart, lukker webgrænsefladen med beskeden “This service has been deactivated for security reason” indtil næste genstart.\nGateways, der er produceret med KerOS 6.4 eller senere, får et unikt fabrikspassword fra Kerlink. Det er et krav i EU’s RED-direktiv om cybersikkerhed (RED Delegated Act 2022/30).\n\nHvilket admin-password gælder på vores gateways? Det afhænger af historien:\n\n\n\n\n\n\n\nSituation\nadmin-password på KerOS 6\n\n\n\n\nLige efter migrering fra KerOS 5, hvor passwordet aldrig blev ændret\nKerOS 5’s admin-password følger med\n\n\nEfter fabriksnulstilling på KerOS 6 (gateway produceret før 6.4)\nTomt, skal skiftes ved første login\n\n\nProduceret med KerOS 6.4 eller senere\nUnikt fabrikspassword\n\n\n\n\nSkærmbillede af Cockpit: Accounts → admin → “Authorized public SSH keys” med en nøgle tilføjet. Se lignende billeder: KerOS 6: SSH connection.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#tjenester-og-logs",
+    "href": "Emner/keros.html#tjenester-og-logs",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Tjenester og logs",
+    "text": "Tjenester og logs\nLoRa-delen af gatewayen består af tjenester (programmer, der kører i baggrunden):\n\nlorad styrer radioen (LoRa-chippen). Opsætningen ligger i /etc/lorad/lorad.json.\nlorafwd er Kerlinks UDP-forwarder (Semtechs gamle protokol). Opsætningen ligger i /etc/lorafwd.toml.\nbasicstation er LoRa Basics Station, som forbinder krypteret til netværksserveren. Den er installeret fra KerOS 6.3.1. På KerOS 5 er den en ekstra pakke.\n\nPå KerOS 5 startes tjenesterne af sysVinit-scripts i /etc/init.d/, og monit holder øje med, at de kører. Om lorad og lorafwd er slået til, står i /etc/default/lorad og /etc/default/lorafwd (DISABLE_LORAD=\"yes\" betyder slået fra). Logs er almindelige tekstfiler i /var/log/.\nPå KerOS 6 styres tjenesterne af systemd med systemctl, og systemd’s journal samler logs, som du læser med journalctl. Ifølge Kerlink samles logs fra alle tjenester også i /var/log/syslog. Basic Station skriver fra KerOS 6.3.1 til /var/log/station.log. Kerlinks dokumentation peger på journalctl -u basicstation, men på vores gateways står de nyttige linjer i station.log.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#pakker-og-opdateringer",
+    "href": "Emner/keros.html#pakker-og-opdateringer",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Pakker og opdateringer",
+    "text": "Pakker og opdateringer\nKerOS 5 opdateres med .ipk-filer fra Kerlinks hjemmeside, både firmwaren (keros_x.y.z.ipk) og ekstra pakker. Du lægger filen i /user/.updates/ og beder kerosd om at installere den ved næste genstart:\n\n\nKerOS 5, som root\n\n# Filen er kopieret til gatewayen med: scp &lt;pakke&gt;.ipk root@&lt;ip&gt;:/user/.updates/\nsync          # skriv alt til flash, før vi genstarter\nkerosd -u     # installér pakkerne i /user/.updates ved næste opstart\nreboot\n\nBagefter står resultatet (OK, PARTIAL eller FAILURE) i /user/.update. Det samme kan gøres fra webgrænsefladen under Update eller med en USB-nøgle. Kerlink advarer: “Powering off a gateway during a major upgrade will brick it.”\nKerOS 6 bruger apt ligesom Debian og Ubuntu, men pakkerne kommer fra Kerlinks eget pakkearkiv. Pakkerne er almindelige .deb-pakker. Arkivet står i /etc/apt/sources.list.d/keros-deb.list, og standard er kanalen stable (der findes også testing, som kun er til test). Kræver en opdatering genstart (fx en ny kernel), genstarter gatewayen selv bagefter. unattended-upgrades er installeret fra KerOS 6.3, men automatiske opdateringer er slået fra, indtil man selv sætter dem op.\nKerlink anbefaler at opdatere med apt og kun geninstallere hele firmwaren (med SWUpdate), hvis gatewayen skal reddes: en geninstallation sletter alle data og indstillinger.\n\n\nKerOS 6, som admin\n\nsudo apt update                  # hent listen over pakker fra Kerlink\napt list --upgradable            # hvad kan opdateres?\nsudo apt dist-upgrade            # opdatér hele systemet (gatewayen kan genstarte bagefter)\nsystemctl list-timers --all      # apt's automatiske kørsler er systemd-timere",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#sikkerhedsopdateringer-og-support",
+    "href": "Emner/keros.html#sikkerhedsopdateringer-og-support",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Sikkerhedsopdateringer og support",
+    "text": "Sikkerhedsopdateringer og support\nEn gateway sidder ofte på nettet i mange år, så det er vigtigt, at producenten stadig retter sikkerhedshuller. Kerlinks side Security siger (december 2026):\n\nKerOS 5: “Limited Security Support provided until at least end of 2025”, dvs. kun kritiske huller.\nKerOS 6: “Security Support provided until at least end of 2026”.\n\n\nKerOS 5 får altså ikke længere almindelige sikkerhedsrettelser. To eksempler på huller, der er rettet i nyere KerOS 5-versioner:\n\nCVE-2024-32384: Før 5.10 har webgrænsefladen kun http. Så kan en angriber på netværket læse og ændre trafikken, også passwords.\nCVE-2024-32388: Før 5.12 kan særlige UDP-pakker komme forbi firewallen.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#migrering-fra-keros-5-til-keros-6",
+    "href": "Emner/keros.html#migrering-fra-keros-5-til-keros-6",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Migrering fra KerOS 5 til KerOS 6",
+    "text": "Migrering fra KerOS 5 til KerOS 6\nKerlinks anbefalede vej er Magic Link: et script, som gatewayen henter fra Kerlinks server og kører som root på KerOS 5.\n\n\nKerOS 5, som root\n\ncurl --compressed -s https://upgrade.wanesy.com/keros6 | sh\n\nScriptet sender gatewayens type, EUI, pakker og sikkerhedsindstillinger til Kerlink, får et skræddersyet migreringsscript tilbage og kører det. Det betyder:\n\nKrav før start: KerOS 5.1 eller nyere (cat /etc/version), sb_lock=0 i /proc/cmdline (står der sb_lock=1, så træk strømmen, vent 10 sekunder og start igen), rigtig tid (date -u; lige efter opstart kan uret stå på 2018, indtil NTP har sat det, og så fejler https), og adgang til internettet.\nDet tager 5-10 minutter og genstarter gatewayen flere gange. Den røde LED blinker undervejs, og til sidst lyser den grønne fast. SSH-forbindelsen lukker af sig selv.\nSluk aldrig for strømmen undervejs. Læreren har prøvet det: gatewayen kom op på KerOS 6, men /etc/lorad/lorad.json var tom, så lorad fejlede, og gatewayen genstartede hvert 6. minut. Den måtte fabriksnulstilles.\nDet følger med: admin-passwordet, roots SSH-nøgler, netværksopsætningen (så gatewayen er online bagefter), backhaul-opsætningen og LoRa-tjenesterne, hvis de kørte. (Kerlink skriver, at roots nøgle giver SSH-adgang til root på KerOS 6, men i lærerens test blev root afvist med nøgle. Brug admin.)\nFejler migreringen, kører gatewayen stadig KerOS 5. Se /.update/update.log.\n\nSelve opgraderingen laver I i Opgave: LoRaWAN-gateway 0, KerOS 6.\n\nTilbage til KerOS 5\nKerlink har også Magic Links til at nedgradere (på siden Resources). “All existing configurations will be deleted”, og passwordene går tilbage til KerOS 5’s standard.\n\n\nKerOS 6, som admin\n\ncurl --compressed -s https://upgrade.wanesy.com/DowngraderToFw5.12.5 | sudo sh   # til 5.12.5\n\n(DowngraderToFw5.11.0 giver 5.11.0.) Scriptet skriver “Done.” og starter først selve skiftet i baggrunden 20 sekunder senere. Luk ikke sessionen, før gatewayen selv genstarter. Lukker du for tidligt, stopper systemd baggrundsprocessen, og der sker ingenting. Hos læreren tog nedgraderingen 6.6.0 → 5.11.0 ca. 3 minutter.\nDet er læreren, der nedgraderer. I skal ikke gøre det i forløbet.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#hvorfor-keros-6-er-mere-sikker",
+    "href": "Emner/keros.html#hvorfor-keros-6-er-mere-sikker",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Hvorfor KerOS 6 er mere sikker",
+    "text": "Hvorfor KerOS 6 er mere sikker\n\n\n\n\n\n\n\nProblem i KerOS 5\nLøsning i KerOS 6\n\n\n\n\nroot kan logge ind med SSH og password, og passwordet kan regnes ud fra hostnavnet\nIngen password-login over SSH. root kan slet ikke logge ind med SSH\n\n\nMan arbejder altid som root, så én fejl kan ødelægge alt\nMan arbejder som admin og bruger sudo kun, når det er nødvendigt\n\n\nSamme admin-password på alle gateways\nUnikt fabrikspassword (fra 6.4), ellers tvunget skift ved første login, og pam_pwquality afviser svage passwords\n\n\nWebgrænsefladen kører over http (før 5.10 kun http)\nCockpit kører altid over https\n\n\nEn gateway med standard-password kan stå åben i årevis\nWebgrænsefladen lukker, hvis der ikke er sat et password inden for en time efter opstart\n\n\nOpdateringer kræver, at man henter .ipk-filer i hånden\nOpdateringer med apt fra Kerlinks pakkearkiv\n\n\nKun begrænset sikkerhedssupport\nFuld sikkerhedssupport (se ovenfor)\n\n\n\nDet selvsignerede certifikat betyder, at browseren advarer første gang. Forbindelsen er stadig krypteret, men browseren kan ikke vide, om det er den rigtige gateway. Accepterer du advarslen på et ukendt netværk, kan du i princippet tale med en anden maskine.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#dokumentation",
+    "href": "Emner/keros.html#dokumentation",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Dokumentation",
+    "text": "Dokumentation\nKerlink har to helt adskilte dokumentationssider. Brug den, der passer til gatewayens version: kommandoer fra KerOS 5-wikien virker ofte ikke på KerOS 6, og omvendt.\n\nKerOS 5 (firmware 5.x): Wirnet-wikien\nWikien er skrevet til “KerOS firmware since v4.x”, så mange eksempler viser KerOS 4. Det meste gælder også 5.x.\n\n\n\nSide\nHvad du finder\n\n\n\n\nForside\nHvad KerOS er, hvilke gateways wikien dækker, og menuen til resten\n\n\nLast version\nNyeste KerOS 5 (5.12.5): ændringer, kendte fejl, hvilke opgraderinger der kræver liveburner, og download af pakker og toolchain med MD5-tjeksum\n\n\nSoftware updates\nOpdatering med .ipk over netværket (scp + kerosd -u), via webgrænsefladen eller USB-nøgle, og fejlkoderne i /user/.update\n\n\nConnection credentials\nBrugerne root, admin, usbuser og support, reglen for root-passwordet, hostnavne og SSH/SCP-adgang\n\n\nBasic Station forwarder\nInstallation af Basic Station som .ipk, klk_bs_config, filerne i /user/basic_station/etc/ og hvad LED’erne betyder\n\n\nFAQ\nKerlinks support-FAQ: standard-passwords, fabriksnulstilling, opsætning mod TTN, fejlfinding på noder og Wanesy Management Cockpit. Mest skrevet til firmware 3.x og 4.x, intet om KerOS 6\n\n\n\n\n\nKerOS 6 (firmware 6.x): keros.docs.kerlink.com\n\n\n\n\nSide\nHvad du finder\n\n\n\n\nReleases\nAlle KerOS 6-versioner med dato, hvilken der er stable og testing (pt. 6.6.0), og hvordan man skifter kanal i keros-deb.list\n\n\nRelease 6.0\nDen første KerOS 6 og de store ændringer fra KerOS 5: apt, systemd, ny webgrænseflade og ny sikkerhedspolitik\n\n\nRelease 6.3\nBasic Station installeret som standard, lorafwd ikke længere slået til, Yocto kirkstone\n\n\nRelease 6.6\nDen version, vores gateways kører: ændringer, kendte begrænsninger og installer-pakkerne til migrering uden internet\n\n\nFirst steps\nForbind til gatewayen med Ethernet, USB-kabel eller gatewayens eget Wi-Fi, som er tændt den første time efter opstart\n\n\nMigration from KerOS 5.x\nKrav (5.1+, sb_lock=0), migrering med Magic Link, webgrænseflade eller .ipk, hvad der følger med, og fejlfinding i /.update/update.log\n\n\nPassword management during migration\nHvad admin og root må på KerOS 6, at kun admin-passwordet flyttes med, og hvordan man lægger en SSH-nøgle klar til admin før migreringen\n\n\nWeb Administration Interface\nCockpit: adresser (klk-wifc-XXXXXX.local, 192.168.120.1), certifikatadvarslen, passwords og passwordregler, lukning efter en time uden password, og hvad de enkelte menuer gør\n\n\nSSH connection\nLav et nøglepar (Linux: ssh-keygen, Windows: PuTTYgen), læg den offentlige nøgle ind i Cockpit, og SSH-certifikater\n\n\nFirmware management\nGeninstallation med SWUpdate, nedgradering, fabriksnulstilling (WPS-knappen eller sudo reboot factory-reset) og reboot restore\n\n\nPackages management\napt, Kerlinks pakkearkiv, kanalerne stable og testing, automatisk genstart og automatiske opdateringer\n\n\nLoRa daemon\nlorad, frekvensplaner (EU868.json) og /etc/lorad/lorad.json\n\n\nPacket forwarder (lorafwd)\nUDP-forwarderen: /etc/lorafwd.toml med forklaring af alle felter, og værktøjet lorafwdctl\n\n\nBasic Station\nKerlinks Basic Station: klk_bs_config, CUPS og LNS, filerne i /etc/station/, cups.key med TTN, og logs\n\n\nLoRa use cases\nOpsætning mod netværksservere (ChirpStack, TTN, Loriot, AWS, Actility). Til TTN findes klk_ttn_config, som kun kan bruges én gang pr. gateway\n\n\nTroubleshooting\nLogs med journalctl -u &lt;tjeneste&gt; og i /var/log/syslog, nyttige kommandoer, og keros-getlog til Kerlink-support\n\n\nSecurity\nHvor længe KerOS 5 og KerOS 6 får sikkerhedsopdateringer\n\n\nResources\nMagic Links til nedgradering til KerOS 5.12.5",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#eksempel-find-version-tjenester-og-logs",
+    "href": "Emner/keros.html#eksempel-find-version-tjenester-og-logs",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Eksempel: Find version, tjenester og logs",
+    "text": "Eksempel: Find version, tjenester og logs\nDe samme spørgsmål stillet til de to versioner. Log ind som beskrevet ovenfor (KerOS 5: ssh root@&lt;hostname&gt;.local, KerOS 6: ssh admin@&lt;hostname&gt;.local med din nøgle).\n\n\nKerOS 5, som root\n\ngrep sw_version /tmp/sys_startup_status.json   # firmwareversion, fx 5.11.0_20240220160321\ncat /etc/version                               # samme version som tekst\nhostname                                       # klk-wifc-XXXXXX\nls /etc/init.d/                                # tjenesternes startscripts\nmonit summary                                  # hvilke tjenester monit overvåger, og om de kører\ngrep DISABLE_ /etc/default/lorad /etc/default/lorafwd   # \"yes\" = slået fra\ntail -20 /var/log/lora.log                     # de sidste 20 linjer fra lorad og lorafwd\n\n\n\n\nKerOS 6, som admin\n\ncat /etc/os-release                            # VERSION_ID=6.6.0\nhostname\nsystemctl list-units --type=service            # alle tjenester og deres tilstand\nsystemctl status lorad lorafwd basicstation --no-pager\nsudo journalctl -u lorad -n 20 --no-pager      # de sidste 20 linjer fra lorad\nsudo tail -20 /var/log/station.log             # Basic Station logger her",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#nyttige-kommandoer-side-om-side",
+    "href": "Emner/keros.html#nyttige-kommandoer-side-om-side",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Nyttige kommandoer side om side",
+    "text": "Nyttige kommandoer side om side\n\n\n\n\n\n\n\n\nOpgave\nKerOS 5 (som root)\nKerOS 6 (som admin)\n\n\n\n\nLog ind med SSH\nssh root@&lt;host&gt; (password)\nssh admin@&lt;host&gt; (nøgle)\n\n\nVersion\ngrep sw_version /tmp/sys_startup_status.json\ncat /etc/os-release\n\n\nBoard-info (EUI m.m.)\ncat /tmp/board_info.json\ncat /run/boardinfo.env (også som miljøvariabler: env \\| grep EUI64)\n\n\nTjenesters tilstand\nmonit summary\nsystemctl status &lt;tjeneste&gt;\n\n\nGenstart en tjeneste\n/etc/init.d/lorafwd restart\nsudo systemctl restart lorafwd\n\n\nSlå en tjeneste til/fra ved opstart\nDISABLE_LORAFWD i /etc/default/lorafwd\nsudo systemctl enable --now lorafwd / disable --now\n\n\nFølg LoRa-loggen\ntail -f /var/log/lora.log\nsudo journalctl -fu lorad eller sudo tail -f /var/log/lora.log\n\n\nBasic Station-log\n se wikien\nsudo tail -f /var/log/station.log\n\n\nLogs til Kerlink-support\nget_logs \nsudo keros-getlog (arkiv i /var/tmp/), eller Cockpit → Diagnostic reports\n\n\nInstallér software\n.ipk i /user/.updates/, kerosd -u, reboot\nsudo apt install &lt;pakke&gt;\n\n\nOpdatér\nny keros_x.y.z.ipk som ovenfor\nsudo apt update && sudo apt dist-upgrade\n\n\nResultat af opdatering\ncat /user/.update\napt list --upgradable (tom = alt opdateret)\n\n\nSkift password\npasswd &lt;bruger&gt;\npasswd (egen) eller sudo passwd &lt;bruger&gt;\n\n\nTid og NTP\ndate -u\ntimedatectl\n\n\nSikkerhedsindstilling før migrering\ncat /proc/cmdline (sb_lock=0)\n(ikke relevant)\n\n\nFabriksnulstilling\nWPS- og Reset-knappen\nWPS-knappen eller sudo reboot factory-reset",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#øvelser",
+    "href": "Emner/keros.html#øvelser",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Øvelser",
+    "text": "Øvelser\nKerOS 5-delene laver I, før I opgraderer jeres gateway i opgaven, eller på lærerens KerOS 5-gateway.\n\nHvilken version? Log ind på en KerOS 5- og en KerOS 6-gateway, og find versionen på hver. Aflevér de to kommandoer og deres output.\nTjenester. Find de tjenester, der har med LoRa at gøre, på begge versioner (KerOS 5: /etc/init.d/ og monit summary, KerOS 6: systemctl list-units --type=service). Skriv for hver tjeneste én linje om, hvad den laver, og om den kører.\nLogs. Vis de sidste 20 linjer af lorad’s log på begge versioner. Hvor står de, og hvilken kommando brugte du? Prøv også journalctl -u basicstation og /var/log/station.log på KerOS 6. Hvor står Basic Stations log?\nFind svaret i den rigtige dokumentation. Brug kun Kerlinks sider under Dokumentation. Skriv svaret og linket til siden:\n\nHvad er den nyeste KerOS 5-version?\nHvordan fabriksnulstiller man en KerOS 6-gateway fra kommandolinjen?\nHvilke brugere findes på KerOS 5, og hvad bruges support til?\nHvad betyder den grønne og den røde LED, når Basic Station kører?\nHvor længe får KerOS 5 og KerOS 6 sikkerhedsopdateringer?\n\nSikkerhed. Forklar med dine egne ord, hvorfor KerOS 5’s root-password er et problem, og hvilke tre ting i KerOS 6 der løser det. Hvorfor virker ssh-copy-id ikke på KerOS 6?\nEkstra: Opdateringer. Kør sudo apt update og apt list --upgradable på KerOS 6, og se systemctl list-timers. Skal en gateway, der sidder ude hos en kunde, opdatere sig selv automatisk? Skriv tre argumenter for og tre imod (tænk på genstarter, nedetid og sikkerhedshuller).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#typiske-fejl",
+    "href": "Emner/keros.html#typiske-fejl",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Typiske fejl",
+    "text": "Typiske fejl\n\nKommandoen findes ikke. systemctl på KerOS 5 eller /etc/init.d/… på KerOS 6: tjek versionen først.\nPermission denied (publickey) på KerOS 6. Du prøver med password, med root eller med den forkerte nøgle. Brug admin og -i &lt;din private nøgle&gt;.\nREMOTE HOST IDENTIFICATION HAS CHANGED. Gatewayen har fået en ny SSH-hostnøgle efter opgradering eller fabriksnulstilling. Fjern den gamle med ssh-keygen -R &lt;hostname&gt;.local (og -R &lt;ip&gt;). Får du advarslen uden at have gjort noget ved gatewayen, så stop og spørg.\nPermission denied eller “must be root” på KerOS 6. Du har glemt sudo.\nWebgrænsefladen siger “This service has been deactivated”. Admin-passwordet var tomt, og ingen satte det inden for en time. Genstart gatewayen.\n“There were too many logins for ‘admin’”. Cockpit tillader kun et begrænset antal samtidige logins. Log ud i andre faner, og vent et par minutter.\nMagic Link fejler med https. Uret står forkert lige efter opstart. Vent 1-2 minutter, og tjek date -u.\nMigreringen afbrudt af strømsvigt. Gatewayen kan komme op med ødelagte filer (fx en tom /etc/lorad/lorad.json). Sig det til læreren, som fabriksnulstiller den.\nVejledningen passer ikke. Mange vejledninger på nettet er skrevet til KerOS 4 eller 5 (fx TTN’s gamle side om KerOS). Se efter, hvilken version de bruger.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/keros.html#kilder",
+    "href": "Emner/keros.html#kilder",
+    "title": "KerOS 5 og KerOS 6",
+    "section": "Kilder",
+    "text": "Kilder\n\nKerlink, KerOS 5-wiki: Forside, Last version, Software updates, Connection credentials, Basic Station forwarder, FAQ\nKerlink, KerOS 6: Releases, Release 6.0, Release 6.3, Release 6.6, First steps, Migration from KerOS 5.x, Password management during migration, Web UI, SSH connection, Firmware management, LoRa daemon, lorafwd, Packages management, Basic Station, LoRa use cases, Troubleshooting, Security, Resources\nKerlink: KerOS 6.4-notifikation (unikt fabrikspassword, RED Cyber, genstart efter apt)\nCVE: CVE-2024-32384, CVE-2024-32388\nThingPark: Kerlink base stations (versionskommandoer for KerOS 5 og 6, sb_lock, reboot factory-reset)\nLærerens afprøvning 6.12.2026: migrering 5.11 → 6.6.0, fabriksnulstilling på begge versioner, nedgradering 6.6.0 → 5.11.0 og Basic Station mod TTN",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "KerOS 5 og KerOS 6"
+    ]
+  },
+  {
+    "objectID": "Emner/index.html",
+    "href": "Emner/index.html",
+    "title": "Emner",
+    "section": "",
+    "text": "Fagets stof: forklaringer, eksempler og øvelser, ét emne pr. side.\n\n\n\n\n\n\n   \n    \n    \n      Sorter ved\n      Standard\n      \n        Dato - Ældste\n      \n      \n        Dato - Nyeste\n      \n      \n        Overskrift\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nOverskrift\n\n\n\nUnderoverskrift\n\n\n\nDato\n\n\n\n\n\n\n\n\nIntro til LoRaWAN\n\n\nLangtrækkende radio med lavt strømforbrug, og hvad det koster\n\n\n6. december 2026\n\n\n\n\n\n\nKerOS 5 og KerOS 6\n\n\nKerlinks embedded Linux: forskelle, kommandoer og dokumentation\n\n\n6. december 2026\n\n\n\n\n\n\nKerlink iFemtoCell\n\n\nSkolens LoRaWAN-gateway: find den, log ind, nulstil den\n\n\n6. december 2026\n\n\n\n\n\n\nLoRaWAN-gateways\n\n\nFra radio til netværksserver: Semtech UDP og LoRa Basics Station\n\n\n6. december 2026\n\n\n\n\n\n\nLoRaWAN-nøgler og id’er\n\n\nHvad, hvorfra og hvorhen: node, gateway, TTN og backend\n\n\n6. december 2026\n\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Hjem",
+      "Emner"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html",
+    "href": "Emner/kerlink-ifemtocell.html",
+    "title": "Kerlink iFemtoCell",
+    "section": "",
+    "text": "Skolens LoRaWAN-gateway er en lille hvid boks fra det franske firma Kerlink. Den tager imod radiopakker fra jeres LoRaWAN-noder og sender dem videre over internettet til The Things Network (TTN). Indeni kører en embedded Linux, så I kan logge ind på den med SSH ligesom på en Raspberry Pi. Før I kan bruge den i opgaverne, skal I kunne finde den på netværket, logge ind og vide, hvordan den sættes tilbage til fabrikstilstand, hvis noget går galt.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#formål",
+    "href": "Emner/kerlink-ifemtocell.html#formål",
+    "title": "Kerlink iFemtoCell",
+    "section": "Formål",
+    "text": "Formål\n\nDu kan forklare, hvad en Kerlink Wirnet iFemtoCell er, og hvilken rolle den har i et LoRaWAN-net.\nDu kan aflæse board ID, MAC-adresse og EUI på mærkaten og regne gatewayens hostname ud.\nDu kan finde gatewayens IP-adresse på netværket på flere måder.\nDu kan logge ind på webgrænsefladen og med SSH, og du ved, hvad der er forskelligt på KerOS 5 og KerOS 6.\nDu kan aflæse gatewayens EUI på gatewayen selv.\nDu kan fabriksnulstille gatewayen og forklare, hvad nulstillingen gør.\nDu kan forklare, hvorfor et password, der kan regnes ud fra en mærkat, er dårlig sikkerhed.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#målpinde",
+    "href": "Emner/kerlink-ifemtocell.html#målpinde",
+    "title": "Kerlink iFemtoCell",
+    "section": "Målpinde",
+    "text": "Målpinde\nSiden arbejder med målpind 1, 3, 5 og 8 (se Læringsmål).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#forudsætninger",
+    "href": "Emner/kerlink-ifemtocell.html#forudsætninger",
+    "title": "Kerlink iFemtoCell",
+    "section": "Forudsætninger",
+    "text": "Forudsætninger\n\nDu ved, hvad LoRaWAN og en gateway er (se LoRaWAN og LoRaWAN-gateways).\nDu kan bruge en terminal og ssh fra din PC.\nDu har fået gatewayens datablad af underviseren (se nedenfor).\nDu er på samme netværk som gatewayen (skolens LoRaWAN-net eller et kabel direkte til en switch, som underviseren anviser).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#hvad-er-boksen",
+    "href": "Emner/kerlink-ifemtocell.html#hvad-er-boksen",
+    "title": "Kerlink iFemtoCell",
+    "section": "Hvad er boksen?",
+    "text": "Hvad er boksen?\nWirnet iFemtoCell er Kerlinks mindste indendørs-gateway. Den er beregnet til at stå på en hylde eller hænge på en væg inde i en bygning.\n\n\n\n\n\n\n\nType\nIndendørs LoRaWAN-gateway\n\n\nRadio\nSemtech SX1301: 8 LoRa-kanaler med alle spreading factors, plus én hurtig LoRa-kanal og én FSK-kanal\n\n\nFrekvensbånd\nVores version er 868 MHz (EU868, 863-873 MHz). Der findes også 915- og 923-versioner til andre lande\n\n\nForbindelse til internettet (backhaul)\nEthernet eller Wi-Fi (og mobilnet med en USB-dongle)\n\n\nStyresystem\nKerOS, Kerlinks egen embedded Linux\n\n\nAntenne\nLoRa-antenne udvendigt, Wi-Fi-antenne indbygget\n\n\n\n“8 kanaler” betyder, at gatewayen kan lytte på 8 frekvenser og modtage pakker på dem samtidig. En billig enkeltkanals-gateway kan kun én ad gangen og misser derfor de fleste pakker.\nKerOS findes i to hovedversioner, som opfører sig ret forskelligt: KerOS 5 (ældre, med sysVinit og .ipk-pakker) og KerOS 6 (nyere, med systemd, apt og webgrænsefladen Cockpit). Forskellene er beskrevet på siden KerOS. På denne side står kun det, du skal bruge for at komme i gang.\n\nGatewayens datablad\nUnderviseren har et ark for hver gateway, databladet. Det er ikke Kerlinks datablad, men skolens eget. Det indeholder:\n\n\n\nFelt\nEksempel\n\n\n\n\nHostname\nklk-wifc-091642\n\n\nIP-adresse (fra DHCP, kan ændre sig)\n192.168.0.36\n\n\nGateway EUI\n7276FF0039091642\n\n\nGateway ID i TTN\ntec-kerlink-091642\n\n\nKerOS-version\n5.11 eller 6.6\n\n\nLogin (brugernavn og password)\nstår kun på arket\n\n\n\nPasswords står ikke på denne side. Dem får du på databladet af underviseren.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#mærkaten",
+    "href": "Emner/kerlink-ifemtocell.html#mærkaten",
+    "title": "Kerlink iFemtoCell",
+    "section": "Mærkaten",
+    "text": "Mærkaten\nPå bagsiden af gatewayen sidder en mærkat med gatewayens id’er. De vigtigste er:\n\nBoard ID: printkortets id, fx BEi091642. De 6 sidste tegn bruges i hostname (og på KerOS 5 også i root-passwordet, se Sikkerhed).\nMAC-adresse: Ethernet-portens adresse, fx 70:76:FF:02:30:76. De første tre bytes, 70:76:FF, er Kerlinks producent-præfiks (OUI). Wi-Fi-chippen har sin egen MAC-adresse med et andet præfiks.\nSerienummer / EUI: gatewayens EUI (Extended Unique Identifier) er 8 bytes, skrevet som 16 hex-tegn. Den er 7276FF00 efterfulgt af serienummeret, fx 7276FF00 + 39091642 = 7276FF0039091642. Det er den, TTN kender gatewayen på.\n\n\nHostname regnes ud sådan:\nklk-wifc-  +  6 sidste tegn af board ID\nklk-wifc-  +  091642                     =  klk-wifc-091642\nBemærk, at EUI’ens 7276FF næsten er Kerlinks MAC-præfiks 7076FF. Forskellen er én bit i første byte (0x70 → 0x72), den bit, der markerer en lokalt tildelt adresse. \nHold styr på forskellen mellem de tre id’er, der ligner hinanden:\n\n\n\n\n\n\n\n\nId\nEksempel\nHvem bruger det\n\n\n\n\nHostname\nklk-wifc-091642\nDig, når du skal finde gatewayen på netværket\n\n\nGateway EUI\n7276FF0039091642\nTTN og gatewayens software (LoRaWAN)\n\n\nGateway ID\ntec-kerlink-091642\nKun TTN Console. Valgt af underviseren ved registreringen\n\n\n\nAlle tre er offentlige id’er. De må gerne stå i en rapport. Se LoRaWAN-nøgler for, hvilke værdier der er hemmelige.\n\nMærkaten på bagsiden af en iFemtoCell, hvor board ID, MAC-adresse og serienummer/EUI er markeret med pile.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#leder-knapper-og-stik",
+    "href": "Emner/kerlink-ifemtocell.html#leder-knapper-og-stik",
+    "title": "Kerlink iFemtoCell",
+    "section": "LED’er, knapper og stik",
+    "text": "LED’er, knapper og stik\n\n\n\n\n\n\n\n\nLED\nBetydning (det, vi har set)\n\n\n\n\nPower (grøn)\nLyser fast, når gatewayen er startet\n\n\nStatus (rød)\nBlinker under opgradering/migrering\n\n\nBackhaul\nMed LoRa Basics Station: grøn = forbundet til netværksserveren (TTN), rød = ikke forbundet endnu, eller forbindelsen er tabt\n\n\nAlle\nBlinker hurtigt, når gatewayen går i fabriksnulstilling\n\n\n\nKnapper og stik:\n\nWPS-knappen bruges til fabriksnulstilling (se nedenfor). Navnet kommer fra Wi-Fi Protected Setup, men på denne gateway er det den knap, du bruger til at nulstille.\nReset-knappen genstarter gatewayen. På KerOS 5 indgår den i nulstillingen.\nEthernet (RJ45) til det kablede netværk.\nStrøm fra den medfølgende strømforsyning.\nUSB til fx en mobilnet-dongle. Vi bruger den ikke.\n\n\nForsiden af gatewayen med LED’erne tændt, med navn på hver LED.\n\n\nStik og knapper på gatewayen (strøm, Ethernet, USB, WPS og Reset), med navn på hver.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#find-gatewayen",
+    "href": "Emner/kerlink-ifemtocell.html#find-gatewayen",
+    "title": "Kerlink iFemtoCell",
+    "section": "Find gatewayen på netværket",
+    "text": "Find gatewayen på netværket\nGatewayen får sin IP-adresse fra netværkets DHCP-server. Adressen kan ændre sig, fx efter en genstart eller fabriksnulstilling. Prøv metoderne i denne rækkefølge.\n1. Hostname med mDNS. Gatewayen annoncerer sig selv som &lt;hostname&gt;.local (mDNS, multicast DNS). Det virker på samme lokale net uden DNS-server:\nping klk-wifc-091642.local\nVirker det, kan du bruge navnet i stedet for IP-adressen i alle kommandoer herunder. På Linux kræver det Avahi (avahi-daemon og libnss-mdns). macOS og nyere Windows kan det selv. Inde i en devcontainer virker .local sjældent. \n2. Routerens DHCP-liste. Har du adgang til routeren (fx hjemme eller på et testnet), så log ind og find listen over DHCP-klienter. Kig efter hostname klk-wifc-… eller en MAC-adresse, der starter med 70:76:FF.\n3. ARP-tabellen på din egen PC. Din PC husker MAC-adressen på de maskiner, den har talt med for nylig:\nip neigh | grep -i 70:76:ff\n-i gør søgningen ufølsom for store og små bogstaver. Står gatewayen ikke i tabellen, har din PC ikke talt med den endnu. Så prøv metode 4 først og kør kommandoen igen.\n4. Skan nettet med nmap. nmap -sn finder de maskiner, der svarer, uden at skanne porte. Køres den med sudo på et lokalt net, bruger nmap ARP og viser også MAC-adresse og producent:\nsudo nmap -sn 192.168.0.0/24\nRet 192.168.0.0/24 til dit eget net (se din egen adresse med ip addr). Kig efter en linje med Kerlink eller 70:76:FF.\n\n\n\n\n\n\nAdvarsel\n\n\n\nSkan kun det net, du har fået lov til at skanne. På skolens net er det det LoRaWAN-net, underviseren anviser.\n\n\n5. Nødvej: gatewayens eget Wi-Fi. I den første time efter opstart sender gatewayen sit eget Wi-Fi-net med navnet klk-wifc-XXXXXX (samme som hostname). Passphrasen står i databladet. På KerOS 6 når du så webgrænsefladen på https://192.168.120.1. Adgangspunktet giver kun adgang til selve gatewayen, ikke til internettet. Efter en time slukker adgangspunktet; genstart gatewayen, hvis du har brug for det igen.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#log-ind",
+    "href": "Emner/kerlink-ifemtocell.html#log-ind",
+    "title": "Kerlink iFemtoCell",
+    "section": "Log ind",
+    "text": "Log ind\nHvordan du logger ind, afhænger af KerOS-versionen. Den står på databladet.\n\n\n\n\n\n\n\n\n\nKerOS 5\nKerOS 6\n\n\n\n\nWeb\n“Configuration Panel” på http://&lt;ip&gt;/, bruger admin\nCockpit på https://&lt;ip&gt;/, bruger admin\n\n\nSSH\nBruger root med password\nBruger admin kun med SSH-nøgle. Brug sudo til administration\n\n\nroot\nMå logge ind med SSH\nKun web og seriel konsol. Ikke SSH\n\n\n\nPå KerOS 6 bruger webgrænsefladen et selvsigneret certifikat. Browseren advarer derfor første gang. På skolens lukkede net er det forventet; acceptér advarslen for netop denne adresse.\n\nCockpit-loginskærmen på KerOS 6 (https://klk-wifc-XXXXXX.local), inkl. browserens certifikatadvarsel.\n\n\nKerOS 5\nssh root@klk-wifc-091642.local     # password: se databladet\n\n\nKerOS 6\nSSH med password er slået fra. Du skal først lægge din offentlige nøgle på gatewayen via webgrænsefladen:\n\nLav et nøglepar på din PC (hvis du ikke har et):\nssh-keygen -t ed25519 -f ~/.ssh/kerlink_ed25519\nLog ind på Cockpit som admin med passwordet fra databladet.\nGå til Accounts → admin → Authorized public SSH keys → Add key, og indsæt indholdet af ~/.ssh/kerlink_ed25519.pub.\nLog ind:\nssh -i ~/.ssh/kerlink_ed25519 admin@klk-wifc-091642.local\n\nDen præcise fremgangsmåde står i opgaven LoRaWAN-gateway 0: KerOS 6, og forskellene på brugere og rettigheder på KerOS.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#aflæs-eui-på-gatewayen",
+    "href": "Emner/kerlink-ifemtocell.html#aflæs-eui-på-gatewayen",
+    "title": "Kerlink iFemtoCell",
+    "section": "Aflæs EUI på gatewayen",
+    "text": "Aflæs EUI på gatewayen\nTjek, at EUI’en på mærkaten og databladet passer med det, gatewayen selv mener. På KerOS 6:\ngrep EUI64 /run/boardinfo.env\nPå KerOS 5 står gatewayens oplysninger i /tmp/board_info.json:\ncat /tmp/board_info.json\n\nEUI’en skal være den samme i alle tre: mærkaten, gatewayen og gatewayens side i TTN Console. Er den ikke det, kan TTN ikke kende gatewayens pakker.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#sikkerhed",
+    "href": "Emner/kerlink-ifemtocell.html#sikkerhed",
+    "title": "Kerlink iFemtoCell",
+    "section": "Sikkerhed: et password man kan læse på mærkaten",
+    "text": "Sikkerhed: et password man kan læse på mærkaten\nPå KerOS 5 er standard-passwordet for root et fast præfiks, som er det samme på alle Kerlink-gateways, efterfulgt af de 6 sidste tegn af board ID’et. Det står i Kerlinks offentlige dokumentation. Det betyder:\n\nAlle, der kan se mærkaten (eller hostname på netværket, som indeholder de samme 6 tegn!), kan regne root-passwordet ud.\nHostname bliver annonceret med mDNS til alle på nettet. Så skal man ikke engang se boksen.\nroot har fuld kontrol over gatewayen. En angriber kan ændre, hvor pakkerne sendes hen, eller bruge boksen som springbræt ind i netværket.\n\nDet er et eksempel på et forudsigeligt standard-password, en af de mest almindelige sikkerhedsfejl i IoT-udstyr. Kerlink har rettet det i flere trin:\n\nKerOS 6 tillader ikke password-login som root over SSH. admin skal bruge en SSH-nøgle.\nPå KerOS 6 er admin-passwordet tomt fra fabrikken (på gateways produceret før KerOS 6.4) og skal sættes ved første login. Gateways produceret med KerOS 6.4 eller senere har i stedet et unikt fabrikspassword fra Kerlink.\nPasswordet skal opfylde en password-politik (pam_pwquality). Fx afvises et password, der indeholder brugernavnet.\n\nBest practice for den slags udstyr er: skift standard-passwords med det samme, brug nøgler i stedet for passwords til SSH, og hold styresystemet opdateret (målpind 8). Til undervisningen bruger vi kendte passwords, så underviseren kan nulstille gatewayen mellem holdene. På et rigtigt firmanetværk ville det ikke være acceptabelt.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#fabriksnulstilling",
+    "href": "Emner/kerlink-ifemtocell.html#fabriksnulstilling",
+    "title": "Kerlink iFemtoCell",
+    "section": "Fabriksnulstilling",
+    "text": "Fabriksnulstilling\nEn fabriksnulstilling (factory reset) sletter alt, hvad der er ændret på gatewayen: passwords, SSH-nøgler, LoRa-opsætning og filer. Det er sådan, underviseren gør en gateway klar igen efter et hold.\n\n\n\n\n\n\nVigtigt\n\n\n\nFabriksnulstil kun, når underviseren beder dig om det. Gatewayen skal bagefter sættes op igen, og andre kan være afhængige af den.\n\n\n\nMed WPS-knappen på KerOS 6\n\nSluk gatewayen (træk strømstikket).\nHold WPS-knappen inde.\nSæt strømmen i igen, og bliv ved med at holde knappen. Vent et par sekunder, til LED’erne blinker hurtigt.\nSlip knappen, og tryk på den én gang til.\nVent. Gatewayen genstarter og er tilbage på netværket efter nogle minutter.\n\n\n\nMed WPS-knappen på KerOS 5\n\nHold WPS-knappen inde.\nTryk kort (ca. 1 sekund) på Reset.\nSlip WPS.\nTryk på WPS igen inden for 10 sekunder.\n\n\n\n\nFra kommandolinjen (KerOS 6)\nsudo reboot factory-reset\n\n\n\nHvad nulstillingen gør\n\nGatewayen geninstallerer den senest installerede version af KerOS (Kerlink: den seneste, der er installeret med fabriksmetoden). En gateway på KerOS 6.6 forbliver på 6.6, og en på 5.11 forbliver på 5.11. Nulstillingen er altså ikke en nedgradering.\nAlle ændringer er væk: passwords, SSH-nøgler på admin, filer i /etc og /var/lib, LoRa-opsætning.\nKerOS 5: standard-passwords for admin og root virker igen.\nKerOS 6: admin-passwordet er tomt (på gateways, der er produceret med KerOS 6.4 eller senere, er det i stedet fabrikspasswordet fra Kerlink), og du bliver tvunget til at vælge et nyt ved første login. Det skal gøres inden for en time efter opstart. Ellers lukker webgrænsefladen (“This service has been deactivated for security reason”) indtil næste genstart.\nGatewayen får en ny SSH-hostnøgle. Din PC vil derfor advare næste gang du logger ind (se Typiske fejl).\n\n\n\n\n\n\n\nAdvarsel\n\n\n\nSluk aldrig gatewayen under en opgradering (fx fra KerOS 5 til 6). Kerlink skriver: “DO NOT UNPOWER your gateway during the installation.” Vent, til den grønne LED lyser fast, og webgrænsefladen svarer igen. En afbrudt opgradering kan efterlade gatewayen, så den ikke kan starte.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#eksempel-fra-mærkat-til-login",
+    "href": "Emner/kerlink-ifemtocell.html#eksempel-fra-mærkat-til-login",
+    "title": "Kerlink iFemtoCell",
+    "section": "Eksempel: fra mærkat til login",
+    "text": "Eksempel: fra mærkat til login\nGatewayen klk-wifc-091642 på KerOS 6, set fra en Linux-PC på samme net.\n# 1. Hostname fra board ID BEi091642 -&gt; klk-wifc-091642\nping -c 3 klk-wifc-091642.local\n\n# 2. Virker .local ikke: find IP-adressen via MAC-præfikset\nsudo nmap -sn 192.168.0.0/24\nip neigh | grep -i 70:76:ff\n# 192.168.0.36 dev eth0 lladdr 70:76:ff:02:30:76 REACHABLE\n\n# 3. Log ind (nøglen er lagt på i Cockpit under Accounts -&gt; admin)\nssh -i ~/.ssh/kerlink_ed25519 admin@192.168.0.36\n\n# 4. På gatewayen: version og EUI\ncat /etc/os-release\ngrep EUI64 /run/boardinfo.env\nSammenlign EUI’en fra trin 4 med mærkaten og databladet.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#øvelser",
+    "href": "Emner/kerlink-ifemtocell.html#øvelser",
+    "title": "Kerlink iFemtoCell",
+    "section": "Øvelser",
+    "text": "Øvelser\n\nMærkaten. Find board ID, MAC-adresse og EUI på jeres gateways mærkat. Regn hostname ud. Skriv de tre værdier og hostname ned, og sammenlign med databladet.\nFind gatewayen. Find gatewayens IP-adresse med mindst to af metoderne fra Find gatewayen på netværket. Notér, hvilke metoder der virkede, og hvilke der ikke gjorde, og giv et bud på hvorfor.\nLog ind. Log ind på webgrænsefladen og med SSH, som beskrevet for jeres KerOS-version. Aflæs EUI’en på gatewayen, og vis, at den passer med mærkaten og gatewayens side i TTN Console.\nSikkerhed. Forklar med egne ord, hvorfor KerOS 5’s standard-password for root er dårlig sikkerhed. Beskriv to ting, Kerlink har ændret i KerOS 6, og hvad de beskytter mod. Hvad ville du gøre med gatewayen, hvis den skulle sættes op i et rigtigt firma? (5-10 linjer.)\nEkstra (kun sammen med underviseren): Fabriksnulstil gatewayen. Notér, hvordan LED’erne opfører sig, hvor lang tid det tager, før den svarer på netværket igen, og om den har fået samme IP-adresse. Log ind og sæt et nyt admin-password. Hvad sker der, når du logger ind med SSH igen?",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#typiske-fejl",
+    "href": "Emner/kerlink-ifemtocell.html#typiske-fejl",
+    "title": "Kerlink iFemtoCell",
+    "section": "Typiske fejl",
+    "text": "Typiske fejl\n\n.local virker ikke. mDNS virker kun på samme lokale net og ikke gennem VPN eller fra en devcontainer. Brug ip neigh eller nmap i stedet.\nGatewayen står ikke i ip neigh. Din PC har ikke talt med den endnu. Kør nmap -sn eller ping hele nettet først.\nForveksling af id’er. MAC-adressen (70:76:FF:…), EUI’en (7276FF00…) og Gateway ID’et i TTN (tec-kerlink-…) er tre forskellige ting. TTN skal have EUI’en.\nhttp i stedet for https. KerOS 6 bruger https://. KerOS 5 bruger http://.\nPermission denied (publickey) på KerOS 6. Password-login over SSH er slået fra. Læg din offentlige nøgle på admin i Cockpit, og brug ssh admin@…, ikke root@….\nWARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! efter en fabriksnulstilling. Gatewayen har fået en ny hostnøgle. Fjern den gamle med ssh-keygen -R &lt;ip-eller-hostname&gt; og log ind igen.\n“This service has been deactivated for security reason”. Der blev ikke sat et password inden for en time efter opstart. Genstart gatewayen, og log ind med det samme.\n“There were too many logins for ‘admin’”. Cockpit tillader kun et begrænset antal samtidige logins for samme bruger. Log ud i de andre faner, eller vent et par minutter.\nNyt password bliver afvist. KerOS 6 kræver et stærkt password, der fx ikke indeholder brugernavnet.\nStore og små bogstaver. Board ID og passwords skelner mellem store og små bogstaver.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#læs-videre",
+    "href": "Emner/kerlink-ifemtocell.html#læs-videre",
+    "title": "Kerlink iFemtoCell",
+    "section": "Læs videre",
+    "text": "Læs videre\n\nThe Things Network: Kerlink Wirnet iFemtoCell\nhttps://thethingsnetwork.org/docs/gateways/kerlink/ifemtocell giver en kort opsætning: strøm, Ethernet eller Wi-Fi-adgangspunktet den første time, og login.\nPas på: Siden er markeret som forældet. Den hører til TTN V2, som er lukket, og den beskriver KerOS 5 (login som root med password over SSH). På KerOS 6 virker det ikke: der logger du ind som admin med SSH-nøgle. Brug den kun til at forstå hostname og Wi-Fi-adgangspunktet.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/kerlink-ifemtocell.html#kilder",
+    "href": "Emner/kerlink-ifemtocell.html#kilder",
+    "title": "Kerlink iFemtoCell",
+    "section": "Kilder",
+    "text": "Kilder\n\nKerlink KerOS 6: First steps, Web UI, SSH connection, Firmware management, Migration from KerOS 5.x, Password management during migration\nKerlink KerOS 5 (Wirnet productline wiki): Connection credentials, Recovery mode & backup features, iFemtoCell hardware architecture, iFemtoCell product information, Connect to the gateway, Basic Station forwarder (LED’er)\nThe Things Network: Kerlink Wirnet iFemtoCell (V2, forældet)\nNmap: Host Discovery (-sn, ARP på lokalt net)\nMAC-præfiks 70:76:FF: maclookup.app\nUnderviserens afprøvning af gatewayen klk-wifc-091642, 6.12.2026 (demoer/kerlink-gateway)",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Kerlink iFemtoCell"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html",
+    "href": "Emner/lorawan-gateways.html",
+    "title": "LoRaWAN-gateways",
+    "section": "",
+    "text": "Når jeres node sender en temperaturmåling, er der ingen direkte forbindelse til The Things Network (TTN). Pakken går gennem en gateway: en lille boks med radio og antenne, der lytter efter LoRa-pakker og sender dem videre over internettet. Inde i boksen sidder en embedded Linux-computer med tjenester, konfigurationsfiler og logs, præcis som dem I arbejder med i resten af faget. Siden forklarer, hvad gatewayen gør, og hvordan den taler med netværksserveren med de to protokoller, I møder i opgaverne: Semtech UDP og LoRa Basics Station.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#formål",
+    "href": "Emner/lorawan-gateways.html#formål",
+    "title": "LoRaWAN-gateways",
+    "section": "Formål",
+    "text": "Formål\n\nDu kan forklare, hvad en gateway gør, og hvad den ikke gør (den kan ikke læse jeres data).\nDu kan beskrive, hvordan en gateway er bygget op: radio (concentrator) og en Linux-computer med en packet forwarder.\nDu kan sammenligne Semtech UDP og LoRa Basics Station: porte, kryptering, godkendelse og hvor radioopsætningen kommer fra.\nDu kan vurdere sikkerheden ved de to protokoller og forklare, hvorfor TTN anbefaler Basics Station.\nDu kan finde tjenester, konfiguration og logs for forwarderne på en Kerlink-gateway med KerOS 6.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#målpinde",
+    "href": "Emner/lorawan-gateways.html#målpinde",
+    "title": "LoRaWAN-gateways",
+    "section": "Målpinde",
+    "text": "Målpinde\nSiden arbejder med målpind 2, 7 og 8 (se Læringsmål).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#forudsætninger",
+    "href": "Emner/lorawan-gateways.html#forudsætninger",
+    "title": "LoRaWAN-gateways",
+    "section": "Forudsætninger",
+    "text": "Forudsætninger\n\nDu kender LoRaWAN-kæden node → gateway → netværksserver → applikation: LoRaWAN.\nDu ved, hvilke id’er og nøgler der findes, og hvilke der er hemmelige: LoRaWAN-nøgler og id’er.\nDu kan logge ind på gatewayen med SSH og bruge systemctl og journalctl: KerOS og Kerlink iFemtoCell.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#hvad-en-gateway-gør",
+    "href": "Emner/lorawan-gateways.html#hvad-en-gateway-gør",
+    "title": "LoRaWAN-gateways",
+    "section": "Hvad en gateway gør",
+    "text": "Hvad en gateway gør\nEn LoRaWAN-gateway er et bindeled mellem radio og internet:\n\nUplink (fra node til server): Gatewayen lytter på alle sine kanaler på én gang. Den modtager alle LoRa-pakker, den kan høre, også fra noder, der slet ikke hører til jer. Hver pakke sendes videre til netværksserveren sammen med målinger af signalet: RSSI (signalstyrke i dBm), SNR (signal/støj-forhold i dB), frekvens og spreading factor (SF).\nDownlink (fra server til node): Netværksserveren beder gatewayen om at sende en pakke til en node på et bestemt tidspunkt og en bestemt frekvens, fx et join-svar eller en bekræftelse.\n\nGatewayen kender ikke indholdet. Jeres data er krypteret med AppSKey, som kun noden og TTN har (se LoRaWAN-nøgler og id’er). Gatewayen kan se nodens adresse (DevAddr) og pakketælleren (FCnt), men ikke temperaturen. Den ved heller ikke, om pakken er ægte. Det tjekker netværksserveren.\nDer er ingen fast kobling mellem en node og en gateway. Noden sender bare ud i luften, og alle gateways, der hører pakken, sender den videre. Det vender vi tilbage til under Flere gateways og deduplikering.\n\n\n\n\n\nflowchart LR\n  A[\"Node A\"] -- \"LoRa\" --&gt; R1\n  B[\"Node B\"] -- \"LoRa\" --&gt; R1\n  B -- \"LoRa\" --&gt; G2[\"Gateway 2\"]\n  subgraph GW1[\"Gateway 1: Kerlink, embedded Linux\"]\n    R1[\"Concentrator\"] --&gt; LD[\"lorad\"] --&gt; FW[\"lorafwd eller basicstation\"]\n  end\n  FW -- \"UDP eller wss\" --&gt; NS[\"Netværksserver (TTN)\"]\n  G2 -- \"internet\" --&gt; NS\n  NS --&gt; AS[\"Applikationsserver\"] -- \"MQTT\" --&gt; BE[\"Jeres backend\"]\n\n\n\n\n\n\n\nSkolens Kerlink iFemtoCell med antenne og netværkskabel sat i, så LED’erne kan ses. Se lignende billeder: Kerlink: Wirnet iFemtoCell.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#concentrator-og-host",
+    "href": "Emner/lorawan-gateways.html#concentrator-og-host",
+    "title": "LoRaWAN-gateways",
+    "section": "Concentrator og host",
+    "text": "Concentrator og host\nEn gateway består af to dele:\n\n\n\n\n\n\n\n\nDel\nHvad den er\nPå Kerlink iFemtoCell\n\n\n\n\nConcentrator\nRadiochippen. Den kan modtage på 8 kanaler samtidig og med alle spreading factors på én gang. Typisk Semtechs SX1301 eller den mindre SX1308\nRadiodelen af gatewayen\n\n\nHost\nEn almindelig Linux-computer, der styrer radioen og har netværksforbindelsen\nARM-processor med KerOS (Kerlinks Linux)\n\n\n\n\nEn almindelig LoRa-node (fx RN2483 på The Things Uno) kan kun lytte på én kanal med én SF ad gangen. En concentrator kan høre mange noder samtidig. Det er det, der gør en gateway til en gateway.\nPå host-computeren kører en packet forwarder: et program, der henter pakkerne fra radioen og sender dem videre til netværksserveren over internettet, og den anden vej med downlinks. Det er her, de to protokoller kommer ind.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#semtech-udp",
+    "href": "Emner/lorawan-gateways.html#semtech-udp",
+    "title": "LoRaWAN-gateways",
+    "section": "Semtech UDP",
+    "text": "Semtech UDP\nDen ældste og simpleste måde. Protokollen hedder officielt Gateway Messaging Protocol (GWMP) og kommer fra Semtechs packet forwarder. Den kaldes oftest bare “Semtech UDP” eller “UDP packet forwarder”.\n\nTransport: UDP. TTN bruger port 1700 både op og ned.\nBeskeder: Gatewayen sender PUSH_DATA med modtagne pakker (rxpk) og status (stat) som JSON. Serveren svarer PUSH_ACK. Hvert par sekunder sender gatewayen PULL_DATA, så serveren kan nå den gennem en router med NAT. Downlinks kommer som PULL_RESP, og gatewayen svarer med TX_ACK.\nIdentifikation: Hver besked starter med en lille header: protokolversion, et tilfældigt token, beskedtypen og gatewayens EUI (8 bytes). EUI’en er det eneste, serveren kender gatewayen på.\nSikkerhed: Ingen. Semtechs egen beskrivelse siger: “There is no authentication of the gateway or the server.” Alt sendes ukrypteret.\nRadioopsætning: Ligger lokalt på gatewayen. Står den forkert, opdager netværksserveren det ikke.\n\nEt uplink i PUSH_DATA ser sådan ud (forkortet). data er hele LoRaWAN-pakken, base64-kodet. Gatewayen pakker den ikke ud:\n{\"rxpk\":[{\n  \"tmst\": 3512348611,\n  \"chan\": 2, \"rfch\": 0, \"freq\": 868.500000,\n  \"stat\": 1, \"modu\": \"LORA\", \"datr\": \"SF7BW125\", \"codr\": \"4/5\",\n  \"rssi\": -37, \"lsnr\": 11.5, \"size\": 14,\n  \"data\": \"QDDaAShABgABDF2U4xE=\"\n}]}\nTTN regner med en PULL_DATA cirka hvert 5. sekund. Mangler der tre i træk, står gatewayen som Disconnected i Console.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#lora-basics-station",
+    "href": "Emner/lorawan-gateways.html#lora-basics-station",
+    "title": "LoRaWAN-gateways",
+    "section": "LoRa Basics Station",
+    "text": "LoRa Basics Station\nBasics Station er Semtechs nyere packet forwarder og protokol, og det er den måde, TTN anbefaler. Den bruger to forbindelser til to slags servere:\n                      +-- CUPS (https :443, CUPS-nøgle) --&gt; udleverer LNS-adresse, LNS-nøgle og certifikat\n[Kerlink: lorad -&gt; basicstation]\n                      +-- LNS  (wss :8887, LNS-nøgle)  --&gt; uplinks og downlinks\n\nCUPS (Configuration and Update Server): Gatewayen spørger her først, over HTTPS på port 443. Den logger ind med CUPS-nøglen (en API-nøgle fra TTN). CUPS svarer med adressen på LNS, LNS-nøglen og serverens certifikat. CUPS kan også opdatere opsætning og firmware.\nLNS (LoRaWAN Network Server): Her går den egentlige trafik, over en WebSocket med TLS (wss://) på port 8887. Gatewayen logger ind med LNS-nøglen.\nRadioopsætning fra serveren: Når gatewayen har forbundet til LNS, sender serveren en router_config-besked med kanalplanen: frekvenser, datarater og hvordan kanalerne fordeles på radioen. Står frekvensplanen forkert, retter man den ét sted, i TTN.\nPakkerne pakkes ud: Basics Station sender ikke bare rå bytes. Uplinks sendes som updf (data) og jreq (join) med felterne DevAddr, FCnt osv. Indholdet er stadig krypteret.\n\nHvorfor to nøgler? CUPS-nøglen må læse gatewayens hemmeligheder (bl.a. LNS-nøglen) og rette dens indstillinger. LNS-nøglen må kun sende uplinks og hente downlinks. Den, der kun har LNS-nøglen, kan altså ikke ændre noget. Hvilke rettigheder hver nøgle skal have, står i LoRaWAN-nøgler og id’er og i opgaven.\nNøglerne ligger som filer på gatewayen. Basics Station bruger faste filnavne: cups.uri, cups.key og cups.trust til CUPS og tc.uri, tc.key og tc.trust til LNS (“tc” står for traffic controller). En .key-fil indeholder en HTTP-header (Authorization: Bearer …), og TTN kræver, at den slutter med CRLF (\\r\\n). tc.*-filerne skal I ikke lave selv. Dem skriver Basics Station, når CUPS har svaret.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#sammenligning",
+    "href": "Emner/lorawan-gateways.html#sammenligning",
+    "title": "LoRaWAN-gateways",
+    "section": "Sammenligning",
+    "text": "Sammenligning\n\n\n\n\n\n\n\n\n\nSemtech UDP\nLoRa Basics Station\n\n\n\n\nProgram på Kerlink\nlorafwd\nbasicstation\n\n\nKonfiguration på Kerlink\n/etc/lorafwd.toml\n/etc/station/\n\n\nTransport og port\nUDP, port 1700\nHTTPS :443 (CUPS) og WebSocket over TLS :8887 (LNS)\n\n\nKryptering mellem gateway og server\nNej\nJa, TLS\n\n\nGatewayen logger ind\nNej, kun EUI’en i hver besked\nJa, med API-nøgle (CUPS-nøgle og LNS-nøgle)\n\n\nRadioopsætning\nLokalt på gatewayen\nSendes fra netværksserveren (router_config)\n\n\nOpdatering af opsætning og firmware\nI hånden på hver gateway\nKan ske centralt via CUPS\n\n\nUplinks sendes som\nRå pakke, base64 (rxpk)\nUdpakket header (updf, jreq)\n\n\n“Require authenticated connection” i TTN\nSkal være slået fra\nKan (og bør) være slået til",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#sikkerhed-hvad-kan-man-med-en-eui",
+    "href": "Emner/lorawan-gateways.html#sikkerhed-hvad-kan-man-med-en-eui",
+    "title": "LoRaWAN-gateways",
+    "section": "Sikkerhed: hvad kan man med en EUI?",
+    "text": "Sikkerhed: hvad kan man med en EUI?\nEn gateways EUI er ikke hemmelig. Den står på mærkaten, i TTN og i hver besked, gatewayen sender. Med UDP er EUI’en til gengæld det eneste, der beviser, hvem gatewayen er. TTN skriver selv i sin fejlfindingsguide, at UDP ikke har godkendelse, så en anden gateway med samme EUI ikke kan blokeres.\nDet betyder, at en, der kender jeres EUI, med UDP kan:\n\nsende falske status- og uplink-beskeder, så det ser ud, som om de kommer fra jeres gateway (fx en forkert position eller falske signalmålinger)\nsende PULL_DATA i jeres gateways navn og måske få downlinks, der var til jeres noder \naflytte trafikken på netværket mellem gateway og TTN, fordi intet er krypteret\n\nDet kan de ikke:\n\nlæse jeres data. Payload er krypteret med AppSKey hele vejen fra node til TTN.\nlave en falsk pakke fra jeres node. Netværksserveren tjekker hver pakkes MIC (en kontrolsum lavet med NwkSKey) og pakketælleren, så falske og gentagne pakker bliver afvist.\n\nMed Basics Station skal gatewayen logge ind med en nøgle, og forbindelsen er krypteret. EUI’en alene er ikke længere nok. I TTN slår man det fast med Require authenticated connection under gatewayens General settings. Er det slået til, kan UDP-gateways ikke forbinde, og Basics Station og MQTT-gateways skal bruge en nøgle.\nPrisen er, at der nu er nøgler at passe på. CUPS- og LNS-nøglen er hemmelige: de må ikke i Git, på skærmbilleder eller i chatten. Filen /etc/station/cups.key skal kun kunne læses af root (chmod 600).\n\nSkærmbillede af gatewayens General settings i TTN Console, hvor “Require authenticated connection” og feltet “LoRa Basics Station LNS Authentication Key” kan ses (feltet skal være tomt eller skjult, ingen nøgler i billedet). Se lignende billeder: The Things Stack: CUPS.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#flere-gateways-og-deduplikering",
+    "href": "Emner/lorawan-gateways.html#flere-gateways-og-deduplikering",
+    "title": "LoRaWAN-gateways",
+    "section": "Flere gateways og deduplikering",
+    "text": "Flere gateways og deduplikering\nFordi alle gateways i nærheden sender den samme pakke videre, får netværksserveren ofte flere kopier. Serveren samler kopierne i et kort tidsrum (et deduplication window) og smider senere kopier væk. Jeres applikation får derfor én besked pr. uplink, men med en liste over alle de gateways, der hørte den: rx_metadata.\nEt uplink fra TTN over MQTT ser sådan ud (forkortet, og den anden gateway er tilføjet som eksempel):\n\n{\n  \"end_device_ids\": { \"device_id\": \"uno-demo\" },\n  \"uplink_message\": {\n    \"f_port\": 1,\n    \"f_cnt\": 6,\n    \"frm_payload\": \"CIw=\",\n    \"decoded_payload\": { \"temperature\": 21.88 },\n    \"rx_metadata\": [\n      {\n        \"gateway_ids\": { \"gateway_id\": \"tec-kerlink-091642\", \"eui\": \"7276FF0039091642\" },\n        \"rssi\": -37,\n        \"channel_rssi\": -37,\n        \"snr\": 11.45\n      },\n      {\n        \"gateway_ids\": { \"gateway_id\": \"tec-kerlink-091633\", \"eui\": \"7276FF0039091633\" },\n        \"rssi\": -98,\n        \"channel_rssi\": -98,\n        \"snr\": -4.25\n      }\n    ]\n  }\n}\nHer har to gateways hørt pakken. Den første er tæt på (høj RSSI, positiv SNR), den anden langt væk. Når netværksserveren skal sende et downlink, vælger den én gateway til det.\nDet betyder også, at en node ikke “hører til” en bestemt gateway. Nogle gange vil I se jeres node i en anden gruppes gateway-log, og jeres egen gateway vil vise pakker fra andres noder.\n\nSkærmbillede af et uplink i TTN Console (Live data for applikationen), hvor to af skolens gateways står under rx_metadata. Se lignende billeder: The Things Stack: Data formats.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#gateways-i-ttn",
+    "href": "Emner/lorawan-gateways.html#gateways-i-ttn",
+    "title": "LoRaWAN-gateways",
+    "section": "Gateways i TTN",
+    "text": "Gateways i TTN\nFør TTN tager imod pakker fra en gateway, skal den være registreret med sin EUI, et Gateway ID og en frequency plan (i Europa Europe 863-870 MHz (SF9 for RX2 - recommended)). Gateway ID’et vælges ved registrering og er det navn, man ser i Console og i rx_metadata.\nEn gateway-EUI kan kun være registreret ét sted på TTN.  Registrerer en elev gatewayen på sin egen konto, er den “optaget”, når næste hold skal bruge den, og kun eleven kan frigive den. Derfor er skolens gateways registreret i skolens TTN-organisation tec-iot, og I bliver tilføjet som collaborators på jeres gateway. Så kan I rette indstillinger og lave API-nøgler, men gatewayen bliver på skolen.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#forwarderne-på-kerlink-keros-6",
+    "href": "Emner/lorawan-gateways.html#forwarderne-på-kerlink-keros-6",
+    "title": "LoRaWAN-gateways",
+    "section": "Forwarderne på Kerlink KerOS 6",
+    "text": "Forwarderne på Kerlink KerOS 6\nPå skolens Kerlink-gateways (KerOS 6) er radio og forwarder delt i hver sin tjeneste, styret af systemd:\n\n\n\n\n\n\n\n\n\nTjeneste\nOpgave\nKonfiguration\nLog\n\n\n\n\nlorad\nStyrer radioen (concentratoren)\n/etc/lorad/lorad.json, sat op til EU868\njournalctl -u lorad, /var/log/lora.log\n\n\nlorafwd\nSemtech UDP\n/etc/lorafwd.toml\njournalctl -u lorafwd\n\n\nbasicstation\nLoRa Basics Station\n/etc/station/, sættes op med Kerlinks klk_bs_config\n/var/log/station.log (Kerlink nævner også journalctl -u basicstation, men de nyttige linjer står i filen)\n\n\n\n\nKun én forwarder ad gangen må sende til TTN. Kerlink kan godt køre begge på én gang (de kalder det multiforwarder), men så får TTN hver pakke to gange fra samme gateway. Slå derfor den ene fra, før I slår den anden til:\nsystemctl status lorad lorafwd basicstation --no-pager   # hvad kører?\nsudo systemctl disable --now basicstation                # stop og slå fra ved opstart\nsudo systemctl enable --now lorafwd                      # start og slå til ved opstart\n--now gør det med det samme. Uden --now ændrer enable/disable kun, hvad der sker ved næste opstart.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#eksempel-lorafwd-semtech-udp",
+    "href": "Emner/lorawan-gateways.html#eksempel-lorafwd-semtech-udp",
+    "title": "LoRaWAN-gateways",
+    "section": "Eksempel: lorafwd (Semtech UDP)",
+    "text": "Eksempel: lorafwd (Semtech UDP)\nUddrag af /etc/lorafwd.toml. Filen findes allerede på gatewayen. Ret værdierne, og tilføj ikke nye linjer med samme navn (TOML tillader ikke den samme nøgle to gange, og så vil lorafwd ikke starte):\n\n\n/etc/lorafwd.toml\n\n[gateway]\nid = 0x7276FF0039091642              # gatewayens EUI, fra grep EUI64 /run/boardinfo.env\n\n[gwmp]\nnode = \"eu1.cloud.thethings.network\" # TTN's server for Europa\n\n[gwmp.service]\nuplink = 1700                        # Semtech UDP bruger 1700 begge veje\ndownlink = 1700\n\nStart forwarderen og følg loggen:\nsudo systemctl enable --now lorafwd\nsudo journalctl -u lorafwd -f\nI loggen skal I se Heartbeat (…) sent og … acknowledged: det er TTN, der svarer. For hver pakke skriver lorafwd kanal, SF, RSSI og SNR, og for LoRaWAN-pakker også DevAddr og FCnt.\nTrin for trin, med opsætning i TTN og fejlfinding, står i opgaven LoRaWAN-gateway 1: UDP.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#eksempel-basic-station",
+    "href": "Emner/lorawan-gateways.html#eksempel-basic-station",
+    "title": "LoRaWAN-gateways",
+    "section": "Eksempel: Basic Station",
+    "text": "Eksempel: Basic Station\nBasics Station skal kun have én ting lokalt: adressen på CUPS og CUPS-nøglen. Resten henter den selv. Med cups.key lagt i /etc/station/ (kun læsbar for root) slås den til med Kerlinks værktøj:\nsudo systemctl disable --now lorafwd\nsudo klk_bs_config --enable --cups-uri \"https://eu1.cloud.thethings.network:443\"\nsudo tail -f /var/log/station.log\nklk_bs_config --enable sætter også basicstation til at starte ved opstart. I loggen kan I følge, hvad der sker:\n\n\n\n\n\n\n\nLinje i station.log\nHvad der sker\n\n\n\n\nNew TC credentials og New TC URI: wss://eu1.cloud.thethings.network:8887\nCUPS har godkendt CUPS-nøglen og udleveret LNS-adresse, LNS-nøgle og certifikat (tc.uri, tc.key, tc.trust)\n\n\nConnected to LNS …/traffic/eui-&lt;EUI&gt;\nGatewayen er logget ind på LNS med LNS-nøglen\n\n\nNew message router_config\nTTN har sendt radioopsætningen. Første gang genstarter lorad med den, og Basics Station starter forfra. Det tager under et minut\n\n\nLoRaWAN \"unconfirmed data uplink\" message\nEn pakke fra en node sendes videre til TTN\n\n\n\nAdvarslen No configuration file found … Fallback to default er ufarlig: der er ingen station.conf, og det er der ikke brug for.\nBagefter kan I se, hvad CUPS har lagt på gatewayen:\nls -la /etc/station\nHvordan nøglerne laves i TTN, og hvordan cups.key kommer over på gatewayen uden at havne i jeres shell-historik, står i opgaven LoRaWAN-gateway 2: Basic Station.\n\nSkærmbillede af gatewayens Live data i TTN Console efter skiftet til Basic Station: status som Connected og et par uplinks. Se lignende billeder: The Things Stack: LoRa Basics Station.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#øvelser",
+    "href": "Emner/lorawan-gateways.html#øvelser",
+    "title": "LoRaWAN-gateways",
+    "section": "Øvelser",
+    "text": "Øvelser\n\nTegn kæden fra jeres node til jeres backend, og skriv på hver pil, hvilken protokol og hvilken port der bruges, både med UDP og med Basics Station.\nFind en af jeres egne uplinks i lorafwd-loggen og en pakke fra en anden node. Hvordan kan I se forskel? Hvorfor kan I ikke læse indholdet af nogen af dem?\nSkriv for hver tjeneste (lorad, lorafwd, basicstation) en kommando, der viser, om den kører, og en, der viser dens log.\nForklar med jeres egne ord, hvad der sker i TTN, når I sætter flueben i Require authenticated connection, mens gatewayen kører med lorafwd. Afprøv det i opgave 2, og skriv ned, hvad I ser.\nDe første 12 bytes af en UDP-besked fra en gateway er (i hex): 02 4F 1A 00 72 76 FF 00 39 09 00 AB. Hvilken protokolversion, hvilket token, hvilken beskedtype og hvilken gateway-EUI er det? Brug afsnittet Semtech UDP og typenumrene: PUSH_DATA = 0x00, PULL_DATA = 0x02.\nFind et uplink i rx_metadata (Live data i TTN eller jeres backend), som flere gateways har hørt. Hvilken gateway var tættest på? Hvad bruger I til at afgøre det?\nEkstra: Skriv en kort sikkerhedsvurdering (højst en halv side) til en kunde, der vil sætte 20 gateways op på en fabrik. Anbefal UDP eller Basics Station, og begrund det med hvad en angriber kan og ikke kan i hvert tilfælde. Hvor skal API-nøglerne opbevares?",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#typiske-fejl",
+    "href": "Emner/lorawan-gateways.html#typiske-fejl",
+    "title": "LoRaWAN-gateways",
+    "section": "Typiske fejl",
+    "text": "Typiske fejl\n\nBegge forwardere kører. TTN får dobbelte pakker, eller gatewayen hopper mellem Connected og Disconnected. Tjek med systemctl status lorafwd basicstation, og slå den ene fra med disable --now.\nUDP-gateway med “Require authenticated connection”. Gatewayen kan ikke komme på, selv om loggen ser fin ud. Slå indstillingen fra, så længe I bruger lorafwd.\nForkert EUI i /etc/lorafwd.toml. TTN kender kun gatewayen på EUI’en. Sammenlign id = 0x… med grep EUI64 /run/boardinfo.env og med gatewayens side i Console.\nSamme nøgle to gange i TOML-filen. lorafwd starter ikke. Se fejlen med journalctl -u lorafwd -n 20.\ncups.key i forkert format. Giver 401 eller unauthorized i station.log. Filen skal indeholde Authorization: Bearer … og slutte med CRLF.\nLNS-nøglen er ikke lagt i TTN. CUPS svarer, men der kommer aldrig Connected to LNS. LNS-nøglen skal ind i LoRa Basics Station LNS Authentication Key under gatewayens General settings, så CUPS kan udlevere den.\nLeder efter Basics Station-loggen i journalctl. Den ligger i /var/log/station.log.\nForkert tid på gatewayen. TLS kan ikke tjekke serverens certifikat, hvis uret står forkert. Tjek med timedatectl.\nNøgler i skærmbilleder eller Git. En API-nøgle, der har været vist, skal slettes i TTN og laves på ny.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#læs-videre",
+    "href": "Emner/lorawan-gateways.html#læs-videre",
+    "title": "LoRaWAN-gateways",
+    "section": "Læs videre",
+    "text": "Læs videre\n\nSemtech: PROTOCOL.TXT\nLora-net/packet_forwarder: PROTOCOL.TXT er selve beskrivelsen af Semtech UDP (version 1.4). Den er kort og læsbar og viser alle beskedtyper byte for byte og alle felterne i rxpk og stat. Brug den til øvelse 5. Bemærk, at den kalder gatewayens id for en “MAC address”. Det er de samme 8 bytes, som TTN kalder gatewayens EUI.\n\n\nSemtech: LoRa Basics Station\nLoRa Basics Station: The LNS Protocol beskriver, hvad der sendes over wss-forbindelsen, bl.a. router_config, updf og dnmsg. Credentials forklarer filerne cups.* og tc.*. Bemærk, at Semtechs side kun siger, at .key-filen indeholder et “authorization token”. At det skal skrives som Authorization: Bearer … med CRLF til sidst, er TTN’s krav og står på TTN’s side om CUPS.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan-gateways.html#kilder",
+    "href": "Emner/lorawan-gateways.html#kilder",
+    "title": "LoRaWAN-gateways",
+    "section": "Kilder",
+    "text": "Kilder\n\nThe Things Stack: LoRa Basics Station, CUPS, LNS, Semtech UDP Packet Forwarder, Gateway troubleshooting (port 1700, PULL_DATA, “Require authenticated connection”, UDP uden godkendelse), Adding gateways, Data formats (rx_metadata), Network Server options (deduplication og cooldown window)\nSemtech: packet_forwarder PROTOCOL.TXT, LoRa Basics Station, The LNS Protocol, Credentials, SX1308\nKerlink: KerOS 6: Basic Station, KerOS 6: LoRa use cases, KerOS 5-wiki: Basic Station forwarder\nLærerens afprøvede noter (6.12.2026): demoer/lorawan-iot-demo/elev/gateway-1-udp.md, gateway-2-basic-station.md, lorawan-noegler.md, demoer/kerlink-gateway/README.md (trin 6) og ttn-noegler.md",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "LoRaWAN-gateways"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html",
+    "href": "Emner/lorawan.html",
+    "title": "Intro til LoRaWAN",
+    "section": "",
+    "text": "Forestil dig et serverrum i kælderen, en mark uden for byen eller en vandmåler i en brønd. Der er ingen Wi-Fi, ingen strømstik, og sensoren skal køre på batteri i flere år. Det er den slags opgaver, LoRaWAN er lavet til: små beskeder, sjældent, over lang afstand og med meget lavt strømforbrug. Til gengæld må du næsten ingenting sende, og det skal du designe dit system efter.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#formål",
+    "href": "Emner/lorawan.html#formål",
+    "title": "Intro til LoRaWAN",
+    "section": "Formål",
+    "text": "Formål\n\nDu kan forklare forskellen på LoRa og LoRaWAN.\nDu kan vurdere, hvornår LoRaWAN er et godt valg, og hvornår Wi-Fi, BLE eller NB-IoT er bedre.\nDu kan tegne og forklare kæden fra node til jeres egen backend: end device, gateway, network server, application server og join server.\nDu kan forklare spreading factor, airtime og duty cycle, og regne ud, hvor ofte en node må sende på The Things Network.\nDu kan forklare, hvorfor en Class A-node først får en downlink efter sin næste uplink.\nDu kan forklare, hvem der kan læse hvad i et LoRaWAN-netværk, og hvorfor payloads skal være små og binære.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#målpinde",
+    "href": "Emner/lorawan.html#målpinde",
+    "title": "Intro til LoRaWAN",
+    "section": "Målpinde",
+    "text": "Målpinde\nSiden arbejder med målpind 7 og 8 (se Læringsmål).",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#forudsætninger",
+    "href": "Emner/lorawan.html#forudsætninger",
+    "title": "Intro til LoRaWAN",
+    "section": "Forudsætninger",
+    "text": "Forudsætninger\n\nDu kan programmere i C# eller Python og kender JSON.\nDu ved, hvad bits, bytes og hexadecimale tal er.\nEn TTN-konto på https://eu1.cloud.thethings.network (lektien før forløbet).\nResten forklares på siden. De id’er og nøgler, som LoRaWAN bruger, er samlet på LoRaWAN-nøgler og id’er.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#lora-og-lorawan",
+    "href": "Emner/lorawan.html#lora-og-lorawan",
+    "title": "Intro til LoRaWAN",
+    "section": "LoRa og LoRaWAN",
+    "text": "LoRa og LoRaWAN\nDe to ord bliver tit blandet sammen, men de er to lag:\n\nLoRa (Long Range) er selve radioteknikken, altså måden bits bliver lavet om til radiobølger på. LoRa bruger Chirp Spread Spectrum (CSS): hvert symbol er en tone, der glider op i frekvens (en chirp). Det gør signalet svært at forstyrre, så en modtager kan høre det, selv når det er svagere end støjen. LoRa er udviklet af firmaet Semtech.\nLoRaWAN er protokollen ovenpå (MAC-laget). Den bestemmer, hvordan beskederne ser ud, hvordan en node melder sig på netværket, hvordan data krypteres, og hvornår noden må sende og lytte. LoRaWAN er en åben standard, som vedligeholdes af LoRa Alliance.\n\nSammenlign med Wi-Fi: radiodelen og protokollen er også to ting dér, men du ser dem sjældent hver for sig. Med LoRa kan du godt sende rå LoRa-pakker mellem to boards uden LoRaWAN. Så får du bare ingen netværk, ingen kryptering og ingen gateways.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#lpwan-hvornår-er-lorawan-et-godt-valg",
+    "href": "Emner/lorawan.html#lpwan-hvornår-er-lorawan-et-godt-valg",
+    "title": "Intro til LoRaWAN",
+    "section": "LPWAN: hvornår er LoRaWAN et godt valg?",
+    "text": "LPWAN: hvornår er LoRaWAN et godt valg?\nLoRaWAN er et LPWAN (Low Power Wide Area Network): et netværk til enheder, der skal nå langt og bruge meget lidt strøm. TTN skriver, at en gateway kan nå over 10 km på landet og op til 3 km i tæt by. Indendørs, gennem beton og ned i kældre, er det meget mindre. Til gengæld er datahastigheden lav: fra nogle få hundrede bit/s til omkring 5,5 kbit/s.\n\n\n\n\n\n\n\n\n\n\n\nLoRaWAN\nNB-IoT\nWi-Fi\nBLE\n\n\n\n\nRækkevidde\nkm\nkm (mobilnettet)\n10-50 m\n10-30 m\n\n\nStrømforbrug\nmeget lavt\nlavt\nhøjt\nmeget lavt\n\n\nDatamængde\nfå bytes, sjældent\nlidt mere\nmeget\nmoderat\n\n\nFrekvens\ngratis bånd (868 MHz)\nteleselskabets bånd\ngratis (2,4/5 GHz)\ngratis (2,4 GHz)\n\n\nPris pr. enhed i drift\ngratis på TTN\nabonnement/SIM\ngratis\ngratis\n\n\nEgen infrastruktur\ngateway (eller andres)\nnej, mobilmaster\nrouter\ntelefon eller hub\n\n\n\n\nGodt valg: temperatur i et serverrum, fugt i en mark, fyldniveau i skraldespande, vandlækage, en dør der er åben eller lukket. Fælles for dem: få bytes, få gange i timen, og det gør ikke noget, hvis en enkelt måling går tabt.\nDårligt valg:\n\nBilleder, lyd, video eller firmwareopdateringer: alt for meget data.\nNoget, der skal reagere med det samme, fx at låse en dør op fra en app. En downlink kan tage minutter (se Class A).\nBetalinger og andet, hvor hver besked skal frem. LoRaWAN giver ingen garanti for levering.\nEn enhed, der alligevel står ved siden af en router og har strøm: så er Wi-Fi nemmere.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#arkitekturen",
+    "href": "Emner/lorawan.html#arkitekturen",
+    "title": "Intro til LoRaWAN",
+    "section": "Arkitekturen",
+    "text": "Arkitekturen\nLoRaWAN er bygget som en “stjerne af stjerner”: mange noder sender til mange gateways, og alle gateways sender videre til én central server. Sådan ser jeres opstilling ud:\n\n\n\n\n\nflowchart LR\n  N[\"End device&lt;br&gt;The Things Uno + DS1820\"] -. \"LoRa, EU868\" .-&gt; G1[\"Gateway&lt;br&gt;Kerlink iFemtoCell\"]\n  N -. \"LoRa, EU868\" .-&gt; G2[\"Anden gateway&lt;br&gt;(fx nabogruppens)\"]\n  G1 -- \"internet\" --&gt; NS\n  G2 -- \"internet\" --&gt; NS\n  subgraph TTN[\"The Things Network, cluster eu1\"]\n    JS[\"Join Server&lt;br&gt;join og nøgler\"] --- NS[\"Network Server&lt;br&gt;fjerner dubletter\"]\n    NS --&gt; AS[\"Application Server&lt;br&gt;dekrypterer, payload formatter\"]\n  end\n  AS -- \"MQTT over TLS\" --&gt; B[\"Jeres backend&lt;br&gt;C# eller Python\"]\n  B --&gt; DB[(\"Database\")]\n  B -. \"downlink (alarm)\" .-&gt; AS\n\n\n Kæden fra node til backend. Begge gateways hører den samme uplink; network serveren beholder kun én kopi. \n\n\n\nEnd device (node): sensoren eller aktuatoren. Hos jer er det The Things Uno, et Arduino Leonardo-board med et Microchip RN2483 LoRaWAN-modul og en DS1820-temperatursensor. Noden kører typisk på batteri og sover det meste af tiden.\nGateway: en radio-modtager med internetforbindelse. Den lytter på flere kanaler på én gang og sender alt, hvad den hører, videre til network serveren. Den forstår ikke indholdet og kan ikke læse payloaden. Hos jer er det en Kerlink Wirnet iFemtoCell (se Kerlink iFemtoCell og LoRaWAN-gateways).\nEn node er ikke forbundet til en bestemt gateway, som en telefon er forbundet til en Wi-Fi-router. Den sender bare ud i luften, og alle gateways inden for rækkevidde, der er tilsluttet TTN, sender beskeden videre, også selvom gatewayen tilhører en anden. Derfor kan jeres node komme på TTN via underviserens gateway, uden at I har adgang til den.\nNetwork Server: hjernen i netværket. Den tjekker, at beskeden er ægte og ikke set før, fjerner dubletter, når flere gateways har hørt den samme besked, og vælger hvilken gateway der skal sende en eventuel downlink. I TTN’s MQTT-besked kan I se, hvor mange gateways der hørte beskeden: rx_metadata har én post pr. gateway, men beskeden kommer kun én gang.\nApplication Server: dekrypterer payloaden, kører jeres payload formatter (et lille JavaScript, der laver bytes om til fx {\"temperature\": 23.5}) og sender resultatet videre til jeres egen backend, fx via MQTT. Downlinks fra backenden går den anden vej.\nJoin Server: kender nodens hemmelige rodnøgle (AppKey) og står for selve indmeldingen (join), hvor der laves nye sessionsnøgler.\nI TTN kører network server, application server og join server alle hos TTN. Den del, I selv skriver, starter ved MQTT.\n\nNoden (The Things Uno med DS1820 på breadboard) og Kerlink-gatewayen på bordet, så eleverne kan se begge ender af radioforbindelsen. Se lignende billeder: The Things Uno.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#radio-eu868-spreading-factor-og-airtime",
+    "href": "Emner/lorawan.html#radio-eu868-spreading-factor-og-airtime",
+    "title": "Intro til LoRaWAN",
+    "section": "Radio: EU868, spreading factor og airtime",
+    "text": "Radio: EU868, spreading factor og airtime\n\nEU868\nI Europa sender LoRaWAN i det licensfri bånd 863-870 MHz, kaldet EU868. Licensfrit betyder, at alle må bruge det uden tilladelse, men med regler for, hvor meget man må sende. TTN’s frekvensplan for Europa har otte LoRa-kanaler mellem 867,1 og 868,5 MHz til uplinks. Downlinks i det andet modtagevindue (RX2) sendes på 869,525 MHz med SF9. Det er det, “SF9 for RX2” i navnet på frekvensplanen Europe 863-870 MHz (SF9 for RX2 - recommended) betyder. Standarden siger SF12 her, så noden skal kende TTN’s valg. Det får den, når den joiner.\n\n\nSpreading factor\nSpreading factor (SF) bestemmer, hvor lang hver chirp er. LoRaWAN bruger SF7 til SF12 (på 125 kHz båndbredde):\n\nÉt trin højere SF halverer datahastigheden, så den samme besked tager cirka dobbelt så lang tid at sende.\nTil gengæld kan en modtager høre et svagere signal: SF12 når længere end SF7.\n\nKort sagt: høj SF = lang rækkevidde, men lang airtime og mere strøm. Tæt på en gateway, som i klasselokalet, bruger noden SF7. Med Adaptive Data Rate (ADR) kan network serveren bede noden skrue ned for SF’en, når signalet er godt nok.\n\n\nAirtime\nAirtime (time on air) er den tid, radioen sender. Det er airtime, der bruger strøm og optager kanalen for alle andre. Airtime afhænger af SF, båndbredde og antallet af bytes. LoRaWAN lægger 13 bytes oveni jeres egen payload (header, tæller, port og en kontrolsum, MIC), så selv en besked på 2 bytes fylder 15 bytes i luften.\nAirtime for 2 bytes payload, EU868, 125 kHz:\n\n\n\nSF\nAirtime\nBeskeder pr. døgn inden for 30 s (fair use)\n\n\n\n\nSF7\nca. 46 ms\nca. 650\n\n\nSF8\nca. 93 ms\nca. 320\n\n\nSF9\nca. 165 ms\nca. 180\n\n\nSF10\nca. 330 ms\nca. 90\n\n\nSF11\nca. 660 ms\nca. 45\n\n\nSF12\nca. 1155 ms\nca. 25\n\n\n\nTallene er regnet med Python-scriptet i Eksempel: beregn airtime. Du kan også slå dem op i TTN’s airtime-calculator: vælg EU868, Uplink og skriv antallet af bytes.\nJo højere SF, jo færre bytes må en besked også fylde. På SF12 er grænsen 51 bytes. \n\nSkærmbillede af TTN’s airtime-calculator med EU868, Uplink og 2 bytes payload, hvor tabellen over alle data rates kan ses. Se: LoRaWAN airtime calculator.\n\n\n\nDuty cycle\nReglerne for EU868 begrænser, hvor stor en del af tiden en sender må være tændt: det er duty cycle. På de kanaler, LoRaWAN bruger til uplinks, er grænsen 1 %. Har noden sendt i 46 ms, skal den vente mindst 99 × 46 ms ≈ 4,6 s, før den sender igen i samme delbånd. På SF12 er ventetiden næsten 2 minutter. Det er lov, ikke en anbefaling, og det gælder både noder og gateways. RN2483-modulet og TTN-biblioteket holder selv styr på det: sender du for tit, bliver beskeden afvist eller udsat.\n\n\nTTN’s fair use policy\nTTN er gratis, og alle deler de samme gateways. Derfor har TTN en fair use policy, som er langt strengere end duty cycle:\n\nhøjst 30 sekunders uplink-airtime pr. node pr. døgn (i gennemsnit)\nhøjst 10 downlinks pr. node pr. døgn. Bekræftelser (ACK) på confirmed uplinks tæller med.\n\nPå SF7 svarer 1 % duty cycle til 864 s airtime pr. døgn, men fair use giver kun 30 s. Det er fair use, der bestemmer, hvor ofte jeres node må sende.\n\n\nRegneeksempel\nEn besked på 2 bytes på SF7 tager ca. 46 ms. Rund op til 50 ms, så har du lidt luft:\n\n30 s / 0,05 s = 600 beskeder pr. døgn\n24 × 60 × 60 s / 600 = 144 s, altså én besked hver 2½ minut\n\nStår noden langt fra gatewayen og skal bruge SF12, tager samme besked over 1 sekund. Så rækker budgettet kun til omkring 25 beskeder i døgnet, dvs. én pr. time. Derfor er det vigtigt at sende få bytes og placere gatewayen fornuftigt.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#aktivering-otaa-og-abp",
+    "href": "Emner/lorawan.html#aktivering-otaa-og-abp",
+    "title": "Intro til LoRaWAN",
+    "section": "Aktivering: OTAA og ABP",
+    "text": "Aktivering: OTAA og ABP\nFør en node kan sende, skal den have en adresse på netværket (DevAddr) og to sessionsnøgler. Det kan ske på to måder:\n\nOTAA (Over-The-Air Activation): noden kender sit DevEUI, et JoinEUI og en hemmelig AppKey. Den sender en join-request, og netværket svarer med en join-accept. Begge sider regner så de samme nye sessionsnøgler ud, uden at nøglerne bliver sendt i luften. Hver ny join giver nye nøgler og nye tællere. TTN anbefaler OTAA, og det er det, I bruger.\nABP (Activation By Personalization): adresse og sessionsnøgler skrives fast ind i noden. Ingen join. Det lyder nemt, men nøglerne kan ikke skiftes, og noden skal huske sin beskedtæller, også når strømmen går. Starter tælleren forfra, afviser netværket beskederne som gentagelser.\n\nHvad hvert id og hver nøgle er, og hvor I finder dem, står på LoRaWAN-nøgler og id’er.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#enhedsklasser-a-b-og-c",
+    "href": "Emner/lorawan.html#enhedsklasser-a-b-og-c",
+    "title": "Intro til LoRaWAN",
+    "section": "Enhedsklasser A, B og C",
+    "text": "Enhedsklasser A, B og C\nLoRaWAN har tre klasser for, hvornår noden lytter efter downlinks:\n\n\n\n\n\n\n\n\n\nKlasse\nHvornår lytter noden?\nStrøm\nForsinkelse på downlink\n\n\n\n\nA\nkun i to korte vinduer lige efter sin egen uplink\nlavest\nhøj: først efter næste uplink\n\n\nB\nsom A, plus faste tidspunkter (ping slots) styret af beacons fra gatewayene\nmellem\nlav\n\n\nC\nnæsten hele tiden, undtagen når den selv sender\nhøjest (typisk strømforsyning)\nlavest\n\n\n\nAlle noder kan Class A, og det er den, I bruger. Det vigtige at forstå:\n\nNoden sender en uplink.\nEfter en fast forsinkelse åbner den et kort modtagevindue (RX1) og lidt senere et til (RX2). I TTN er forsinkelsen til RX1 normalt 5 sekunder. \nHører den ingenting, sover den til næste uplink.\n\nNår jeres backend sender en downlink, kan TTN altså ikke bare sende den. Den lægges i kø og sendes først i vinduet efter nodens næste uplink. Sender noden hvert minut, kan der gå op til et minut, før alarm-LED’en tænder. Sender den hver time, kan der gå en time. Det er prisen for, at noden kan sove og køre på batteri.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#sikkerhed",
+    "href": "Emner/lorawan.html#sikkerhed",
+    "title": "Intro til LoRaWAN",
+    "section": "Sikkerhed",
+    "text": "Sikkerhed\nLoRaWAN krypterer og signerer alle beskeder med AES-128. Der er to sessionsnøgler (i LoRaWAN 1.0.x, som jeres noder bruger):\n\nNwkSKey (Network Session Key) deles mellem noden og network serveren. Den bruges til MIC’en, en kryptografisk kontrolsum, der viser, at beskeden kommer fra den rigtige node og ikke er ændret undervejs.\nAppSKey (Application Session Key) deles mellem noden og application serveren. Den krypterer selve payloaden.\n\nDet betyder:\n\nGatewayen kan ikke læse payloaden. Den videresender bare krypterede bytes. Derfor er det ufarligt, at en fremmed gateway sender jeres beskeder videre, og at jeres gateway sender andres.\nNetwork serveren kan heller ikke læse payloaden, kun tjekke at den er ægte.\nPayloaden er krypteret end-to-end mellem noden og application serveren. Men læg mærke til, at på TTN kører application serveren hos TTN. TTN dekrypterer altså jeres data for at køre payload formatteren. Har du brug for, at ingen andre end dig kan læse data, skal du selv kryptere payloaden eller drive din egen application server.\nVejen fra TTN til jeres backend beskyttes af TLS (MQTT på port 8883) og en API-nøgle.\n\nHemmelighederne er AppKey (i firmwaren) og API-nøglen (i backenden). De skal aldrig i koden eller i Git: læg dem i en fil, der står i .gitignore, eller i en miljøvariabel.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#små-binære-payloads",
+    "href": "Emner/lorawan.html#små-binære-payloads",
+    "title": "Intro til LoRaWAN",
+    "section": "Små binære payloads",
+    "text": "Små binære payloads\nMed 30 sekunders airtime om dagen tæller hver byte. Sammenlign:\n\n\n\nFormat\nIndhold\nBytes\n\n\n\n\nJSON\n{\"temperature\":23.5}\n20\n\n\nTekst\n23.50\n5\n\n\nint16, °C × 100\n09 2E\n2\n\n\n\nMed JSON bliver beskeden 33 bytes i luften (20 + 13), med int16 kun 15. På SF7 er det forskellen på ca. 72 ms og 46 ms, og på SF12 på ca. 1,8 s og 1,2 s. \nDerfor sender noden tal som bytes, og application serveren laver dem om til JSON med payload formatteren. Så betaler kun internettet for de lange feltnavne, ikke radioen. To ting skal begge ender være enige om:\n\nByterækkefølge (endianness): sendes den mest betydende byte først (big-endian) eller sidst?\nFortegn: kan tallet være negativt? Et int16 kan være fra -32768 til 32767.\n\nFast komma er et godt trick: gang med 100 og send et heltal, i stedet for at sende et kommatal.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#eksempel-beregn-airtime",
+    "href": "Emner/lorawan.html#eksempel-beregn-airtime",
+    "title": "Intro til LoRaWAN",
+    "section": "Eksempel: beregn airtime",
+    "text": "Eksempel: beregn airtime\nScriptet regner airtime for en LoRaWAN-uplink ud fra formlen i Semtechs datablad for LoRa-radioer og viser , hvor mange beskeder der er plads til i TTN’s fair use. Opret airtime.py i en tom mappe:\n\n\nairtime.py\n\n\"\"\"Airtime for en LoRaWAN-uplink i EU868 og antal beskeder inden for TTN's fair use.\"\"\"\nimport math\n\nPAYLOAD_BYTES = 2            # jeres egen payload (temperatur som int16)\nLORAWAN_OVERHEAD = 13        # MHDR 1 + FHDR 7 + FPort 1 + MIC 4\nBANDWIDTH_HZ = 125_000       # EU868 bruger 125 kHz på SF7-SF12\nCODING_RATE = 1              # 1 betyder 4/5, som LoRaWAN bruger\nPREAMBLE_SYMBOLS = 8         # LoRaWAN's præambel\nFAIR_USE_SECONDS = 30        # TTN: uplink-airtime pr. node pr. døgn\n\n\ndef airtime_ms(payload_bytes, sf):\n    \"\"\"Tid i luften i millisekunder for en uplink (eksplicit header og CRC slået til).\"\"\"\n    symbol_ms = (2 ** sf) / BANDWIDTH_HZ * 1000\n    # Ved lange symboler (SF11 og SF12 på 125 kHz) skal radioen bruge\n    # \"low data rate optimize\", som pakker færre bits i hvert symbol\n    low_dr = 1 if symbol_ms &gt; 16 else 0\n    phy_bytes = payload_bytes + LORAWAN_OVERHEAD\n    bits = 8 * phy_bytes - 4 * sf + 28 + 16      # +16 for CRC, header er med\n    payload_symbols = 8 + max(math.ceil(bits / (4 * (sf - 2 * low_dr))) * (CODING_RATE + 4), 0)\n    return (PREAMBLE_SYMBOLS + 4.25 + payload_symbols) * symbol_ms\n\n\ndef main():\n    print(f\"Payload: {PAYLOAD_BYTES} bytes (+{LORAWAN_OVERHEAD} bytes LoRaWAN)\")\n    for sf in range(7, 13):\n        ms = airtime_ms(PAYLOAD_BYTES, sf)\n        per_day = int(FAIR_USE_SECONDS * 1000 // ms)\n        interval_s = 24 * 60 * 60 / per_day\n        print(f\"SF{sf:&lt;2}  {ms:7.1f} ms  {per_day:4d} beskeder/døgn  \"\n              f\"højst hver {interval_s:6.0f} s\")\n\n\nif __name__ == \"__main__\":\n    main()\n\nKør det med python3 airtime.py. Du skal se cirka 46 ms og 647 beskeder på SF7 og cirka 1155 ms og 25 beskeder på SF12. Ret PAYLOAD_BYTES og se, hvad der sker.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#eksempel-temperatur-som-to-bytes",
+    "href": "Emner/lorawan.html#eksempel-temperatur-som-to-bytes",
+    "title": "Intro til LoRaWAN",
+    "section": "Eksempel: temperatur som to bytes",
+    "text": "Eksempel: temperatur som to bytes\nSådan pakker du en temperatur som et big-endian int16, ganget med 100. Det er samme format, som firmwaren i opgaven sender. Opret payload.py:\n\n\npayload.py\n\n\"\"\"Pak og pak en temperatur ud som int16 big-endian (°C × 100).\"\"\"\nimport struct\n\nFORMAT = \"&gt;h\"   # &gt; = big-endian, h = int16 med fortegn\n\n\ndef pack_temperature(celsius):\n    # Fast komma: 23.50 °C bliver til heltallet 2350\n    return struct.pack(FORMAT, round(celsius * 100))\n\n\ndef unpack_temperature(data):\n    (raw,) = struct.unpack(FORMAT, data)\n    return raw / 100\n\n\nfor temp in (23.5, -5.0):\n    data = pack_temperature(temp)\n    print(f\"{temp:6.2f} °C -&gt; {data.hex(' ')} -&gt; {unpack_temperature(data)} °C\")\n\npython3 payload.py skal skrive 09 2e for 23,50 °C og fe 0c for -5,00 °C. I opgaven skriver I det samme i JavaScript i TTN’s payload formatter. Her har Python klaret fortegnet for jer; i JavaScript skal I selv.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#øvelser",
+    "href": "Emner/lorawan.html#øvelser",
+    "title": "Intro til LoRaWAN",
+    "section": "Øvelser",
+    "text": "Øvelser\n\nLoRa eller LoRaWAN? Forklar med dine egne ord forskellen på LoRa og LoRaWAN. Hvilken af dem bestemmer, at payloaden er krypteret?\nRollerne. Hvad er forskellen på en gateway, en network server og en application server? Hvem af dem kan læse temperaturen i klartekst?\nMange gateways. Tre gateways i lokalet hører jeres node. Hvor mange gange får jeres backend beskeden? Hvor i MQTT-beskeden kan I se, at tre gateways hørte den?\nTeknologivalg. Vælg den bedste teknologi (LoRaWAN, NB-IoT, Wi-Fi eller BLE) og begrund kort: (a) fugtmåler i en kornsilo 2 km fra gården, (b) overvågningskamera i et lager, (c) pulsmåler, der sender til en telefon, (d) GPS-tracker på en lastbil, der kører gennem hele Europa.\nAirtime. Åbn TTN’s airtime-calculator. Vælg EU868 og Uplink. Find airtime for 2 bytes og for 20 bytes (JSON-versionen) på SF7 og på SF12. Hvor mange gange længere tager SF12 end SF7?\nSendeinterval. Noden sender 2 bytes på SF7. Hvor ofte må den sende, (a) hvis den kører hele døgnet, og (b) hvis den kun kører de 6 timer, undervisningen varer? Er et interval på 60 s i orden på selve dagen? Aflever udregningen.\nSF12. Samme node flyttes ned i kælderen og skal bruge SF12. Hvor ofte må den nu sende? Hvor lang er pausen, som 1 % duty cycle kræver efter hver besked?\nClass A. Jeres backend sender en alarm-downlink kl. 10:00:30. Noden sender hvert minut, sidst kl. 10:00:00. Hvornår tænder LED’en tidligst? Hvad ville ændre sig med Class C, og hvorfor bruger I ikke den?\nDownlink-budget. Hvorfor må backenden ikke sende en alarm-downlink efter hver måling over grænsen? Hvordan undgår I det?\nEkstra: Kør airtime.py og ret den, så den også udskriver, hvor længe noden skal vente for at overholde 1 % duty cycle. Sammenlign med kolonnen Duty cycle i airtime-calculatoren.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#typiske-fejl",
+    "href": "Emner/lorawan.html#typiske-fejl",
+    "title": "Intro til LoRaWAN",
+    "section": "Typiske fejl",
+    "text": "Typiske fejl\n\n“Vi skal forbinde noden til vores gateway.” En LoRaWAN-node parres ikke med en gateway. Alle TTN-gateways inden for rækkevidde sender beskeden videre. Kommer der ingen data, så tjek først, at en gateway i nærheden står som Connected i TTN.\nJSON eller tekst i payloaden. Det sluger airtime. Send bytes, og lav JSON i payload formatteren.\nSende for tit. “Hvert 5. sekund” bryder både duty cycle og fair use. Regn intervallet ud, før I skriver koden.\nAt vente på en downlink, der aldrig kommer. En Class A-node får først downlinken efter næste uplink. Vent et helt måleinterval.\nEn downlink ved hver måling. Der er kun 10 om dagen. Send kun, når tilstanden ændrer sig.\nForkert byterækkefølge eller glemt fortegn. Bytes i forkert rækkefølge gør 23,5 °C til 117,85 °C, og et glemt fortegn gør -5 °C til 650,36 °C. Test med både positive og negative tal.\nForkert frekvensplan. Enheden skal oprettes med Europe 863-870 MHz (SF9 for RX2 - recommended), ellers fejler join og downlinks.\nNøgler i Git. AppKey og API-nøgler hører hjemme i secrets.h, .env eller miljøvariabler, aldrig i koden.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#videre-i-forløbet",
+    "href": "Emner/lorawan.html#videre-i-forløbet",
+    "title": "Intro til LoRaWAN",
+    "section": "Videre i forløbet",
+    "text": "Videre i forløbet\n\nGatewayen og hvordan den taler med TTN: LoRaWAN-gateways, Kerlink iFemtoCell og KerOS.\nAlle id’er og nøgler: LoRaWAN-nøgler og id’er.\nFørste opgave, en node på TTN: LoRaWAN 00: node.\nHele kæden med backend og alarm: Serverrumsovervågning.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#læs-videre",
+    "href": "Emner/lorawan.html#læs-videre",
+    "title": "Intro til LoRaWAN",
+    "section": "Læs videre",
+    "text": "Læs videre\n\nThe Things Network: LoRaWAN-dokumentationen\nTTN’s egen gennemgang af LoRaWAN, kapitel for kapitel: What are LoRa and LoRaWAN?, arkitektur, spreading factors, duty cycle, enhedsklasser og sikkerhed. Teksten er på engelsk og går mere i dybden end denne side, med små quizzer til sidst. Vær opmærksom på, at sikkerhedskapitlet kun beskriver LoRaWAN 1.0 og stadig bruger ordet Handler fra TTN’s gamle version (V2) om det, der i dag hedder application server. Siden om duty cycle bruger også det gamle navn The Things Stack Sandbox om fair use policy.",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Emner/lorawan.html#kilder",
+    "href": "Emner/lorawan.html#kilder",
+    "title": "Intro til LoRaWAN",
+    "section": "Kilder",
+    "text": "Kilder\n\nLoRa Alliance: About LoRaWAN\nThe Things Network: What are LoRa and LoRaWAN?\nThe Things Network: LoRaWAN Architecture\nThe Things Network: Spreading Factors\nThe Things Network: Duty Cycle (duty cycle i EU868 og fair use policy)\nThe Things Network: Frequency Plans\nThe Things Network: Device Classes\nThe Things Network: Security\nThe Things Network: End Device Activation\nThe Things Network: LoRaWAN airtime calculator\nThe Things Network forum: Fair Use Policy explained (ACK tæller med i de 10 downlinks)\nThe Things Industries: ABP vs OTAA\nThe Things Industries: MAC Settings (Rx1Delay på 5 s)",
+    "crumbs": [
+      "Hjem",
+      "Emner",
+      "Intro til LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave.html",
+    "href": "Opgaver/Eksempelopgave.html",
+    "title": "Projektopgave, eksempel",
+    "section": "",
+    "text": "Kort om opgaven: hvad skal eleverne lave, og hvorfor?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave.html#formål",
+    "href": "Opgaver/Eksempelopgave.html#formål",
+    "title": "Projektopgave, eksempel",
+    "section": "Formål",
+    "text": "Formål",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave.html#produktkrav",
+    "href": "Opgaver/Eksempelopgave.html#produktkrav",
+    "title": "Projektopgave, eksempel",
+    "section": "Produktkrav",
+    "text": "Produktkrav",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave.html#proceskrav",
+    "href": "Opgaver/Eksempelopgave.html#proceskrav",
+    "title": "Projektopgave, eksempel",
+    "section": "Proceskrav",
+    "text": "Proceskrav",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave.html#aflevering",
+    "href": "Opgaver/Eksempelopgave.html#aflevering",
+    "title": "Projektopgave, eksempel",
+    "section": "Aflevering",
+    "text": "Aflevering",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Eksempelopgave.html#bedømmelse",
+    "href": "Opgaver/Eksempelopgave.html#bedømmelse",
+    "title": "Projektopgave, eksempel",
+    "section": "Bedømmelse",
+    "text": "Bedømmelse\nChecklisten findes også som selvstændig side og PDF.\n\n\nLøsningen\n\nArkitektur\nTeknologier\n\nProgrammering\n\noverskuelig kode\nkommentarer, der forklarer hvorfor\n\nDokumentation\n\nhvordan systemet sættes op og startes\n\nPræsentation",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Projektopgave, eksempel"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html",
+    "href": "Opgaver/LoRaWAN_00_node.html",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "",
+    "text": "Før I selv arbejder med en gateway, får I jeres The Things Uno til at sende data til The Things Network (TTN). Det foregår gennem en gateway, der allerede er sat op og forbundet til TTN: underviserens Kerlink-gateway tec-kerlink-091642. I skal ikke røre gatewayen. Målet er at se jeres egne data i TTN så hurtigt som muligt.\nLæs Intro til LoRaWAN først. Hvad alle id’er og nøgler er, står i LoRaWAN-nøgler og id’er.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#det-skal-i-bruge",
+    "href": "Opgaver/LoRaWAN_00_node.html#det-skal-i-bruge",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Det skal I bruge",
+    "text": "Det skal I bruge\n\nThe Things Uno og USB-kabel (DS1820-sensoren er ikke nødvendig endnu. Uden sensor sender noden -127)\nVS Code med PlatformIO og startkoden firmware/ fra underviseren\nJeres egen TTN-konto på https://eu1.cloud.thethings.network/console, meldt ind i skolens organisation tec-iot (se lektien)\nAt underviserens gateway står i lokalet og er tændt",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#baggrund-hvem-ejer-hvad",
+    "href": "Opgaver/LoRaWAN_00_node.html#baggrund-hvem-ejer-hvad",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Baggrund: hvem ejer hvad?",
+    "text": "Baggrund: hvem ejer hvad?\n\n\n\n\n\n\n\n\nDel\nEjer\nHvad den ved\n\n\n\n\nNoden og dens AppKey\nJer\nAlt: nøglerne og data\n\n\nGatewayen\nUnderviseren\nKun at der kom en LoRa-pakke: DevAddr, FCnt, signalstyrke. Ikke indholdet\n\n\nTTN-netværket\nThe Things Network\nVideresender pakken til den applikation, noden tilhører\n\n\nApplikationen (i organisationen tec-iot)\nJer og underviseren\nJeres data, dekrypteret\n\n\n\nI TTN’s community-netværk videresender alle gateways pakker for alle noder. Jeres node kan derfor bruge underviserens gateway, uden at I har adgang til den.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#trin-1-opret-gruppens-applikation-i-ttn",
+    "href": "Opgaver/LoRaWAN_00_node.html#trin-1-opret-gruppens-applikation-i-ttn",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Trin 1: Opret gruppens applikation i TTN",
+    "text": "Trin 1: Opret gruppens applikation i TTN\nConsole → Applications → + Create application:\n\nOwner: tec-iot (skolens organisation, ikke jeres egen bruger)\nApplication ID: tec-&lt;hold&gt;-gruppe-&lt;nr&gt; (små bogstaver, tal og bindestreg)\n\nApplikationen skal ligge i tec-iot, fordi nodens DevEUI kun kan være registreret ét sted på TTN. Så kan underviseren rydde op, når forløbet er slut, og næste hold kan bruge noden.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#trin-2-find-nodens-deveui",
+    "href": "Opgaver/LoRaWAN_00_node.html#trin-2-find-nodens-deveui",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Trin 2: Find nodens DevEUI",
+    "text": "Trin 2: Find nodens DevEUI\n\nÅbn mappen firmware/ i VS Code (File → Open Folder).\nKopiér include/secrets.h.example til include/secrets.h (med nullerne indtil videre).\nKlik Upload (→ i den blå statuslinje), og klik derefter Monitor (🔌) inden for 10 sekunder.\nSkriv DevEUI ned fra outputtet (linjen med DevEUI eller hweui).\n\nI monitoren står der Join not accepted. Det er forventet: TTN kender ikke noden endnu.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#trin-3-registrér-noden-i-jeres-applikation",
+    "href": "Opgaver/LoRaWAN_00_node.html#trin-3-registrér-noden-i-jeres-applikation",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Trin 3: Registrér noden i jeres applikation",
+    "text": "Trin 3: Registrér noden i jeres applikation\nApplikationen → + Register end device → Enter end device specifics manually:\n\n\n\n\n\n\n\nFelt\nVærdi\n\n\n\n\nFrequency plan\nEurope 863-870 MHz (SF9 for RX2 - recommended)\n\n\nLoRaWAN version\n1.0.2\n\n\nRegional Parameters version\nRP001 Regional Parameters 1.0.2 revision B\n\n\nJoinEUI\n0000000000000000\n\n\nDevEUI\ndet, I skrev ned\n\n\nAppKey\ntryk Generate\n\n\nEnd device ID\nfx gruppe-&lt;nr&gt;-uno\n\n\n\nKopiér AppKey ind i include/secrets.h:\n\n\ninclude/secrets.h\n\nconst char *appEui = \"0000000000000000\";\nconst char *appKey = \"&lt;jeres AppKey, 32 hex-tegn&gt;\";\n\n\n\n\n\n\n\nAdvarsel\n\n\n\nAppKey er hemmelig. secrets.h står i .gitignore. Vis ikke monitoren på storskærm, for biblioteket skriver AppKey ud.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#trin-4-join-og-første-data",
+    "href": "Opgaver/LoRaWAN_00_node.html#trin-4-join-og-første-data",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Trin 4: Join og første data",
+    "text": "Trin 4: Join og første data\nUpload igen, og åbn Monitor. Følg med i TTN: applikationen → jeres enhed → Live data.\n\nI monitoren: Join accepted, derefter Temperatur: … og Successful transmission hvert minut.\nI TTN: et join-event og derefter uplink-beskeder med payload (fx 08 8C).\n\nKlik på en uplink i Live data, og find rx_metadata. Hvilken gateway hørte jeres besked?",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#spørgsmål",
+    "href": "Opgaver/LoRaWAN_00_node.html#spørgsmål",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Spørgsmål",
+    "text": "Spørgsmål\n\nHvilken gateway modtog jeres beskeder (gateway_id), og hvad var RSSI og SNR? Flyt noden længere væk. Hvad sker der med tallene?\nUnderviseren kan se trafikken på sin gateway. Hvad kan underviseren se om jeres beskeder, og hvad kan underviseren ikke se?\nHvorfor kunne jeres node bruge en gateway, I ikke har adgang til?\nHvad sker der, hvis to gateways hører samme besked? (Tip: se rx_metadata, når flere gateways er tændt.)\nNoden sender hvert minut. Er det inden for TTN’s fair use policy (ca. 30 sekunders airtime pr. døgn)? Regn efter med airtime på ca. 50 ms pr. besked.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_00_node.html#fejlfinding",
+    "href": "Opgaver/LoRaWAN_00_node.html#fejlfinding",
+    "title": "LoRaWAN-opgave 00: Jeres node på TTN",
+    "section": "Fejlfinding",
+    "text": "Fejlfinding\n\n\n\n\n\n\n\nSymptom\nSe efter\n\n\n\n\nJoin not accepted bliver ved\nDevEUI, JoinEUI og AppKey skal passe præcist. LoRaWAN-version 1.0.2. Står gatewayen tændt i lokalet?\n\n\nno_free_ch i monitoren\nLoRa-modulet har brugt sin sendekvote. Tag USB-kablet ud, og sæt det i igen\n\n\nMonitoren viser intet\nUpload og Monitor hver for sig. Boardet skifter port efter upload\n\n\nUplinks i monitoren, men ikke i TTN\nEr noden registreret i den rigtige applikation? Er gatewayen Connected (spørg underviseren)?\n\n\n\nNæste skridt: Gateway-opgave 0, hvor I sætter jeres egen gateway op.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN-opgave 00: Jeres node på TTN"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "",
+    "text": "I får jeres egen Kerlink iFemtoCell-gateway og forbinder den til The Things Network (TTN) med den simpleste protokol, Semtech UDP. Der skal ingen nøgler eller certifikater til. Målet er at se data fra jeres node komme frem i TTN med så få trin som muligt.\nBaggrund: LoRaWAN-gateways. Hvad de enkelte id’er og nøgler er, står i LoRaWAN-nøgler og id’er.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#det-skal-i-bruge",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#det-skal-i-bruge",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Det skal I bruge",
+    "text": "Det skal I bruge\n\nEn Kerlink iFemtoCell med KerOS 6, strøm og netværkskabel (gateway-opgave 0 er løst). Gatewayens datablad (hostname, EUI, login) får I af underviseren.\nLogin til gatewayen som admin (webgrænseflade og SSH med nøgle).\nJeres TTN-konto på https://eu1.cloud.thethings.network/console. Underviseren har tilføjet jer som collaborators på jeres gateway, som er registreret i skolens TTN-organisation.\nJeres node fra LoRaWAN-opgave 00 (The Things Uno), som allerede er oprettet i TTN.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#baggrund-to-programmer-på-gatewayen",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#baggrund-to-programmer-på-gatewayen",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Baggrund: to programmer på gatewayen",
+    "text": "Baggrund: to programmer på gatewayen\n\n\n\n\n\n\n\nProgram\nOpgave\n\n\n\n\nlorad\nStyrer radioen: modtager og sender LoRa-pakker. Er allerede sat op til EU868\n\n\nlorafwd\nSender pakkerne videre til netværksserveren med Semtech UDP (port 1700)",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-1-log-ind-på-gatewayen",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-1-log-ind-på-gatewayen",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Trin 1: Log ind på gatewayen",
+    "text": "Trin 1: Log ind på gatewayen\nWeb: https://&lt;hostname&gt;.local/ (acceptér det selvsignerede certifikat), login admin.\nSSH kræver en nøgle. Har I ikke gjort det i opgave 0, så læg jeres offentlige nøgle ind i webgrænsefladen under Accounts → admin → Authorized public SSH keys → Add key, og log så ind:\nssh admin@&lt;hostname&gt;.local\nFind gatewayens EUI (står også på mærkaten og i databladet):\ngrep EUI64 /run/boardinfo.env        # fx export EUI64=\"7276FF0039091642\"",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-2-find-jeres-gateway-i-ttn",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-2-find-jeres-gateway-i-ttn",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Trin 2: Find jeres gateway i TTN",
+    "text": "Trin 2: Find jeres gateway i TTN\nGatewayene er registreret i skolens TTN-organisation, så de bliver på skolen, når forløbet er slut. I er tilføjet som collaborators på jeres gateway.\nConsole → Gateways. Jeres gateway står på listen med ID’et fra databladet (fx tec-kerlink-091642). Åbn den, og tjek:\n\n\n\n\n\n\n\n\nHvor\nHvad\nSkal være\n\n\n\n\nOverview\nGateway EUI\nDet samme som EUI64 på gatewayen (trin 1)\n\n\nGeneral settings\nFrequency plan\nEurope 863-870 MHz (SF9 for RX2 - recommended)\n\n\nGeneral settings\nRequire authenticated connection\nIkke sat. UDP kan ikke logge ind\n\n\nCollaborators\nJeres TTN-brugere\nStår på listen\n\n\n\nRet frequency plan og Require authenticated connection, hvis de ikke passer. I kan ikke slette gatewayen. Det er med vilje.\n\n\n\n\n\n\nNote\n\n\n\nHvorfor en organisation? En gateway-EUI kan kun være registreret ét sted på TTN. Registrerede I gatewayen på jeres egen konto, ville den være “optaget”, når næste hold skal bruge den, og kun I kunne frigive den.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-3-sæt-lorafwd-op",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-3-sæt-lorafwd-op",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Trin 3: Sæt lorafwd op",
+    "text": "Trin 3: Sæt lorafwd op\nsudo nano /etc/lorafwd.toml\nRet disse steder. Filen findes allerede: ret værdierne, og tilføj ikke nye linjer med samme navn.\n\n\n/etc/lorafwd.toml\n\n[gateway]\nid = 0x&lt;EUI&gt;                         # fx 0x7276FF0039091642\n\n[gwmp]\nnode = \"eu1.cloud.thethings.network\"\n\n[gwmp.service]\nuplink = 1700\ndownlink = 1700\n\n[gateway]-sektionen findes måske ikke. Så skriv den øverst i filen.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-4-start-lorafwd",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#trin-4-start-lorafwd",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Trin 4: Start lorafwd",
+    "text": "Trin 4: Start lorafwd\nsudo systemctl disable --now basicstation     # kun én forwarder må sende til TTN\nsudo systemctl enable --now lorafwd\nsystemctl status lorafwd --no-pager\nsudo journalctl -u lorafwd -f\nI loggen skal I se Heartbeat (…) sent og … acknowledged. Det er TTN, der svarer. Efter et halvt minut skal gatewayen stå som Connected i TTN Console, og under Live data kommer der status- og uplink-beskeder. Tænd jeres node, og se jeres egne uplinks.\nlorafwd skriver hver pakke, den modtager, i loggen: kanal, SF, RSSI, SNR og for LoRaWAN-pakker også DevAddr og FCnt. I vil også se pakker fra andre noder end jeres egen.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#spørgsmål",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#spørgsmål",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Spørgsmål",
+    "text": "Spørgsmål\n\nFind en af jeres egne uplinks i lorafwd-loggen. Hvordan kan I se, at det er jeres? Find også en pakke fra en anden node. Kan I læse dens data?\nHvilke oplysninger bruger TTN til at kende jeres gateway (se gatewayens side i Console)? Hvad har I ikke givet TTN?\nKig på trafikken: Hvilken port og protokol bruger lorafwd? Er der kryptering mellem gateway og TTN?\nHvis en anden kender jeres gateways EUI, hvad kunne de så gøre?\nHvorfor ser TTN stadig ikke indholdet af jeres temperaturmålinger, selvom forbindelsen fra gatewayen er ukrypteret? (Tip: hvem har AppSKey?)",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_gateway_1_UDP.html#fejlfinding",
+    "href": "Opgaver/LoRaWAN_gateway_1_UDP.html#fejlfinding",
+    "title": "Gateway-opgave 1: Kerlink på TTN med UDP",
+    "section": "Fejlfinding",
+    "text": "Fejlfinding\n\n\n\n\n\n\n\nSymptom\nSe efter\n\n\n\n\nGateway står som Disconnected\nsystemctl status lorafwd, node og porte i /etc/lorafwd.toml, at EUI i filen er den samme som i TTN\n\n\nlorafwd vil ikke starte\nFejl i TOML-filen (fx samme nøgle to gange): journalctl -u lorafwd -n 20\n\n\nConnected, men ingen uplinks\nEr “Require authenticated connection” slået fra? Kører lorad (systemctl status lorad)?\n\n\nKan ikke se gatewayen i Console, eller felterne er låste\nEr I tilføjet som collaborators? Spørg underviseren. Gå ind via gatewayens menu til venstre (fx General settings, API keys)\n\n\nDobbelte eller manglende pakker\nKører basicstation stadig (systemctl status basicstation)?\n\n\n\nNæste skridt: Gateway-opgave 2: Basic Station.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Gateway-opgave 1: Kerlink på TTN med UDP"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_lektie_TTN-konto.html",
+    "href": "Opgaver/LoRaWAN_lektie_TTN-konto.html",
+    "title": "LoRaWAN: Lektie, opret en TTN-konto",
+    "section": "",
+    "text": "I skal bruge en konto på The Things Network (TTN) i LoRaWAN-forløbet. TTN er det netværk, jeres node sender data igennem (se Intro til LoRaWAN). Gør det hjemme, før forløbet starter.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN: Lektie, opret en TTN-konto"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_lektie_TTN-konto.html#trin",
+    "href": "Opgaver/LoRaWAN_lektie_TTN-konto.html#trin",
+    "title": "LoRaWAN: Lektie, opret en TTN-konto",
+    "section": "Trin",
+    "text": "Trin\n\nGå til https://www.thethingsnetwork.org/, og vælg Sign up.\nVælg et brugernavn (user ID). Kun små bogstaver, tal og bindestreg. Vælg noget, I kan huske, og som ikke er hele jeres navn, fx tec-&lt;fornavn&gt;-&lt;tal&gt;.\nBrug en e-mail, I selv læser, og bekræft den via mailen fra TTN. Uden bekræftet e-mail virker kontoen ikke fuldt ud.\nLog ind på konsollen: https://eu1.cloud.thethings.network/console (vælg Europe 1, hvis I bliver spurgt).\nSend jeres brugernavn til underviseren (som aftalt, fx på itslearning). Send aldrig jeres password.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN: Lektie, opret en TTN-konto"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_lektie_TTN-konto.html#hvad-sker-der-så",
+    "href": "Opgaver/LoRaWAN_lektie_TTN-konto.html#hvad-sker-der-så",
+    "title": "LoRaWAN: Lektie, opret en TTN-konto",
+    "section": "Hvad sker der så?",
+    "text": "Hvad sker der så?\nUnderviseren melder jer ind i skolens TTN-organisation tec-iot og giver jer adgang til jeres gruppes gateway. I forløbet opretter I gruppens applikation i tec-iot (ikke på jeres egen konto):\nConsole → Applications → + Create application → Owner: tec-iot → Application ID: tec-&lt;hold&gt;-gruppe-&lt;nr&gt;.\nHvorfor i organisationen? Skolens noder og gateways har faste id’er (EUI’er), som kun kan være registreret ét sted på TTN. Ligger de på jeres egen konto, kan næste hold ikke bruge udstyret. Når de ligger i tec-iot, kan underviseren rydde op efter forløbet.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN: Lektie, opret en TTN-konto"
+    ]
+  },
+  {
+    "objectID": "Opgaver/LoRaWAN_lektie_TTN-konto.html#efter-forløbet",
+    "href": "Opgaver/LoRaWAN_lektie_TTN-konto.html#efter-forløbet",
+    "title": "LoRaWAN: Lektie, opret en TTN-konto",
+    "section": "Efter forløbet",
+    "text": "Efter forløbet\nUnderviseren fjerner jer fra tec-iot. Jeres egen TTN-konto beholder I og kan bruge til egne projekter.\nNæste skridt: LoRaWAN-opgave 00: Jeres node på TTN.",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "LoRaWAN: Lektie, opret en TTN-konto"
+    ]
+  },
+  {
+    "objectID": "Opgaver/Serverrumsovervaagning_checkliste.html",
+    "href": "Opgaver/Serverrumsovervaagning_checkliste.html",
+    "title": "Checkliste: Serverrumsovervågning med LoRaWAN",
+    "section": "",
+    "text": "Hører til Projekt: Serverrumsovervågning med LoRaWAN.\n\n\nNode\n\nDS1820 er tilsluttet med pull-up og giver fornuftige målinger\nnoden joiner TTN med OTAA og sender temperaturen som int16\nsendeintervallet overholder TTN’s fair use policy (regnet efter)\n\nTTN\n\npayload formatteren dekoder også negative temperaturer\n\nBackend\n\nmodtager uplinks via MQTT med TLS\ngemmer tidspunkt, enhed og temperatur i en database\nsender kun downlink, når alarmtilstanden ændrer sig\n\nAlarm\n\nLED’en tænder ved varme og slukker igen\nfirmwaren tjekker port og længde på downlinken\n\nSikkerhed\n\nAppKey og API-nøgler er ikke i koden eller i Git\nI kan forklare, hvem der kan læse data hvor\n\nDokumentation og præsentation\n\nREADME med arkitektur, og hvordan løsningen startes\ndemo for holdet med svar på refleksionsspørgsmålene",
+    "crumbs": [
+      "Hjem",
+      "Opgaver",
+      "Checkliste: Serverrumsovervågning med LoRaWAN"
+    ]
+  },
+  {
+    "objectID": "Referencer/index.html",
+    "href": "Referencer/index.html",
+    "title": "Referencer",
+    "section": "",
+    "text": "Links til dokumentation, referencemanualer og opslagsværker, som siderne bygger på.",
+    "crumbs": [
+      "Hjem",
+      "Referencer"
+    ]
+  },
+  {
+    "objectID": "Slides/index.html",
+    "href": "Slides/index.html",
+    "title": "Slides",
+    "section": "",
+    "text": "Slides til gennemgang i klassen. Hver præsentation hører til en side eller en opgave, som har hele teksten.\n\n\n\n\n\n\n   \n    \n    \n      Sorter ved\n      Standard\n      \n        Dato - Ældste\n      \n      \n        Dato - Nyeste\n      \n      \n        Overskrift\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nOverskrift\n\n\n\nUnderoverskrift\n\n\n\nDato\n\n\n\n\n\n\n\n\nEksempel (slides)\n\n\nSkabelon: kopier filen og omdøb den\n\n\n29. november 2026\n\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Hjem",
+      "Slides"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "17683 IoT og Embeddede Linux systemer",
+    "section": "",
+    "text": "Her er faget IoT og Embeddede Linux systemer.\nSkriv to-tre afsnit om, hvad faget handler om, hvad eleverne skal kunne bagefter, og hvordan forløbet hænger sammen med tidligere fag."
+  },
+  {
+    "objectID": "index.html#værktøjer",
+    "href": "index.html#værktøjer",
+    "title": "17683 IoT og Embeddede Linux systemer",
+    "section": "Værktøjer",
+    "text": "Værktøjer\nHvilke programmer, sprog og eventuelt hardware bruger vi? Link til siderne i Grundlag."
+  },
+  {
+    "objectID": "index.html#forløb",
+    "href": "index.html#forløb",
+    "title": "17683 IoT og Embeddede Linux systemer",
+    "section": "Forløb",
+    "text": "Forløb\n\nUge 1\n\n\n\nMandag\nTirsdag\nOnsdag\nTorsdag\nFredag"
+  }
+]

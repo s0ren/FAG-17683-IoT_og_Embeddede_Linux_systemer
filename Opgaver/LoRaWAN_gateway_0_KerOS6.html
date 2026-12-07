@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="da" xml:lang="da"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.20">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Søren Magnusson">
+
+<title>Gateway-opgave 0: KerOS 6 og SSH-nøgle – FAG 17683 IoT og Embeddede Linux systemer</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1958bf8fe25c7117446dee592769f80d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Matchende dokumenter",
+    "search-copy-link-title": "Kopier link for at søge",
+    "search-hide-matches-text": "Skjul yderligere resultater",
+    "search-more-match-text": "andet resultat i dette dokument",
+    "search-more-matches-text": "andre resultater i dette dokument",
+    "search-clear-button-title": "Ryd",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Fortryd",
+    "search-submit-button-title": "Indsend",
+    "search-label": "Søg"
+  }
+}</script>
+<meta name="quarto:status" content="draft">
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Udkast</div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">FAG 17683 IoT og Embeddede Linux systemer</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Søg"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Skift navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../laeringsmaal.html" aria-current="page"> 
+<span class="menu-text">Læringsmål</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Om sitet</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Opgaver/index.html">Opgaver</a></li><li class="breadcrumb-item"><a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html">Gateway-opgave 0: KerOS 6 og SSH-nøgle</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Om sitet</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Grundlag/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grundlag</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Referencer/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laeringsmaal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Læringsmål</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Emner/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emner</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/kerlink-ifemtocell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kerlink iFemtoCell</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/keros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KerOS 5 og KerOS 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intro til LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-gateways.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-gateways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-noegler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-nøgler og id’er</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Opgaver/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Opgaver</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_00_node.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-opgave 00: Jeres node på TTN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Gateway-opgave 0: KerOS 6 og SSH-nøgle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_1_UDP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 1: Kerlink på TTN med UDP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_2_BasicStation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 2: Basic Station med API-nøgler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN: Lektie, opret en TTN-konto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projekt: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Slides/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Slides/eksempel_slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eksempel (slides)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">På denne side</h2>
+   
+  <ul>
+  <li><a href="#det-skal-i-bruge" id="toc-det-skal-i-bruge" class="nav-link active" data-scroll-target="#det-skal-i-bruge">Det skal I bruge</a></li>
+  <li><a href="#keros-5-og-keros-6" id="toc-keros-5-og-keros-6" class="nav-link" data-scroll-target="#keros-5-og-keros-6">KerOS 5 og KerOS 6</a></li>
+  <li><a href="#del-1-lav-jeres-ssh-nøgle-på-pcen" id="toc-del-1-lav-jeres-ssh-nøgle-på-pcen" class="nav-link" data-scroll-target="#del-1-lav-jeres-ssh-nøgle-på-pcen">Del 1: Lav jeres SSH-nøgle (på PC’en)</a></li>
+  <li><a href="#del-2-tjek-gatewayen-før-opgradering-keros-5" id="toc-del-2-tjek-gatewayen-før-opgradering-keros-5" class="nav-link" data-scroll-target="#del-2-tjek-gatewayen-før-opgradering-keros-5">Del 2: Tjek gatewayen før opgradering (KerOS 5)</a>
+  <ul class="collapse">
+  <li><a href="#valgfrit-tag-jeres-ssh-nøgle-med-over-i-keros-6" id="toc-valgfrit-tag-jeres-ssh-nøgle-med-over-i-keros-6" class="nav-link" data-scroll-target="#valgfrit-tag-jeres-ssh-nøgle-med-over-i-keros-6">Valgfrit: tag jeres SSH-nøgle med over i KerOS 6</a></li>
+  </ul></li>
+  <li><a href="#del-3-opgradér-med-magic-link" id="toc-del-3-opgradér-med-magic-link" class="nav-link" data-scroll-target="#del-3-opgradér-med-magic-link">Del 3: Opgradér med Magic Link</a></li>
+  <li><a href="#del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin" id="toc-del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin" class="nav-link" data-scroll-target="#del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin">Del 4: Første login på KerOS 6 og SSH-nøgle til admin</a></li>
+  <li><a href="#spørgsmål" id="toc-spørgsmål" class="nav-link" data-scroll-target="#spørgsmål">Spørgsmål</a></li>
+  <li><a href="#fejlfinding" id="toc-fejlfinding" class="nav-link" data-scroll-target="#fejlfinding">Fejlfinding</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Andre formater</h2><ul><li><a href="LoRaWAN_gateway_0_KerOS6.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Opgaver/index.html">Opgaver</a></li><li class="breadcrumb-item"><a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html">Gateway-opgave 0: KerOS 6 og SSH-nøgle</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Gateway-opgave 0: KerOS 6 og SSH-nøgle</h1>
+<p class="subtitle lead">Opgradér Kerlink-gatewayen fra KerOS 5 til 6, og log ind med SSH-nøgle</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Forfatter</div>
+  <div class="quarto-title-meta-heading">Uddannelse</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Søren Magnusson </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Data, TEC
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Udgivet</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6. december 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Ændret</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">6. december 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/gateway-0-keros6.md, men uden passwords (de står i databladet). Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: Det valgfrie trin (nøgle med over via /keros/keros-installer-data) og ssh-keygen/~/.ssh/config på elevernes Windows-PC'er er ikke afprøvet (underviser/uafproevet.md). -->
+<p>Jeres Kerlink iFemtoCell kører <strong>KerOS 5</strong>. I opgraderer den til <strong>KerOS 6</strong> med Kerlinks <em>Magic Link</em> og sætter SSH op med en nøgle til brugeren <code>admin</code>. På KerOS 6 kan man nemlig kun logge ind med SSH-nøgle, ikke med password.</p>
+<p>Baggrund: <a href="../Emner/kerlink-ifemtocell.html">Kerlink iFemtoCell</a> og <a href="../Emner/keros.html">KerOS 5 og KerOS 6</a>. Hvad de enkelte id’er og nøgler er, står i <a href="../Emner/lorawan-noegler.html">LoRaWAN-nøgler og id’er</a>. Bagefter fortsætter I med <a href="../Opgaver/LoRaWAN_gateway_1_UDP.html">gateway-opgave 1</a>.</p>
+<section id="det-skal-i-bruge" class="level2">
+<h2 class="anchored" data-anchor-id="det-skal-i-bruge">Det skal I bruge</h2>
+<ul>
+<li>Kerlink iFemtoCell på kablet netværk med internet, og <strong>stabil strøm</strong></li>
+<li>Gatewayens datablad fra underviseren: hostname (<code>klk-wifc-XXXXXX</code>), IP, EUI og standard-passwords</li>
+<li>En PC på samme netværk med en SSH-klient (Linux/macOS: Terminal. Windows: PowerShell, som har <code>ssh</code> og <code>ssh-keygen</code>)</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Vigtigt
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Sluk aldrig for gatewayen under opgraderingen.</strong> Strømsvigt midt i en opgradering kan ødelægge den.</p>
+</div>
+</div>
+</section>
+<section id="keros-5-og-keros-6" class="level2">
+<h2 class="anchored" data-anchor-id="keros-5-og-keros-6">KerOS 5 og KerOS 6</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>KerOS 5</th>
+<th>KerOS 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Webgrænseflade</td>
+<td><code>http://&lt;hostname&gt;.local/</code> (“Configuration Panel”)</td>
+<td><code>https://&lt;hostname&gt;.local/</code> (Cockpit, selvsigneret certifikat)</td>
+</tr>
+<tr class="even">
+<td>Web-login</td>
+<td><code>admin</code>, password fra databladet</td>
+<td><code>admin</code>, samme password (det følger med fra KerOS 5)</td>
+</tr>
+<tr class="odd">
+<td>SSH</td>
+<td><code>root</code> med password fra databladet</td>
+<td><code>admin</code> <strong>kun med nøgle</strong>, <code>sudo</code> til root-opgaver</td>
+</tr>
+<tr class="even">
+<td>Tjenester</td>
+<td>sysVinit (<code>/etc/init.d/…</code>)</td>
+<td>systemd (<code>systemctl</code>, <code>journalctl</code>)</td>
+</tr>
+<tr class="odd">
+<td>Pakker</td>
+<td><code>.ipk</code></td>
+<td><code>apt</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="del-1-lav-jeres-ssh-nøgle-på-pcen" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-lav-jeres-ssh-nøgle-på-pcen">Del 1: Lav jeres SSH-nøgle (på PC’en)</h2>
+<p>En SSH-nøgle består af to filer: en <strong>privat</strong> nøgle, som aldrig må forlade jeres PC, og en <strong>offentlig</strong> nøgle (<code>.pub</code>), som I lægger på gatewayen.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-f</span> ~/.ssh/kerlink_ed25519 <span class="at">-C</span> <span class="st">"gruppe-&lt;nr&gt;"</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vælg en passphrase (eller tryk Enter for ingen). Se den offentlige nøgle:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.ssh/kerlink_ed25519.pub      <span class="co"># Windows: type $env:USERPROFILE\.ssh\kerlink_ed25519.pub</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Den ligner <code>ssh-ed25519 AAAAC3Nza… gruppe-&lt;nr&gt;</code>. Det er den, I skal kopiere til gatewayen.</p>
+</section>
+<section id="del-2-tjek-gatewayen-før-opgradering-keros-5" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-tjek-gatewayen-før-opgradering-keros-5">Del 2: Tjek gatewayen før opgradering (KerOS 5)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> root@<span class="op">&lt;</span>hostname<span class="op">&gt;</span>.local          <span class="co"># root-password fra databladet</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p>På gatewayen:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/version                   <span class="co"># KerOS-version, fx 5.12.5_…</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">"sb_lock=[0-9]"</span> /proc/cmdline    <span class="co"># skal være sb_lock=0</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span> <span class="at">-u</span>                            <span class="co"># rigtig tid? Lige efter opstart kan der stå 2018</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sI</span> https://upgrade.wanesy.com/keros6 <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span>     <span class="co"># HTTP/1.1 200 OK</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Står der <code>sb_lock=1</code>: træk strømmen, vent 10 sekunder, sæt den i igen, og tjek igen.</li>
+<li>Står uret på 2018: vent 1-2 minutter, til uret er sat. Ellers fejler <code>https</code>.</li>
+</ul>
+<section id="valgfrit-tag-jeres-ssh-nøgle-med-over-i-keros-6" class="level3">
+<h3 class="anchored" data-anchor-id="valgfrit-tag-jeres-ssh-nøgle-med-over-i-keros-6">Valgfrit: tag jeres SSH-nøgle med over i KerOS 6</h3>
+<p>Opgraderingen kan flytte en nøgle til <code>admin</code> i KerOS 6. Så kan I logge ind med SSH med det samme bagefter. Læg den offentlige nøgle her <strong>før</strong> opgraderingen (som root på KerOS 5):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mount</span> <span class="at">-o</span> remount,rw /keros</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /keros/keros-installer-data/credentials</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"ssh-ed25519 AAAA…  gruppe-&lt;nr&gt;"</span> <span class="op">&gt;</span> /keros/keros-installer-data/credentials/admin.ssh_authorized_keys.user</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(Indsæt hele linjen fra jeres <code>.pub</code>-fil.) Springer I dette over, lægger I nøglen på i Del 4 i stedet. Fremgangsmåden er fra Kerlinks dokumentation (<a href="https://keros.docs.kerlink.com/getting-started/migration-password">Password management during migration</a>).</p>
+</section>
+</section>
+<section id="del-3-opgradér-med-magic-link" class="level2">
+<h2 class="anchored" data-anchor-id="del-3-opgradér-med-magic-link">Del 3: Opgradér med Magic Link</h2>
+<p>Stadig som root på gatewayen:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/keros6 <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Scriptet henter KerOS 6-installeren (ca. 105 MB), tjekker den og genstarter gatewayen.</li>
+<li><strong>Luk ikke terminalen, før forbindelsen afbrydes af sig selv.</strong> Noget af arbejdet sker i baggrunden efter de sidste linjer.</li>
+<li>Opgraderingen tager 5-10 minutter og genstarter flere gange. Den røde LED blinker undervejs. Til sidst lyser den grønne LED fast.</li>
+</ul>
+<p>Vent, til <code>https://&lt;hostname&gt;.local/</code> svarer (prøv med <code>ping &lt;hostname&gt;.local</code> imens).</p>
+</section>
+<section id="del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin" class="level2">
+<h2 class="anchored" data-anchor-id="del-4-første-login-på-keros-6-og-ssh-nøgle-til-admin">Del 4: Første login på KerOS 6 og SSH-nøgle til admin</h2>
+<ol type="1">
+<li>Åbn <code>https://&lt;hostname&gt;.local/</code>, og acceptér advarslen om certifikatet (det er selvsigneret).</li>
+<li>Log ind som <code>admin</code> med passwordet fra databladet.</li>
+<li>Gå til <strong>Accounts</strong> → <code>admin</code> → <strong>Authorized public SSH keys</strong> → <strong>Add key</strong>, og indsæt hele linjen fra <code>kerlink_ed25519.pub</code>.</li>
+<li>Log ind med SSH fra PC’en:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> <span class="op">&lt;</span>hostname<span class="op">&gt;</span>.local     <span class="co"># glem gatewayens gamle nøgle (den er ny efter opgraderingen)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-i</span> ~/.ssh/kerlink_ed25519 admin@<span class="op">&lt;</span>hostname<span class="op">&gt;</span>.local</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p>På gatewayen:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release                <span class="co"># VERSION_ID=6.x</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.ssh/authorized_keys         <span class="co"># jeres offentlige nøgle</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl status lorad <span class="at">--no-pager</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>sudo</code> spørger efter admin-passwordet.</p>
+<p>Gør det nemmere med en linje i <code>~/.ssh/config</code> på PC’en:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>~/.ssh/config</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="~/.ssh/config"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Host &lt;hostname&gt;</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    HostName &lt;hostname&gt;.local</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    User admin</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    IdentityFile ~/.ssh/kerlink_ed25519</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Så er det bare <code>ssh &lt;hostname&gt;</code>.</p>
+</section>
+<section id="spørgsmål" class="level2">
+<h2 class="anchored" data-anchor-id="spørgsmål">Spørgsmål</h2>
+<ol type="1">
+<li>Hvorfor kan man ikke bare bruge <code>ssh-copy-id</code> til at lægge nøglen på KerOS 6?</li>
+<li>Hvad er forskellen på den private og den offentlige nøgle? Hvad sker der, hvis den private nøgle bliver lækket?</li>
+<li>Hvorfor fik I en advarsel om <code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>, da I forbandt efter opgraderingen? Hvornår skal man tage den advarsel alvorligt?</li>
+<li>Root-passwordet på KerOS 5 er dannet ud fra board ID, som står på mærkaten (se databladet). Hvorfor er det dårlig sikkerhed? Hvordan løser KerOS 6 det?</li>
+<li>Find i <code>systemctl list-units --type=service</code> de tjenester, der har med LoRa at gøre. Hvad laver hver af dem?</li>
+</ol>
+</section>
+<section id="fejlfinding" class="level2">
+<h2 class="anchored" data-anchor-id="fejlfinding">Fejlfinding</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Se efter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stadig KerOS 5 efter opgraderingen</td>
+<td><code>/.update/update.log</code> på gatewayen. “SB Lock detected”: træk strømmen og kør Magic Link igen</td>
+</tr>
+<tr class="even">
+<td><code>Permission denied (publickey)</code></td>
+<td>Er nøglen lagt på <code>admin</code>? Bruger I <code>-i ~/.ssh/kerlink_ed25519</code> og brugeren <code>admin</code>?</td>
+</tr>
+<tr class="odd">
+<td><code>Host key verification failed</code></td>
+<td><code>ssh-keygen -R &lt;hostname&gt;.local</code> (og evt. <code>-R &lt;ip&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td>Webgrænsefladen svarer “There were too many logins for ‘admin’”</td>
+<td>For mange samtidige logins. Log ud i andre faner, og vent et par minutter</td>
+</tr>
+<tr class="odd">
+<td>Webgrænsefladen siger “This service has been deactivated”</td>
+<td>Admin-passwordet var tomt (fx efter fabriksnulstilling), og der blev ikke sat et nyt inden for en time efter opstart. Genstart gatewayen</td>
+</tr>
+<tr class="even">
+<td><code>&lt;hostname&gt;.local</code> findes ikke</td>
+<td>Brug IP-adressen fra databladet eller routeren</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopieret!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopieret!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

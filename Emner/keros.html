@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="da" xml:lang="da"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.20">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Søren Magnusson">
+
+<title>KerOS 5 og KerOS 6 – FAG 17683 IoT og Embeddede Linux systemer</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1958bf8fe25c7117446dee592769f80d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Matchende dokumenter",
+    "search-copy-link-title": "Kopier link for at søge",
+    "search-hide-matches-text": "Skjul yderligere resultater",
+    "search-more-match-text": "andet resultat i dette dokument",
+    "search-more-matches-text": "andre resultater i dette dokument",
+    "search-clear-button-title": "Ryd",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Fortryd",
+    "search-submit-button-title": "Indsend",
+    "search-label": "Søg"
+  }
+}</script>
+<meta name="quarto:status" content="draft">
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Udkast</div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">FAG 17683 IoT og Embeddede Linux systemer</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Søg"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Skift navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../laeringsmaal.html" aria-current="page"> 
+<span class="menu-text">Læringsmål</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Om sitet</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Emner/index.html">Emner</a></li><li class="breadcrumb-item"><a href="../Emner/keros.html">KerOS 5 og KerOS 6</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Om sitet</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Grundlag/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grundlag</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Referencer/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laeringsmaal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Læringsmål</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Emner/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emner</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/kerlink-ifemtocell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kerlink iFemtoCell</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/keros.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">KerOS 5 og KerOS 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intro til LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-gateways.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-gateways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-noegler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-nøgler og id’er</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Opgaver/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Opgaver</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_00_node.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-opgave 00: Jeres node på TTN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 0: KerOS 6 og SSH-nøgle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_1_UDP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 1: Kerlink på TTN med UDP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_2_BasicStation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 2: Basic Station med API-nøgler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN: Lektie, opret en TTN-konto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projekt: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Slides/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Slides/eksempel_slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eksempel (slides)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">På denne side</h2>
+   
+  <ul>
+  <li><a href="#formål" id="toc-formål" class="nav-link active" data-scroll-target="#formål">Formål</a></li>
+  <li><a href="#målpinde" id="toc-målpinde" class="nav-link" data-scroll-target="#målpinde">Målpinde</a></li>
+  <li><a href="#forudsætninger" id="toc-forudsætninger" class="nav-link" data-scroll-target="#forudsætninger">Forudsætninger</a></li>
+  <li><a href="#keros-kerlinks-embedded-linux" id="toc-keros-kerlinks-embedded-linux" class="nav-link" data-scroll-target="#keros-kerlinks-embedded-linux">KerOS: Kerlinks embedded Linux</a></li>
+  <li><a href="#keros-5-og-keros-6-side-om-side" id="toc-keros-5-og-keros-6-side-om-side" class="nav-link" data-scroll-target="#keros-5-og-keros-6-side-om-side">KerOS 5 og KerOS 6 side om side</a></li>
+  <li><a href="#brugere-passwords-og-ssh" id="toc-brugere-passwords-og-ssh" class="nav-link" data-scroll-target="#brugere-passwords-og-ssh">Brugere, passwords og SSH</a>
+  <ul class="collapse">
+  <li><a href="#keros-5" id="toc-keros-5" class="nav-link" data-scroll-target="#keros-5">KerOS 5</a></li>
+  <li><a href="#keros-6" id="toc-keros-6" class="nav-link" data-scroll-target="#keros-6">KerOS 6</a></li>
+  </ul></li>
+  <li><a href="#tjenester-og-logs" id="toc-tjenester-og-logs" class="nav-link" data-scroll-target="#tjenester-og-logs">Tjenester og logs</a></li>
+  <li><a href="#pakker-og-opdateringer" id="toc-pakker-og-opdateringer" class="nav-link" data-scroll-target="#pakker-og-opdateringer">Pakker og opdateringer</a></li>
+  <li><a href="#sikkerhedsopdateringer-og-support" id="toc-sikkerhedsopdateringer-og-support" class="nav-link" data-scroll-target="#sikkerhedsopdateringer-og-support">Sikkerhedsopdateringer og support</a></li>
+  <li><a href="#migrering-fra-keros-5-til-keros-6" id="toc-migrering-fra-keros-5-til-keros-6" class="nav-link" data-scroll-target="#migrering-fra-keros-5-til-keros-6">Migrering fra KerOS 5 til KerOS 6</a>
+  <ul class="collapse">
+  <li><a href="#tilbage-til-keros-5" id="toc-tilbage-til-keros-5" class="nav-link" data-scroll-target="#tilbage-til-keros-5">Tilbage til KerOS 5</a></li>
+  </ul></li>
+  <li><a href="#hvorfor-keros-6-er-mere-sikker" id="toc-hvorfor-keros-6-er-mere-sikker" class="nav-link" data-scroll-target="#hvorfor-keros-6-er-mere-sikker">Hvorfor KerOS 6 er mere sikker</a></li>
+  <li><a href="#dokumentation" id="toc-dokumentation" class="nav-link" data-scroll-target="#dokumentation">Dokumentation</a>
+  <ul class="collapse">
+  <li><a href="#keros-5-firmware-5.x-wirnet-wikien" id="toc-keros-5-firmware-5.x-wirnet-wikien" class="nav-link" data-scroll-target="#keros-5-firmware-5.x-wirnet-wikien">KerOS 5 (firmware 5.x): Wirnet-wikien</a></li>
+  <li><a href="#keros-6-firmware-6.x-keros.docs.kerlink.com" id="toc-keros-6-firmware-6.x-keros.docs.kerlink.com" class="nav-link" data-scroll-target="#keros-6-firmware-6.x-keros.docs.kerlink.com">KerOS 6 (firmware 6.x): keros.docs.kerlink.com</a></li>
+  </ul></li>
+  <li><a href="#eksempel-find-version-tjenester-og-logs" id="toc-eksempel-find-version-tjenester-og-logs" class="nav-link" data-scroll-target="#eksempel-find-version-tjenester-og-logs">Eksempel: Find version, tjenester og logs</a></li>
+  <li><a href="#nyttige-kommandoer-side-om-side" id="toc-nyttige-kommandoer-side-om-side" class="nav-link" data-scroll-target="#nyttige-kommandoer-side-om-side">Nyttige kommandoer side om side</a></li>
+  <li><a href="#øvelser" id="toc-øvelser" class="nav-link" data-scroll-target="#øvelser">Øvelser</a></li>
+  <li><a href="#typiske-fejl" id="toc-typiske-fejl" class="nav-link" data-scroll-target="#typiske-fejl">Typiske fejl</a></li>
+  <li><a href="#kilder" id="toc-kilder" class="nav-link" data-scroll-target="#kilder">Kilder</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Emner/index.html">Emner</a></li><li class="breadcrumb-item"><a href="../Emner/keros.html">KerOS 5 og KerOS 6</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">KerOS 5 og KerOS 6</h1>
+<p class="subtitle lead">Kerlinks embedded Linux: forskelle, kommandoer og dokumentation</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Forfatter</div>
+  <div class="quarto-title-meta-heading">Uddannelse</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Søren Magnusson </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Data, TEC
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Udgivet</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6. december 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Ændret</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">7. december 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- IKKE AFPRØVET: eksemplerne er tjekket mod dokumentationen, men ikke kørt. (De fleste kommandoer er hentet fra lærerens afprøvede vejledning i demoer/kerlink-gateway/README.md, 6.12.2026. Kommandoer med en TJEK-kommentar stammer kun fra dokumentation eller noter.) -->
+<!--
+TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
+1. KerOS 5: kør kommandoerne i "Eksempel: Find version, tjenester og logs" på en gateway med 5.11/5.12.5. Især `cat /etc/version`, `monit summary`, `ls /etc/init.d` og `tail /var/log/lora.log` (TJEK).
+2. KerOS 5: findes kommandoen `get_logs`, og hvad gør den? (TJEK)
+3. KerOS 6: kør kommandoerne i eksemplet som admin (`cat /etc/os-release`, `systemctl ...`, `journalctl -u lorad`, `tail /var/log/lora.log` og `/var/log/station.log`).
+4. KerOS 6: kør `sudo keros-getlog --minimal` på 6.6.0 og se, at arkivet havner i `/var/tmp/` (dokumenteret fra 6.3.0, kræver en genstart efter opgradering til 6.3).
+5. KerOS 6: `apt list --upgradable`, `systemctl list-timers --all` og `cat /etc/apt/sources.list.d/keros-deb.list` på 6.6.0.
+6. Sikkerhedssupport: Kerlinks side siger stadig "until at least end of 2026" for KerOS 6 (læst 7.12.2026). Tjek siden igen ved næste forløb.
+7. Root i webgrænsefladen på KerOS 6: Kerlinks migreringsside siger, at root kan logge ind på web, mens Web UI-siden siger "any existing local account (excepting root)". Prøv det (TJEK).
+8. Basic Station-loggen: Kerlink skriver `sudo journalctl -fu basicstation`, men lærerens README siger, at de nyttige linjer står i `/var/log/station.log`. Tjek, at teksten passer med det, du ser.
+9. (Løst 7.12.2026: KerOS 6-siderne er læst med curl, og beskrivelserne i dokumentationstabellen er rettet efter dem. Yocto kirkstone står i release notes til 6.3.0, og pakkerne er .deb.)
+10. KerOS 5's webgrænseflade: CVE-2024-32384 siger, at versioner før 5.10 kun har http. Har 5.10+ også https, og skal tabellen nævne det? (TJEK)
+11. BILLEDE 1: skærmbillede af KerOS 5's "Configuration Panel".
+12. BILLEDE 2: skærmbillede af Cockpit-login på KerOS 6 (evt. med browserens certifikatadvarsel).
+13. BILLEDE 3: skærmbillede af Accounts -> admin -> Authorized public SSH keys i Cockpit.
+14. Løs øvelserne selv på en KerOS 5- og en KerOS 6-gateway.
+15. Fjern IKKE AFPRØVET-kommentaren, denne tjekliste og alle TJEK-kommentarer, når punkterne er afprøvet.
+-->
+<p>Kerlinks LoRaWAN-gateways kører deres eget styresystem, KerOS. Det er Linux, men ikke en almindelig desktop-Linux: der er ingen skærm, filsystemet er delvist skrivebeskyttet, og producenten bestemmer, hvilke pakker der findes. Skolens gateways kom med KerOS 5 og bliver opgraderet til KerOS 6, og de to versioner er så forskellige, at kommandoer, login og dokumentation ikke kan bruges på tværs. Når en vejledning på nettet siger <code>/etc/init.d/lorad restart</code>, og din gateway svarer “command not found”, er det typisk fordi vejledningen er skrevet til den anden version.</p>
+<section id="formål" class="level2">
+<h2 class="anchored" data-anchor-id="formål">Formål</h2>
+<ul>
+<li>Du kan forklare, hvad KerOS er, og hvad der gør det til et embedded Linux-system.</li>
+<li>Du kan finde ud af, om en gateway kører KerOS 5 eller 6, og hvilken version.</li>
+<li>Du kan bruge de rigtige kommandoer til tjenester, logs og pakker på begge versioner.</li>
+<li>Du kan forklare, hvordan brugere, passwords og SSH virker på hver version, og hvorfor KerOS 6 er mere sikker.</li>
+<li>Du kan finde svar i Kerlinks dokumentation for den rigtige version.</li>
+</ul>
+</section>
+<section id="målpinde" class="level2">
+<h2 class="anchored" data-anchor-id="målpinde">Målpinde</h2>
+<p>Siden arbejder med målpind 2, 4, 5 og 8 (se <a href="../laeringsmaal.html">Læringsmål</a>).</p>
+</section>
+<section id="forudsætninger" class="level2">
+<h2 class="anchored" data-anchor-id="forudsætninger">Forudsætninger</h2>
+<ul>
+<li>Du kan bruge en Linux-shell: <code>cd</code>, <code>ls</code>, <code>cat</code>, <code>grep</code>, <code>tail</code> og <code>sudo</code>.</li>
+<li>Du kan logge ind med SSH fra din PC (Linux/macOS: Terminal, Windows: PowerShell).</li>
+<li>Du ved, hvad en LoRaWAN-gateway gør. Se <a href="../Emner/lorawan.html">LoRaWAN</a> og <a href="../Emner/lorawan-gateways.html">LoRaWAN-gateways</a>.</li>
+<li>Hardwaren er beskrevet på <a href="../Emner/kerlink-ifemtocell.html">Kerlink iFemtoCell</a>.</li>
+<li>Gatewayens datablad fra læreren: hostname (<code>klk-wifc-XXXXXX</code>), IP, EUI og standard-passwords.</li>
+</ul>
+</section>
+<section id="keros-kerlinks-embedded-linux" class="level2">
+<h2 class="anchored" data-anchor-id="keros-kerlinks-embedded-linux">KerOS: Kerlinks embedded Linux</h2>
+<p>KerOS er Kerlinks navn for styresystemet på Wirnet i-serien (iFemtoCell, iStation, iBTS, iZeptoCell). Kerlinks KerOS 5-wiki beskriver det som “a Linux OS developed by Kerlink working on ARM architecture (freescale i.MX 6SoloX processor)”, bygget mest af open source-programmer som BusyBox. BusyBox er ét lille program, der indeholder forenklede udgaver af mange almindelige kommandoer (<code>ls</code>, <code>grep</code>, <code>vi</code> …). Det sparer plads, men nogle kommandoer har færre tilvalg end på din PC.</p>
+<p>KerOS er bygget med <span lang="en">Yocto</span>, et værktøj til at bygge sin egen Linux-distribution til en bestemt hardware. Det kan man se på KerOS 5’s toolchain, som er bygget med Poky (Yoctos referencesystem), og i release-noterne til KerOS 6.3, som opdaterer “Yocto and OpenEmbedded to the latest kirkstone”. KerOS er altså <em>ikke</em> Debian eller Ubuntu, selv om KerOS 6 har <code>apt</code>. <!-- TJEK: Yocto for KerOS 5 er udledt af toolchain-filnavnet (poky) på lastversion-siden. KerOS 6.3-citatet står i release notes til 6.3.0 (læst 7.12.2026). --></p>
+<p>Det, der gør KerOS til et <em>embedded</em> Linux-system:</p>
+<ul>
+<li><strong>Ingen skærm og intet tastatur.</strong> Du arbejder over netværket (SSH eller webgrænseflade) eller på en seriel konsol.</li>
+<li><strong>Producenten bygger systemet.</strong> Kerlink udgiver ikke et SDK, så du kan ikke selv bygge KerOS om. Du kan installere Kerlinks pakker og egne programmer, som du har krydskompileret på en PC.</li>
+<li><strong>Dele af filsystemet er skrivebeskyttet.</strong> På KerOS 5 skal fx <code>/keros</code> monteres skrivbar (<code>mount -o remount,rw /keros</code>), før man kan skrive der.</li>
+<li><strong>Fabriksnulstilling.</strong> Gatewayen kan altid sættes tilbage til den senest installerede firmware med WPS-knappen. Det er sådan, læreren gør gatewayene klar efter et forløb.</li>
+</ul>
+</section>
+<section id="keros-5-og-keros-6-side-om-side" class="level2">
+<h2 class="anchored" data-anchor-id="keros-5-og-keros-6-side-om-side">KerOS 5 og KerOS 6 side om side</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>KerOS 5 (fx 5.11, 5.12.5)</th>
+<th>KerOS 6 (fx 6.6.0)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Webgrænseflade</td>
+<td>“Configuration Panel” på <code>http://&lt;hostname&gt;.local/</code></td>
+<td>Cockpit på <code>https://&lt;hostname&gt;.local/</code> med selvsigneret certifikat</td>
+</tr>
+<tr class="even">
+<td>Web-login</td>
+<td><code>admin</code></td>
+<td><code>admin</code></td>
+</tr>
+<tr class="odd">
+<td>SSH</td>
+<td><code>root</code> med password</td>
+<td><code>admin</code> <strong>kun med nøgle</strong>, <code>sudo</code> til root-opgaver. <code>root</code> kun på seriel konsol og web</td>
+</tr>
+<tr class="even">
+<td>Init-system</td>
+<td>sysVinit: scripts i <code>/etc/init.d/</code>, overvåget af <code>monit</code></td>
+<td>systemd: <code>systemctl</code></td>
+</tr>
+<tr class="odd">
+<td>Logs</td>
+<td>Filer i <code>/var/log/</code>, fx <code>/var/log/lora.log</code></td>
+<td><code>journalctl -u &lt;tjeneste&gt;</code>, desuden <code>/var/log/lora.log</code> og <code>/var/log/station.log</code></td>
+</tr>
+<tr class="even">
+<td>Pakker</td>
+<td><code>.ipk</code>-filer lagt i <code>/user/.updates/</code> og installeret med <code>kerosd -u</code></td>
+<td><code>apt</code> fra Kerlinks pakkearkiv</td>
+</tr>
+<tr class="odd">
+<td>Version</td>
+<td><code>/tmp/sys_startup_status.json</code> (<code>sw_version</code>), <code>/etc/version</code></td>
+<td><code>/etc/os-release</code> (<code>VERSION_ID</code>)</td>
+</tr>
+<tr class="even">
+<td>Fabriksnulstilling</td>
+<td>WPS- og Reset-knappen</td>
+<td>WPS-knappen eller <code>sudo reboot factory-reset</code></td>
+</tr>
+<tr class="odd">
+<td>Dokumentation</td>
+<td>Wiki på <code>docs.kerlink.com/wirnet-productline</code></td>
+<td><code>keros.docs.kerlink.com</code></td>
+</tr>
+</tbody>
+</table>
+<!-- TJEK: tabellens "monit" og "/etc/init.d/" for KerOS 5 bygger på lærerens noter (lorawan-chirpstack-projekt) og TTN-forummet, ikke på Kerlinks wiki. -->
+<div class="billede-mangler">
+<p>Skærmbillede af KerOS 5’s “Configuration Panel” i browseren (http). Se lignende billeder: <a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:keros_custo:sw_updates">Kerlink: Software updates</a>.</p>
+</div>
+<div class="billede-mangler">
+<p>Skærmbillede af Cockpit-login på KerOS 6, gerne med browserens advarsel om det selvsignerede certifikat. Se lignende billeder: <a href="https://keros.docs.kerlink.com/system/webui">KerOS 6: Web Administration Interface</a>.</p>
+</div>
+</section>
+<section id="brugere-passwords-og-ssh" class="level2">
+<h2 class="anchored" data-anchor-id="brugere-passwords-og-ssh">Brugere, passwords og SSH</h2>
+<section id="keros-5" class="level3">
+<h3 class="anchored" data-anchor-id="keros-5">KerOS 5</h3>
+<p>KerOS 5 har fire brugere ifølge Kerlink:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Bruger</th>
+<th>Bruges til</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>root</code></td>
+<td>Fuld adgang. SSH, SCP og seriel konsol</td>
+</tr>
+<tr class="even">
+<td><code>admin</code></td>
+<td>Webgrænsefladen, SMS-kommandoer og REST API</td>
+</tr>
+<tr class="odd">
+<td><code>usbuser</code></td>
+<td>Beskytter installation fra USB-nøgle</td>
+</tr>
+<tr class="even">
+<td><code>support</code></td>
+<td>Begrænset adgang. Kan ikke skifte passwords</td>
+</tr>
+</tbody>
+</table>
+<p><code>admin</code> og <code>usbuser</code> har et fast standard-password, som er det samme på alle gateways. <code>root</code>-passwordet er et fast præfiks plus de 6 sidste tegn af gatewayens board ID. De samme 6 tegn står på mærkaten, i hostnavnet (<code>klk-wifc-XXXXXX</code>) og i shell-prompten. Passwordene står i databladet fra læreren, ikke her.</p>
+<p>Det er dårlig sikkerhed: Kender man reglen, kan man regne root-passwordet ud for enhver gateway, man kan se hostnavnet på. Kerlink anbefaler derfor kraftigt at skifte passwordene med <code>passwd &lt;bruger&gt;</code>.</p>
+</section>
+<section id="keros-6" class="level3">
+<h3 class="anchored" data-anchor-id="keros-6">KerOS 6</h3>
+<p>KerOS 6 har to brugere, du skal kende:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Bruger</th>
+<th>Web</th>
+<th>SSH</th>
+<th>Seriel konsol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>admin</code></td>
+<td>Ja</td>
+<td>Kun med SSH-nøgle</td>
+<td>Ja</td>
+</tr>
+<tr class="even">
+<td><code>root</code></td>
+<td>Se nedenfor</td>
+<td>Nej</td>
+<td>Ja</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Kerlinks sider er uenige om, hvorvidt <code>root</code> kan logge ind på webgrænsefladen. Brug <code>admin</code>. <!-- TJEK: migration-password siger ja, system/webui siger "excepting root". --></li>
+<li><code>admin</code> er med i <code>sudo</code>-gruppen. Opgaver, der kræver root, gøres med <code>sudo &lt;kommando&gt;</code>, og <code>sudo</code> spørger efter admin-passwordet.</li>
+<li>SSH med password er slået fra. Du lægger din offentlige nøgle på <code>admin</code> i Cockpit: <strong>Accounts</strong> → <code>admin</code> → <strong>Authorized public SSH keys</strong> → <strong>Add key</strong>. Prøver du med password, svarer gatewayen <code>Permission denied (publickey)</code>.</li>
+<li><code>ssh-copy-id</code> virker derfor ikke: den skal selv logge ind med password for at lægge nøglen.</li>
+<li>Passwords skal opfylde <code>pam_pwquality</code>. Et password, der indeholder brugernavnet, afvises.</li>
+<li>Er admin-passwordet tomt (fx efter fabriksnulstilling), skal det sættes ved første login. Sker det ikke inden for en time efter opstart, lukker webgrænsefladen med beskeden <em>“This service has been deactivated for security reason”</em> indtil næste genstart.</li>
+<li>Gateways, der er produceret med KerOS 6.4 eller senere, får et unikt fabrikspassword fra Kerlink. Det er et krav i EU’s RED-direktiv om cybersikkerhed (RED Delegated Act 2022/30).</li>
+</ul>
+<p>Hvilket admin-password gælder på <em>vores</em> gateways? Det afhænger af historien:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>admin-password på KerOS 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lige efter migrering fra KerOS 5, hvor passwordet aldrig blev ændret</td>
+<td>KerOS 5’s admin-password følger med</td>
+</tr>
+<tr class="even">
+<td>Efter fabriksnulstilling på KerOS 6 (gateway produceret før 6.4)</td>
+<td>Tomt, skal skiftes ved første login</td>
+</tr>
+<tr class="odd">
+<td>Produceret med KerOS 6.4 eller senere</td>
+<td>Unikt fabrikspassword</td>
+</tr>
+</tbody>
+</table>
+<div class="billede-mangler">
+<p>Skærmbillede af Cockpit: Accounts → admin → “Authorized public SSH keys” med en nøgle tilføjet. Se lignende billeder: <a href="https://keros.docs.kerlink.com/system/login">KerOS 6: SSH connection</a>.</p>
+</div>
+</section>
+</section>
+<section id="tjenester-og-logs" class="level2">
+<h2 class="anchored" data-anchor-id="tjenester-og-logs">Tjenester og logs</h2>
+<p>LoRa-delen af gatewayen består af tjenester (programmer, der kører i baggrunden):</p>
+<ul>
+<li><code>lorad</code> styrer radioen (LoRa-chippen). Opsætningen ligger i <code>/etc/lorad/lorad.json</code>.</li>
+<li><code>lorafwd</code> er Kerlinks UDP-forwarder (Semtechs gamle protokol). Opsætningen ligger i <code>/etc/lorafwd.toml</code>.</li>
+<li><code>basicstation</code> er LoRa Basics Station, som forbinder krypteret til netværksserveren. Den er installeret fra KerOS 6.3.1. På KerOS 5 er den en ekstra pakke.</li>
+</ul>
+<p><strong>På KerOS 5</strong> startes tjenesterne af sysVinit-scripts i <code>/etc/init.d/</code>, og <code>monit</code> holder øje med, at de kører. Om <code>lorad</code> og <code>lorafwd</code> er slået til, står i <code>/etc/default/lorad</code> og <code>/etc/default/lorafwd</code> (<code>DISABLE_LORAD="yes"</code> betyder slået fra). Logs er almindelige tekstfiler i <code>/var/log/</code>.</p>
+<p><strong>På KerOS 6</strong> styres tjenesterne af systemd med <code>systemctl</code>, og systemd’s journal samler logs, som du læser med <code>journalctl</code>. Ifølge Kerlink samles logs fra alle tjenester også i <code>/var/log/syslog</code>. Basic Station skriver fra KerOS 6.3.1 til <code>/var/log/station.log</code>. Kerlinks dokumentation peger på <code>journalctl -u basicstation</code>, men på vores gateways står de nyttige linjer i <code>station.log</code>.</p>
+</section>
+<section id="pakker-og-opdateringer" class="level2">
+<h2 class="anchored" data-anchor-id="pakker-og-opdateringer">Pakker og opdateringer</h2>
+<p><strong>KerOS 5</strong> opdateres med <code>.ipk</code>-filer fra Kerlinks hjemmeside, både firmwaren (<code>keros_x.y.z.ipk</code>) og ekstra pakker. Du lægger filen i <code>/user/.updates/</code> og beder <code>kerosd</code> om at installere den ved næste genstart:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>KerOS 5, som root</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filen er kopieret til gatewayen med: scp &lt;pakke&gt;.ipk root@&lt;ip&gt;:/user/.updates/</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sync</span>          <span class="co"># skriv alt til flash, før vi genstarter</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">kerosd</span> <span class="at">-u</span>     <span class="co"># installér pakkerne i /user/.updates ved næste opstart</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">reboot</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Bagefter står resultatet (<code>OK</code>, <code>PARTIAL</code> eller <code>FAILURE</code>) i <code>/user/.update</code>. Det samme kan gøres fra webgrænsefladen under <strong>Update</strong> eller med en USB-nøgle. Kerlink advarer: <em>“Powering off a gateway during a major upgrade will brick it.”</em></p>
+<p><strong>KerOS 6</strong> bruger <code>apt</code> ligesom Debian og Ubuntu, men pakkerne kommer fra Kerlinks eget pakkearkiv. Pakkerne er almindelige <code>.deb</code>-pakker. Arkivet står i <code>/etc/apt/sources.list.d/keros-deb.list</code>, og standard er kanalen <code>stable</code> (der findes også <code>testing</code>, som kun er til test). Kræver en opdatering genstart (fx en ny kernel), genstarter gatewayen selv bagefter. <code>unattended-upgrades</code> er installeret fra KerOS 6.3, men automatiske opdateringer er slået fra, indtil man selv sætter dem op.</p>
+<p>Kerlink anbefaler at opdatere med <code>apt</code> og kun geninstallere hele firmwaren (med SWUpdate), hvis gatewayen skal reddes: en geninstallation sletter alle data og indstillinger.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>KerOS 6, som admin</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update                  <span class="co"># hent listen over pakker fra Kerlink</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> list <span class="at">--upgradable</span>            <span class="co"># hvad kan opdateres?</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt dist-upgrade            <span class="co"># opdatér hele systemet (gatewayen kan genstarte bagefter)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-timers <span class="at">--all</span>      <span class="co"># apt's automatiske kørsler er systemd-timere</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sikkerhedsopdateringer-og-support" class="level2">
+<h2 class="anchored" data-anchor-id="sikkerhedsopdateringer-og-support">Sikkerhedsopdateringer og support</h2>
+<p>En gateway sidder ofte på nettet i mange år, så det er vigtigt, at producenten stadig retter sikkerhedshuller. Kerlinks side <a href="https://keros.docs.kerlink.com/security_support">Security</a> siger (december 2026):</p>
+<ul>
+<li>KerOS 5: <em>“Limited Security Support provided until at least end of 2025”</em>, dvs. kun kritiske huller.</li>
+<li>KerOS 6: <em>“Security Support provided until at least end of 2026”</em>.</li>
+</ul>
+<!-- Datoerne er læst på siden 7.12.2026. Tjek dem igen ved hvert forløb: KerOS 6's dato er udløbet efter december 2026. -->
+<p>KerOS 5 får altså ikke længere almindelige sikkerhedsrettelser. To eksempler på huller, der er rettet i nyere KerOS 5-versioner:</p>
+<ul>
+<li><a href="https://www.cve.org/CVERecord?id=CVE-2024-32384">CVE-2024-32384</a>: Før 5.10 har webgrænsefladen kun http. Så kan en angriber på netværket læse og ændre trafikken, også passwords.</li>
+<li><a href="https://www.cve.org/CVERecord?id=CVE-2024-32388">CVE-2024-32388</a>: Før 5.12 kan særlige UDP-pakker komme forbi firewallen.</li>
+</ul>
+</section>
+<section id="migrering-fra-keros-5-til-keros-6" class="level2">
+<h2 class="anchored" data-anchor-id="migrering-fra-keros-5-til-keros-6">Migrering fra KerOS 5 til KerOS 6</h2>
+<p>Kerlinks anbefalede vej er <em>Magic Link</em>: et script, som gatewayen henter fra Kerlinks server og kører som root på KerOS 5.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>KerOS 5, som root</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/keros6 <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Scriptet sender gatewayens type, EUI, pakker og sikkerhedsindstillinger til Kerlink, får et skræddersyet migreringsscript tilbage og kører det. Det betyder:</p>
+<ul>
+<li><strong>Krav før start:</strong> KerOS 5.1 eller nyere (<code>cat /etc/version</code>), <code>sb_lock=0</code> i <code>/proc/cmdline</code> (står der <code>sb_lock=1</code>, så træk strømmen, vent 10 sekunder og start igen), rigtig tid (<code>date -u</code>; lige efter opstart kan uret stå på 2018, indtil NTP har sat det, og så fejler https), og adgang til internettet.</li>
+<li><strong>Det tager 5-10 minutter</strong> og genstarter gatewayen flere gange. Den røde LED blinker undervejs, og til sidst lyser den grønne fast. SSH-forbindelsen lukker af sig selv.</li>
+<li><strong>Sluk aldrig for strømmen undervejs.</strong> Læreren har prøvet det: gatewayen kom op på KerOS 6, men <code>/etc/lorad/lorad.json</code> var tom, så <code>lorad</code> fejlede, og gatewayen genstartede hvert 6. minut. Den måtte fabriksnulstilles.</li>
+<li><strong>Det følger med:</strong> admin-passwordet, roots SSH-nøgler, netværksopsætningen (så gatewayen er online bagefter), backhaul-opsætningen og LoRa-tjenesterne, hvis de kørte. (Kerlink skriver, at roots nøgle giver SSH-adgang til root på KerOS 6, men i lærerens test blev root afvist med nøgle. Brug <code>admin</code>.)</li>
+<li><strong>Fejler migreringen</strong>, kører gatewayen stadig KerOS 5. Se <code>/.update/update.log</code>.</li>
+</ul>
+<p>Selve opgraderingen laver I i <a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html">Opgave: LoRaWAN-gateway 0, KerOS 6</a>.</p>
+<section id="tilbage-til-keros-5" class="level3">
+<h3 class="anchored" data-anchor-id="tilbage-til-keros-5">Tilbage til KerOS 5</h3>
+<p>Kerlink har også Magic Links til at nedgradere (på siden <a href="https://keros.docs.kerlink.com/resources">Resources</a>). <em>“All existing configurations will be deleted”</em>, og passwordene går tilbage til KerOS 5’s standard.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>KerOS 6, som admin</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">--compressed</span> <span class="at">-s</span> https://upgrade.wanesy.com/DowngraderToFw5.12.5 <span class="kw">|</span> <span class="fu">sudo</span> sh   <span class="co"># til 5.12.5</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>(<code>DowngraderToFw5.11.0</code> giver 5.11.0.) Scriptet skriver <em>“Done.”</em> og starter først selve skiftet i baggrunden 20 sekunder senere. <strong>Luk ikke sessionen</strong>, før gatewayen selv genstarter. Lukker du for tidligt, stopper systemd baggrundsprocessen, og der sker ingenting. Hos læreren tog nedgraderingen 6.6.0 → 5.11.0 ca. 3 minutter.</p>
+<p>Det er læreren, der nedgraderer. I skal ikke gøre det i forløbet.</p>
+</section>
+</section>
+<section id="hvorfor-keros-6-er-mere-sikker" class="level2">
+<h2 class="anchored" data-anchor-id="hvorfor-keros-6-er-mere-sikker">Hvorfor KerOS 6 er mere sikker</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Problem i KerOS 5</th>
+<th>Løsning i KerOS 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>root kan logge ind med SSH og password, og passwordet kan regnes ud fra hostnavnet</td>
+<td>Ingen password-login over SSH. root kan slet ikke logge ind med SSH</td>
+</tr>
+<tr class="even">
+<td>Man arbejder altid som root, så én fejl kan ødelægge alt</td>
+<td>Man arbejder som <code>admin</code> og bruger <code>sudo</code> kun, når det er nødvendigt</td>
+</tr>
+<tr class="odd">
+<td>Samme admin-password på alle gateways</td>
+<td>Unikt fabrikspassword (fra 6.4), ellers tvunget skift ved første login, og <code>pam_pwquality</code> afviser svage passwords</td>
+</tr>
+<tr class="even">
+<td>Webgrænsefladen kører over http (før 5.10 kun http)</td>
+<td>Cockpit kører altid over https</td>
+</tr>
+<tr class="odd">
+<td>En gateway med standard-password kan stå åben i årevis</td>
+<td>Webgrænsefladen lukker, hvis der ikke er sat et password inden for en time efter opstart</td>
+</tr>
+<tr class="even">
+<td>Opdateringer kræver, at man henter <code>.ipk</code>-filer i hånden</td>
+<td>Opdateringer med <code>apt</code> fra Kerlinks pakkearkiv</td>
+</tr>
+<tr class="odd">
+<td>Kun begrænset sikkerhedssupport</td>
+<td>Fuld sikkerhedssupport (se ovenfor)</td>
+</tr>
+</tbody>
+</table>
+<p>Det selvsignerede certifikat betyder, at browseren advarer første gang. Forbindelsen er stadig krypteret, men browseren kan ikke vide, om det er den rigtige gateway. Accepterer du advarslen på et ukendt netværk, kan du i princippet tale med en anden maskine.</p>
+</section>
+<section id="dokumentation" class="level2">
+<h2 class="anchored" data-anchor-id="dokumentation">Dokumentation</h2>
+<p>Kerlink har to helt adskilte dokumentationssider. Brug den, der passer til gatewayens version: kommandoer fra KerOS 5-wikien virker ofte ikke på KerOS 6, og omvendt.</p>
+<section id="keros-5-firmware-5.x-wirnet-wikien" class="level3">
+<h3 class="anchored" data-anchor-id="keros-5-firmware-5.x-wirnet-wikien">KerOS 5 (firmware 5.x): Wirnet-wikien</h3>
+<p>Wikien er skrevet til “KerOS firmware since v4.x”, så mange eksempler viser KerOS 4. Det meste gælder også 5.x.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Side</th>
+<th>Hvad du finder</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://docs.kerlink.com/wirnet-productline/doku.php">Forside</a></td>
+<td>Hvad KerOS er, hvilke gateways wikien dækker, og menuen til resten</td>
+</tr>
+<tr class="even">
+<td><a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:firmware:lastversion">Last version</a></td>
+<td>Nyeste KerOS 5 (5.12.5): ændringer, kendte fejl, hvilke opgraderinger der kræver liveburner, og download af pakker og toolchain med MD5-tjeksum</td>
+</tr>
+<tr class="odd">
+<td><a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:keros_custo:sw_updates">Software updates</a></td>
+<td>Opdatering med <code>.ipk</code> over netværket (<code>scp</code> + <code>kerosd -u</code>), via webgrænsefladen eller USB-nøgle, og fejlkoderne i <code>/user/.update</code></td>
+</tr>
+<tr class="even">
+<td><a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:systeme_mana:connection_credentials">Connection credentials</a></td>
+<td>Brugerne <code>root</code>, <code>admin</code>, <code>usbuser</code> og <code>support</code>, reglen for root-passwordet, hostnavne og SSH/SCP-adgang</td>
+</tr>
+<tr class="odd">
+<td><a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:lora:basic_station_forwarder">Basic Station forwarder</a></td>
+<td>Installation af Basic Station som <code>.ipk</code>, <code>klk_bs_config</code>, filerne i <code>/user/basic_station/etc/</code> og hvad LED’erne betyder</td>
+</tr>
+<tr class="even">
+<td><a href="https://docs.kerlink.com/faq/">FAQ</a></td>
+<td>Kerlinks support-FAQ: standard-passwords, fabriksnulstilling, opsætning mod TTN, fejlfinding på noder og Wanesy Management Cockpit. Mest skrevet til firmware 3.x og 4.x, intet om KerOS 6</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="keros-6-firmware-6.x-keros.docs.kerlink.com" class="level3">
+<h3 class="anchored" data-anchor-id="keros-6-firmware-6.x-keros.docs.kerlink.com">KerOS 6 (firmware 6.x): keros.docs.kerlink.com</h3>
+<!-- Beskrivelserne er tjekket mod siderne 7.12.2026 (hentet med curl). -->
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Side</th>
+<th>Hvad du finder</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/releases">Releases</a></td>
+<td>Alle KerOS 6-versioner med dato, hvilken der er <code>stable</code> og <code>testing</code> (pt.&nbsp;6.6.0), og hvordan man skifter kanal i <code>keros-deb.list</code></td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/releases/release-6-0">Release 6.0</a></td>
+<td>Den første KerOS 6 og de store ændringer fra KerOS 5: apt, systemd, ny webgrænseflade og ny sikkerhedspolitik</td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/releases/release-6-3">Release 6.3</a></td>
+<td>Basic Station installeret som standard, <code>lorafwd</code> ikke længere slået til, Yocto kirkstone</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/releases/release-6-6">Release 6.6</a></td>
+<td>Den version, vores gateways kører: ændringer, kendte begrænsninger og installer-pakkerne til migrering uden internet</td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/getting-started/first-steps">First steps</a></td>
+<td>Forbind til gatewayen med Ethernet, USB-kabel eller gatewayens eget Wi-Fi, som er tændt den første time efter opstart</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/getting-started/migration">Migration from KerOS 5.x</a></td>
+<td>Krav (5.1+, <code>sb_lock=0</code>), migrering med Magic Link, webgrænseflade eller <code>.ipk</code>, hvad der følger med, og fejlfinding i <code>/.update/update.log</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/getting-started/migration-password">Password management during migration</a></td>
+<td>Hvad <code>admin</code> og <code>root</code> må på KerOS 6, at kun admin-passwordet flyttes med, og hvordan man lægger en SSH-nøgle klar til <code>admin</code> før migreringen</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/system/webui">Web Administration Interface</a></td>
+<td>Cockpit: adresser (<code>klk-wifc-XXXXXX.local</code>, <code>192.168.120.1</code>), certifikatadvarslen, passwords og passwordregler, lukning efter en time uden password, og hvad de enkelte menuer gør</td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/system/login">SSH connection</a></td>
+<td>Lav et nøglepar (Linux: <code>ssh-keygen</code>, Windows: PuTTYgen), læg den offentlige nøgle ind i Cockpit, og SSH-certifikater</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/system/firmware">Firmware management</a></td>
+<td>Geninstallation med SWUpdate, nedgradering, fabriksnulstilling (WPS-knappen eller <code>sudo reboot factory-reset</code>) og <code>reboot restore</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/system/package">Packages management</a></td>
+<td><code>apt</code>, Kerlinks pakkearkiv, kanalerne <code>stable</code> og <code>testing</code>, automatisk genstart og automatiske opdateringer</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/lora/lorad">LoRa daemon</a></td>
+<td><code>lorad</code>, frekvensplaner (<code>EU868.json</code>) og <code>/etc/lorad/lorad.json</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/lora/lorafwd">Packet forwarder (lorafwd)</a></td>
+<td>UDP-forwarderen: <code>/etc/lorafwd.toml</code> med forklaring af alle felter, og værktøjet <code>lorafwdctl</code></td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/lora/basicstation">Basic Station</a></td>
+<td>Kerlinks Basic Station: <code>klk_bs_config</code>, CUPS og LNS, filerne i <code>/etc/station/</code>, <code>cups.key</code> med TTN, og logs</td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/lora/use-cases">LoRa use cases</a></td>
+<td>Opsætning mod netværksservere (ChirpStack, TTN, Loriot, AWS, Actility). Til TTN findes <code>klk_ttn_config</code>, som kun kan bruges én gang pr. gateway</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/troubleshooting">Troubleshooting</a></td>
+<td>Logs med <code>journalctl -u &lt;tjeneste&gt;</code> og i <code>/var/log/syslog</code>, nyttige kommandoer, og <code>keros-getlog</code> til Kerlink-support</td>
+</tr>
+<tr class="odd">
+<td><a href="https://keros.docs.kerlink.com/security_support">Security</a></td>
+<td>Hvor længe KerOS 5 og KerOS 6 får sikkerhedsopdateringer</td>
+</tr>
+<tr class="even">
+<td><a href="https://keros.docs.kerlink.com/resources">Resources</a></td>
+<td>Magic Links til nedgradering til KerOS 5.12.5</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="eksempel-find-version-tjenester-og-logs" class="level2">
+<h2 class="anchored" data-anchor-id="eksempel-find-version-tjenester-og-logs">Eksempel: Find version, tjenester og logs</h2>
+<p>De samme spørgsmål stillet til de to versioner. Log ind som beskrevet ovenfor (KerOS 5: <code>ssh root@&lt;hostname&gt;.local</code>, KerOS 6: <code>ssh admin@&lt;hostname&gt;.local</code> med din nøgle).</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>KerOS 5, som root</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="KerOS 5, som root"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> sw_version /tmp/sys_startup_status.json   <span class="co"># firmwareversion, fx 5.11.0_20240220160321</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/version                               <span class="co"># samme version som tekst</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span>                                       <span class="co"># klk-wifc-XXXXXX</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> /etc/init.d/                                <span class="co"># tjenesternes startscripts</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">monit</span> summary                                  <span class="co"># hvilke tjenester monit overvåger, og om de kører</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> DISABLE_ /etc/default/lorad /etc/default/lorafwd   <span class="co"># "yes" = slået fra</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-20</span> /var/log/lora.log                     <span class="co"># de sidste 20 linjer fra lorad og lorafwd</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<!-- TJEK: monit summary, ls /etc/init.d og /var/log/lora.log på KerOS 5. (/etc/version nævnes af Kerlinks migreringsside.) -->
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>KerOS 6, som admin</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="KerOS 6, som admin"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release                            <span class="co"># VERSION_ID=6.6.0</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-units <span class="at">--type</span><span class="op">=</span>service            <span class="co"># alle tjenester og deres tilstand</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status lorad lorafwd basicstation <span class="at">--no-pager</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> journalctl <span class="at">-u</span> lorad <span class="at">-n</span> 20 <span class="at">--no-pager</span>      <span class="co"># de sidste 20 linjer fra lorad</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tail <span class="at">-20</span> /var/log/station.log             <span class="co"># Basic Station logger her</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="nyttige-kommandoer-side-om-side" class="level2">
+<h2 class="anchored" data-anchor-id="nyttige-kommandoer-side-om-side">Nyttige kommandoer side om side</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Opgave</th>
+<th>KerOS 5 (som root)</th>
+<th>KerOS 6 (som admin)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Log ind med SSH</td>
+<td><code>ssh root@&lt;host&gt;</code> (password)</td>
+<td><code>ssh admin@&lt;host&gt;</code> (nøgle)</td>
+</tr>
+<tr class="even">
+<td>Version</td>
+<td><code>grep sw_version /tmp/sys_startup_status.json</code></td>
+<td><code>cat /etc/os-release</code></td>
+</tr>
+<tr class="odd">
+<td>Board-info (EUI m.m.)</td>
+<td><code>cat /tmp/board_info.json</code></td>
+<td><code>cat /run/boardinfo.env</code> (også som miljøvariabler: <code>env \| grep EUI64</code>)</td>
+</tr>
+<tr class="even">
+<td>Tjenesters tilstand</td>
+<td><code>monit summary</code></td>
+<td><code>systemctl status &lt;tjeneste&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>Genstart en tjeneste</td>
+<td><code>/etc/init.d/lorafwd restart</code></td>
+<td><code>sudo systemctl restart lorafwd</code></td>
+</tr>
+<tr class="even">
+<td>Slå en tjeneste til/fra ved opstart</td>
+<td><code>DISABLE_LORAFWD</code> i <code>/etc/default/lorafwd</code></td>
+<td><code>sudo systemctl enable --now lorafwd</code> / <code>disable --now</code></td>
+</tr>
+<tr class="odd">
+<td>Følg LoRa-loggen</td>
+<td><code>tail -f /var/log/lora.log</code></td>
+<td><code>sudo journalctl -fu lorad</code> eller <code>sudo tail -f /var/log/lora.log</code></td>
+</tr>
+<tr class="even">
+<td>Basic Station-log</td>
+<td><!-- TJEK: logfil for Basic Station på KerOS 5 --> se wikien</td>
+<td><code>sudo tail -f /var/log/station.log</code></td>
+</tr>
+<tr class="odd">
+<td>Logs til Kerlink-support</td>
+<td><code>get_logs</code> <!-- TJEK: findes get_logs på KerOS 5? --></td>
+<td><code>sudo keros-getlog</code> (arkiv i <code>/var/tmp/</code>), eller Cockpit → <em>Diagnostic reports</em></td>
+</tr>
+<tr class="even">
+<td>Installér software</td>
+<td><code>.ipk</code> i <code>/user/.updates/</code>, <code>kerosd -u</code>, <code>reboot</code></td>
+<td><code>sudo apt install &lt;pakke&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>Opdatér</td>
+<td>ny <code>keros_x.y.z.ipk</code> som ovenfor</td>
+<td><code>sudo apt update &amp;&amp; sudo apt dist-upgrade</code></td>
+</tr>
+<tr class="even">
+<td>Resultat af opdatering</td>
+<td><code>cat /user/.update</code></td>
+<td><code>apt list --upgradable</code> (tom = alt opdateret)</td>
+</tr>
+<tr class="odd">
+<td>Skift password</td>
+<td><code>passwd &lt;bruger&gt;</code></td>
+<td><code>passwd</code> (egen) eller <code>sudo passwd &lt;bruger&gt;</code></td>
+</tr>
+<tr class="even">
+<td>Tid og NTP</td>
+<td><code>date -u</code></td>
+<td><code>timedatectl</code></td>
+</tr>
+<tr class="odd">
+<td>Sikkerhedsindstilling før migrering</td>
+<td><code>cat /proc/cmdline</code> (<code>sb_lock=0</code>)</td>
+<td>(ikke relevant)</td>
+</tr>
+<tr class="even">
+<td>Fabriksnulstilling</td>
+<td>WPS- og Reset-knappen</td>
+<td>WPS-knappen eller <code>sudo reboot factory-reset</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="øvelser" class="level2">
+<h2 class="anchored" data-anchor-id="øvelser">Øvelser</h2>
+<p>KerOS 5-delene laver I, før I opgraderer jeres gateway i opgaven, eller på lærerens KerOS 5-gateway.</p>
+<ol type="1">
+<li><p><strong>Hvilken version?</strong> Log ind på en KerOS 5- og en KerOS 6-gateway, og find versionen på hver. Aflevér de to kommandoer og deres output.</p></li>
+<li><p><strong>Tjenester.</strong> Find de tjenester, der har med LoRa at gøre, på begge versioner (KerOS 5: <code>/etc/init.d/</code> og <code>monit summary</code>, KerOS 6: <code>systemctl list-units --type=service</code>). Skriv for hver tjeneste én linje om, hvad den laver, og om den kører.</p></li>
+<li><p><strong>Logs.</strong> Vis de sidste 20 linjer af <code>lorad</code>’s log på begge versioner. Hvor står de, og hvilken kommando brugte du? Prøv også <code>journalctl -u basicstation</code> og <code>/var/log/station.log</code> på KerOS 6. Hvor står Basic Stations log?</p></li>
+<li><p><strong>Find svaret i den rigtige dokumentation.</strong> Brug kun Kerlinks sider under <a href="#dokumentation">Dokumentation</a>. Skriv svaret og linket til siden:</p>
+<ol type="a">
+<li>Hvad er den nyeste KerOS 5-version?</li>
+<li>Hvordan fabriksnulstiller man en KerOS 6-gateway fra kommandolinjen?</li>
+<li>Hvilke brugere findes på KerOS 5, og hvad bruges <code>support</code> til?</li>
+<li>Hvad betyder den grønne og den røde LED, når Basic Station kører?</li>
+<li>Hvor længe får KerOS 5 og KerOS 6 sikkerhedsopdateringer?</li>
+</ol></li>
+<li><p><strong>Sikkerhed.</strong> Forklar med dine egne ord, hvorfor KerOS 5’s root-password er et problem, og hvilke tre ting i KerOS 6 der løser det. Hvorfor virker <code>ssh-copy-id</code> ikke på KerOS 6?</p></li>
+<li><p><em>Ekstra:</em> <strong>Opdateringer.</strong> Kør <code>sudo apt update</code> og <code>apt list --upgradable</code> på KerOS 6, og se <code>systemctl list-timers</code>. Skal en gateway, der sidder ude hos en kunde, opdatere sig selv automatisk? Skriv tre argumenter for og tre imod (tænk på genstarter, nedetid og sikkerhedshuller).</p></li>
+</ol>
+</section>
+<section id="typiske-fejl" class="level2">
+<h2 class="anchored" data-anchor-id="typiske-fejl">Typiske fejl</h2>
+<ul>
+<li><strong>Kommandoen findes ikke.</strong> <code>systemctl</code> på KerOS 5 eller <code>/etc/init.d/…</code> på KerOS 6: tjek versionen først.</li>
+<li><strong><code>Permission denied (publickey)</code> på KerOS 6.</strong> Du prøver med password, med <code>root</code> eller med den forkerte nøgle. Brug <code>admin</code> og <code>-i &lt;din private nøgle&gt;</code>.</li>
+<li><strong><code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>.</strong> Gatewayen har fået en ny SSH-hostnøgle efter opgradering eller fabriksnulstilling. Fjern den gamle med <code>ssh-keygen -R &lt;hostname&gt;.local</code> (og <code>-R &lt;ip&gt;</code>). Får du advarslen uden at have gjort noget ved gatewayen, så stop og spørg.</li>
+<li><strong><code>Permission denied</code> eller “must be root” på KerOS 6.</strong> Du har glemt <code>sudo</code>.</li>
+<li><strong>Webgrænsefladen siger “This service has been deactivated”.</strong> Admin-passwordet var tomt, og ingen satte det inden for en time. Genstart gatewayen.</li>
+<li><strong>“There were too many logins for ‘admin’”.</strong> Cockpit tillader kun et begrænset antal samtidige logins. Log ud i andre faner, og vent et par minutter.</li>
+<li><strong>Magic Link fejler med https.</strong> Uret står forkert lige efter opstart. Vent 1-2 minutter, og tjek <code>date -u</code>.</li>
+<li><strong>Migreringen afbrudt af strømsvigt.</strong> Gatewayen kan komme op med ødelagte filer (fx en tom <code>/etc/lorad/lorad.json</code>). Sig det til læreren, som fabriksnulstiller den.</li>
+<li><strong>Vejledningen passer ikke.</strong> Mange vejledninger på nettet er skrevet til KerOS 4 eller 5 (fx TTN’s gamle side om KerOS). Se efter, hvilken version de bruger.</li>
+</ul>
+</section>
+<section id="kilder" class="level2">
+<h2 class="anchored" data-anchor-id="kilder">Kilder</h2>
+<ul>
+<li>Kerlink, KerOS 5-wiki: <a href="https://docs.kerlink.com/wirnet-productline/doku.php">Forside</a>, <a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:firmware:lastversion">Last version</a>, <a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:keros_custo:sw_updates">Software updates</a>, <a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:systeme_mana:connection_credentials">Connection credentials</a>, <a href="https://docs.kerlink.com/wirnet-productline/doku.php?id=wiki:lora:basic_station_forwarder">Basic Station forwarder</a>, <a href="https://docs.kerlink.com/faq/">FAQ</a></li>
+<li>Kerlink, KerOS 6: <a href="https://keros.docs.kerlink.com/releases">Releases</a>, <a href="https://keros.docs.kerlink.com/releases/release-6-0">Release 6.0</a>, <a href="https://keros.docs.kerlink.com/releases/release-6-3">Release 6.3</a>, <a href="https://keros.docs.kerlink.com/releases/release-6-6">Release 6.6</a>, <a href="https://keros.docs.kerlink.com/getting-started/first-steps">First steps</a>, <a href="https://keros.docs.kerlink.com/getting-started/migration">Migration from KerOS 5.x</a>, <a href="https://keros.docs.kerlink.com/getting-started/migration-password">Password management during migration</a>, <a href="https://keros.docs.kerlink.com/system/webui">Web UI</a>, <a href="https://keros.docs.kerlink.com/system/login">SSH connection</a>, <a href="https://keros.docs.kerlink.com/system/firmware">Firmware management</a>, <a href="https://keros.docs.kerlink.com/lora/lorad">LoRa daemon</a>, <a href="https://keros.docs.kerlink.com/lora/lorafwd">lorafwd</a>, <a href="https://keros.docs.kerlink.com/system/package">Packages management</a>, <a href="https://keros.docs.kerlink.com/lora/basicstation">Basic Station</a>, <a href="https://keros.docs.kerlink.com/lora/use-cases">LoRa use cases</a>, <a href="https://keros.docs.kerlink.com/troubleshooting">Troubleshooting</a>, <a href="https://keros.docs.kerlink.com/security_support">Security</a>, <a href="https://keros.docs.kerlink.com/resources">Resources</a></li>
+<li>Kerlink: <a href="https://notification.docs.kerlink.com/october-16th-2025-keros-6-4/">KerOS 6.4-notifikation</a> (unikt fabrikspassword, RED Cyber, genstart efter apt)</li>
+<li>CVE: <a href="https://www.cve.org/CVERecord?id=CVE-2024-32384">CVE-2024-32384</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2024-32388">CVE-2024-32388</a></li>
+<li>ThingPark: <a href="https://docs.thingpark.com/thingpark-enterprise/latest/docs/user-guide/base-stations/connect-new-base-station/install-thingpark-image/kerlink-base-stations">Kerlink base stations</a> (versionskommandoer for KerOS 5 og 6, <code>sb_lock</code>, <code>reboot factory-reset</code>)</li>
+<li>Lærerens afprøvning 6.12.2026: migrering 5.11 → 6.6.0, fabriksnulstilling på begge versioner, nedgradering 6.6.0 → 5.11.0 og Basic Station mod TTN</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopieret!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopieret!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="da" xml:lang="da"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.20">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Søren Magnusson">
+
+<title>Intro til LoRaWAN – FAG 17683 IoT og Embeddede Linux systemer</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1958bf8fe25c7117446dee592769f80d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Matchende dokumenter",
+    "search-copy-link-title": "Kopier link for at søge",
+    "search-hide-matches-text": "Skjul yderligere resultater",
+    "search-more-match-text": "andet resultat i dette dokument",
+    "search-more-matches-text": "andre resultater i dette dokument",
+    "search-clear-button-title": "Ryd",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Fortryd",
+    "search-submit-button-title": "Indsend",
+    "search-label": "Søg"
+  }
+}</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<meta name="quarto:status" content="draft">
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Udkast</div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">FAG 17683 IoT og Embeddede Linux systemer</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Søg"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Skift navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../laeringsmaal.html" aria-current="page"> 
+<span class="menu-text">Læringsmål</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Om sitet</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Emner/index.html">Emner</a></li><li class="breadcrumb-item"><a href="../Emner/lorawan.html">Intro til LoRaWAN</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Om sitet</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Grundlag/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grundlag</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Referencer/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laeringsmaal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Læringsmål</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Emner/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emner</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/kerlink-ifemtocell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kerlink iFemtoCell</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/keros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KerOS 5 og KerOS 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Intro til LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-gateways.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-gateways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-noegler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-nøgler og id’er</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Opgaver/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Opgaver</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_00_node.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-opgave 00: Jeres node på TTN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 0: KerOS 6 og SSH-nøgle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_1_UDP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 1: Kerlink på TTN med UDP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_2_BasicStation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 2: Basic Station med API-nøgler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN: Lektie, opret en TTN-konto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projekt: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Slides/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Slides/eksempel_slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eksempel (slides)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">På denne side</h2>
+   
+  <ul>
+  <li><a href="#formål" id="toc-formål" class="nav-link active" data-scroll-target="#formål">Formål</a></li>
+  <li><a href="#målpinde" id="toc-målpinde" class="nav-link" data-scroll-target="#målpinde">Målpinde</a></li>
+  <li><a href="#forudsætninger" id="toc-forudsætninger" class="nav-link" data-scroll-target="#forudsætninger">Forudsætninger</a></li>
+  <li><a href="#lora-og-lorawan" id="toc-lora-og-lorawan" class="nav-link" data-scroll-target="#lora-og-lorawan">LoRa og LoRaWAN</a></li>
+  <li><a href="#lpwan-hvornår-er-lorawan-et-godt-valg" id="toc-lpwan-hvornår-er-lorawan-et-godt-valg" class="nav-link" data-scroll-target="#lpwan-hvornår-er-lorawan-et-godt-valg">LPWAN: hvornår er LoRaWAN et godt valg?</a></li>
+  <li><a href="#arkitekturen" id="toc-arkitekturen" class="nav-link" data-scroll-target="#arkitekturen">Arkitekturen</a></li>
+  <li><a href="#radio-eu868-spreading-factor-og-airtime" id="toc-radio-eu868-spreading-factor-og-airtime" class="nav-link" data-scroll-target="#radio-eu868-spreading-factor-og-airtime">Radio: EU868, spreading factor og airtime</a>
+  <ul class="collapse">
+  <li><a href="#eu868" id="toc-eu868" class="nav-link" data-scroll-target="#eu868">EU868</a></li>
+  <li><a href="#spreading-factor" id="toc-spreading-factor" class="nav-link" data-scroll-target="#spreading-factor">Spreading factor</a></li>
+  <li><a href="#airtime" id="toc-airtime" class="nav-link" data-scroll-target="#airtime">Airtime</a></li>
+  <li><a href="#duty-cycle" id="toc-duty-cycle" class="nav-link" data-scroll-target="#duty-cycle">Duty cycle</a></li>
+  <li><a href="#ttns-fair-use-policy" id="toc-ttns-fair-use-policy" class="nav-link" data-scroll-target="#ttns-fair-use-policy">TTN’s fair use policy</a></li>
+  <li><a href="#regneeksempel" id="toc-regneeksempel" class="nav-link" data-scroll-target="#regneeksempel">Regneeksempel</a></li>
+  </ul></li>
+  <li><a href="#aktivering-otaa-og-abp" id="toc-aktivering-otaa-og-abp" class="nav-link" data-scroll-target="#aktivering-otaa-og-abp">Aktivering: OTAA og ABP</a></li>
+  <li><a href="#enhedsklasser-a-b-og-c" id="toc-enhedsklasser-a-b-og-c" class="nav-link" data-scroll-target="#enhedsklasser-a-b-og-c">Enhedsklasser A, B og C</a></li>
+  <li><a href="#sikkerhed" id="toc-sikkerhed" class="nav-link" data-scroll-target="#sikkerhed">Sikkerhed</a></li>
+  <li><a href="#små-binære-payloads" id="toc-små-binære-payloads" class="nav-link" data-scroll-target="#små-binære-payloads">Små binære payloads</a></li>
+  <li><a href="#eksempel-beregn-airtime" id="toc-eksempel-beregn-airtime" class="nav-link" data-scroll-target="#eksempel-beregn-airtime">Eksempel: beregn airtime</a></li>
+  <li><a href="#eksempel-temperatur-som-to-bytes" id="toc-eksempel-temperatur-som-to-bytes" class="nav-link" data-scroll-target="#eksempel-temperatur-som-to-bytes">Eksempel: temperatur som to bytes</a></li>
+  <li><a href="#øvelser" id="toc-øvelser" class="nav-link" data-scroll-target="#øvelser">Øvelser</a></li>
+  <li><a href="#typiske-fejl" id="toc-typiske-fejl" class="nav-link" data-scroll-target="#typiske-fejl">Typiske fejl</a></li>
+  <li><a href="#videre-i-forløbet" id="toc-videre-i-forløbet" class="nav-link" data-scroll-target="#videre-i-forløbet">Videre i forløbet</a></li>
+  <li><a href="#læs-videre" id="toc-læs-videre" class="nav-link" data-scroll-target="#læs-videre">Læs videre</a>
+  <ul class="collapse">
+  <li><a href="#the-things-network-lorawan-dokumentationen" id="toc-the-things-network-lorawan-dokumentationen" class="nav-link" data-scroll-target="#the-things-network-lorawan-dokumentationen">The Things Network: LoRaWAN-dokumentationen</a></li>
+  </ul></li>
+  <li><a href="#kilder" id="toc-kilder" class="nav-link" data-scroll-target="#kilder">Kilder</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Emner/index.html">Emner</a></li><li class="breadcrumb-item"><a href="../Emner/lorawan.html">Intro til LoRaWAN</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Intro til LoRaWAN</h1>
+<p class="subtitle lead">Langtrækkende radio med lavt strømforbrug, og hvad det koster</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Forfatter</div>
+  <div class="quarto-title-meta-heading">Uddannelse</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Søren Magnusson </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Data, TEC
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Udgivet</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6. december 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Ændret</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">6. december 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- IKKE AFPRØVET: eksemplerne er tjekket mod dokumentationen, men ikke kørt. -->
+<!--
+TJEKLISTE TIL LÆREREN (afprøves, før draft: true fjernes):
+1. Kør airtime.py (python3 airtime.py) og sammenlign tallene med tabellen i afsnittet "Airtime i tal" og med TTN's airtime-calculator (EU868, uplink, 2 bytes).
+2. Kør payload.py og tjek, at den skriver 09 2e og fe 0c.
+2a. TJEK: airtime-formlen i airtime.py er skrevet efter Semtechs SX127x-datablad uden at være hentet fra kilden. Tallene for 2 bytes passer med lærerens materiale (≈ 50 ms / > 1 s), men sammenlign alle SF med airtime-calculatoren.
+2b. TJEK: airtime for 20 bytes (SF7 ≈ 72 ms, SF12 ≈ 1810 ms) i afsnittet "Små binære payloads".
+3. TJEK: maksimal payload pr. data rate i EU868 (51 bytes på SF12) mod RP002/TTN.
+4. TJEK: sammenligningstabellen LoRaWAN / NB-IoT / Wi-Fi / BLE (rækkevidde og strømforbrug er grove tommelfingerregler).
+5. TJEK: TTN's standard RX1-forsinkelse på 5 s gælder også for jeres enheder (se join-accept / enhedens MAC-indstillinger i konsollen).
+6. TJEK: _fagbeskrivelse/fagbeskrivelse.md er stadig skabelonen; målpind 7 og 8 er taget fra noter/17683-IoT og Embeddede Linux systemer.md.
+7. TJEK: linkene til lorawan-gateways.qmd, kerlink-ifemtocell.qmd, keros.qmd, lorawan-noegler.qmd og de to opgaver virker, når siderne findes.
+8. BILLEDE: noden og gatewayen på bordet.
+9. BILLEDE: Live data i TTN-konsollen med en uplink, der er hørt af flere gateways.
+10. BILLEDE: TTN's airtime-calculator med 2 bytes på EU868.
+11. Fjern IKKE AFPRØVET, denne tjekliste og alle TJEK/BILLEDE-kommentarer.
+-->
+<p>Forestil dig et serverrum i kælderen, en mark uden for byen eller en vandmåler i en brønd. Der er ingen Wi-Fi, ingen strømstik, og sensoren skal køre på batteri i flere år. Det er den slags opgaver, LoRaWAN er lavet til: små beskeder, sjældent, over lang afstand og med meget lavt strømforbrug. Til gengæld må du næsten ingenting sende, og det skal du designe dit system efter.</p>
+<section id="formål" class="level2">
+<h2 class="anchored" data-anchor-id="formål">Formål</h2>
+<ul>
+<li>Du kan forklare forskellen på LoRa og LoRaWAN.</li>
+<li>Du kan vurdere, hvornår LoRaWAN er et godt valg, og hvornår Wi-Fi, BLE eller NB-IoT er bedre.</li>
+<li>Du kan tegne og forklare kæden fra node til jeres egen backend: end device, gateway, network server, application server og join server.</li>
+<li>Du kan forklare spreading factor, airtime og duty cycle, og regne ud, hvor ofte en node må sende på The Things Network.</li>
+<li>Du kan forklare, hvorfor en Class A-node først får en downlink efter sin næste uplink.</li>
+<li>Du kan forklare, hvem der kan læse hvad i et LoRaWAN-netværk, og hvorfor payloads skal være små og binære.</li>
+</ul>
+</section>
+<section id="målpinde" class="level2">
+<h2 class="anchored" data-anchor-id="målpinde">Målpinde</h2>
+<p>Siden arbejder med målpind 7 og 8 (se <a href="../laeringsmaal.html">Læringsmål</a>).</p>
+<!-- TJEK: _fagbeskrivelse/fagbeskrivelse.md er endnu ikke udfyldt. Numrene er taget fra lærerens noter: 7 = IoT-system med sensorer, der sender til en skyløsning; 8 = sikkerhed og best practice. -->
+</section>
+<section id="forudsætninger" class="level2">
+<h2 class="anchored" data-anchor-id="forudsætninger">Forudsætninger</h2>
+<ul>
+<li>Du kan programmere i C# eller Python og kender JSON.</li>
+<li>Du ved, hvad bits, bytes og hexadecimale tal er.</li>
+<li>En TTN-konto på <a href="https://eu1.cloud.thethings.network" class="uri">https://eu1.cloud.thethings.network</a> (lektien før forløbet).</li>
+<li>Resten forklares på siden. De id’er og nøgler, som LoRaWAN bruger, er samlet på <a href="../Emner/lorawan-noegler.html">LoRaWAN-nøgler og id’er</a>.</li>
+</ul>
+</section>
+<section id="lora-og-lorawan" class="level2">
+<h2 class="anchored" data-anchor-id="lora-og-lorawan">LoRa og LoRaWAN</h2>
+<p>De to ord bliver tit blandet sammen, men de er to lag:</p>
+<ul>
+<li><strong>LoRa</strong> (<em>Long Range</em>) er selve radioteknikken, altså måden bits bliver lavet om til radiobølger på. LoRa bruger <span lang="en">Chirp Spread Spectrum</span> (CSS): hvert symbol er en tone, der glider op i frekvens (en <em>chirp</em>). Det gør signalet svært at forstyrre, så en modtager kan høre det, selv når det er svagere end støjen. LoRa er udviklet af firmaet Semtech.</li>
+<li><strong>LoRaWAN</strong> er protokollen ovenpå (MAC-laget). Den bestemmer, hvordan beskederne ser ud, hvordan en node melder sig på netværket, hvordan data krypteres, og hvornår noden må sende og lytte. LoRaWAN er en åben standard, som vedligeholdes af LoRa Alliance.</li>
+</ul>
+<p>Sammenlign med Wi-Fi: radiodelen og protokollen er også to ting dér, men du ser dem sjældent hver for sig. Med LoRa kan du godt sende rå LoRa-pakker mellem to boards uden LoRaWAN. Så får du bare ingen netværk, ingen kryptering og ingen gateways.</p>
+</section>
+<section id="lpwan-hvornår-er-lorawan-et-godt-valg" class="level2">
+<h2 class="anchored" data-anchor-id="lpwan-hvornår-er-lorawan-et-godt-valg">LPWAN: hvornår er LoRaWAN et godt valg?</h2>
+<p>LoRaWAN er et <strong>LPWAN</strong> (<span lang="en">Low Power Wide Area Network</span>): et netværk til enheder, der skal nå langt og bruge meget lidt strøm. TTN skriver, at en gateway kan nå over 10 km på landet og op til 3 km i tæt by. Indendørs, gennem beton og ned i kældre, er det meget mindre. Til gengæld er datahastigheden lav: fra nogle få hundrede bit/s til omkring 5,5 kbit/s.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>LoRaWAN</th>
+<th>NB-IoT</th>
+<th>Wi-Fi</th>
+<th>BLE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rækkevidde</td>
+<td>km</td>
+<td>km (mobilnettet)</td>
+<td>10-50 m</td>
+<td>10-30 m</td>
+</tr>
+<tr class="even">
+<td>Strømforbrug</td>
+<td>meget lavt</td>
+<td>lavt</td>
+<td>højt</td>
+<td>meget lavt</td>
+</tr>
+<tr class="odd">
+<td>Datamængde</td>
+<td>få bytes, sjældent</td>
+<td>lidt mere</td>
+<td>meget</td>
+<td>moderat</td>
+</tr>
+<tr class="even">
+<td>Frekvens</td>
+<td>gratis bånd (868 MHz)</td>
+<td>teleselskabets bånd</td>
+<td>gratis (2,4/5 GHz)</td>
+<td>gratis (2,4 GHz)</td>
+</tr>
+<tr class="odd">
+<td>Pris pr. enhed i drift</td>
+<td>gratis på TTN</td>
+<td>abonnement/SIM</td>
+<td>gratis</td>
+<td>gratis</td>
+</tr>
+<tr class="even">
+<td>Egen infrastruktur</td>
+<td>gateway (eller andres)</td>
+<td>nej, mobilmaster</td>
+<td>router</td>
+<td>telefon eller hub</td>
+</tr>
+</tbody>
+</table>
+<!-- TJEK: tallene i tabellen er grove tommelfingerregler, ikke fra en officiel kilde. Ret dem, hvis I bruger andre tal i undervisningen. -->
+<p><strong>Godt valg:</strong> temperatur i et serverrum, fugt i en mark, fyldniveau i skraldespande, vandlækage, en dør der er åben eller lukket. Fælles for dem: få bytes, få gange i timen, og det gør ikke noget, hvis en enkelt måling går tabt.</p>
+<p><strong>Dårligt valg:</strong></p>
+<ul>
+<li>Billeder, lyd, video eller firmwareopdateringer: alt for meget data.</li>
+<li>Noget, der skal reagere med det samme, fx at låse en dør op fra en app. En downlink kan tage minutter (se <a href="#enhedsklasser-a-b-og-c">Class A</a>).</li>
+<li>Betalinger og andet, hvor hver besked <em>skal</em> frem. LoRaWAN giver ingen garanti for levering.</li>
+<li>En enhed, der alligevel står ved siden af en router og har strøm: så er Wi-Fi nemmere.</li>
+</ul>
+</section>
+<section id="arkitekturen" class="level2">
+<h2 class="anchored" data-anchor-id="arkitekturen">Arkitekturen</h2>
+<p>LoRaWAN er bygget som en “stjerne af stjerner”: mange noder sender til mange gateways, og alle gateways sender videre til én central server. Sådan ser jeres opstilling ud:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  N["End device&lt;br&gt;The Things Uno + DS1820"] -. "LoRa, EU868" .-&gt; G1["Gateway&lt;br&gt;Kerlink iFemtoCell"]
+  N -. "LoRa, EU868" .-&gt; G2["Anden gateway&lt;br&gt;(fx nabogruppens)"]
+  G1 -- "internet" --&gt; NS
+  G2 -- "internet" --&gt; NS
+  subgraph TTN["The Things Network, cluster eu1"]
+    JS["Join Server&lt;br&gt;join og nøgler"] --- NS["Network Server&lt;br&gt;fjerner dubletter"]
+    NS --&gt; AS["Application Server&lt;br&gt;dekrypterer, payload formatter"]
+  end
+  AS -- "MQTT over TLS" --&gt; B["Jeres backend&lt;br&gt;C# eller Python"]
+  B --&gt; DB[("Database")]
+  B -. "downlink (alarm)" .-&gt; AS
+</pre>
+</div>
+<p></p><figcaption> Kæden fra node til backend. Begge gateways hører den samme uplink; network serveren beholder kun én kopi.</figcaption> </figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>End device</strong> (node): sensoren eller aktuatoren. Hos jer er det The Things Uno, et Arduino Leonardo-board med et Microchip RN2483 LoRaWAN-modul og en DS1820-temperatursensor. Noden kører typisk på batteri og sover det meste af tiden.</p>
+<p><strong>Gateway</strong>: en radio-modtager med internetforbindelse. Den lytter på flere kanaler på én gang og sender alt, hvad den hører, videre til network serveren. Den forstår ikke indholdet og kan ikke læse payloaden. Hos jer er det en Kerlink Wirnet iFemtoCell (se <a href="../Emner/kerlink-ifemtocell.html">Kerlink iFemtoCell</a> og <a href="../Emner/lorawan-gateways.html">LoRaWAN-gateways</a>).</p>
+<p>En node er <strong>ikke</strong> forbundet til en bestemt gateway, som en telefon er forbundet til en Wi-Fi-router. Den sender bare ud i luften, og alle gateways inden for rækkevidde, der er tilsluttet TTN, sender beskeden videre, også selvom gatewayen tilhører en anden. Derfor kan jeres node komme på TTN via underviserens gateway, uden at I har adgang til den.</p>
+<p><strong>Network Server</strong>: hjernen i netværket. Den tjekker, at beskeden er ægte og ikke set før, <strong>fjerner dubletter</strong>, når flere gateways har hørt den samme besked, og vælger hvilken gateway der skal sende en eventuel downlink. I TTN’s MQTT-besked kan I se, hvor mange gateways der hørte beskeden: <code>rx_metadata</code> har én post pr. gateway, men beskeden kommer kun én gang.</p>
+<p><strong>Application Server</strong>: dekrypterer payloaden, kører jeres <strong>payload formatter</strong> (et lille JavaScript, der laver bytes om til fx <code>{"temperature": 23.5}</code>) og sender resultatet videre til jeres egen backend, fx via MQTT. Downlinks fra backenden går den anden vej.</p>
+<p><strong>Join Server</strong>: kender nodens hemmelige rodnøgle (AppKey) og står for selve indmeldingen (<em>join</em>), hvor der laves nye sessionsnøgler.</p>
+<p>I TTN kører network server, application server og join server alle hos TTN. Den del, I selv skriver, starter ved MQTT.</p>
+<div class="billede-mangler">
+<p>Noden (The Things Uno med DS1820 på breadboard) og Kerlink-gatewayen på bordet, så eleverne kan se begge ender af radioforbindelsen. Se lignende billeder: <a href="https://www.thethingsnetwork.org/docs/devices/uno/">The Things Uno</a>.</p>
+</div>
+</section>
+<section id="radio-eu868-spreading-factor-og-airtime" class="level2">
+<h2 class="anchored" data-anchor-id="radio-eu868-spreading-factor-og-airtime">Radio: EU868, spreading factor og airtime</h2>
+<section id="eu868" class="level3">
+<h3 class="anchored" data-anchor-id="eu868">EU868</h3>
+<p>I Europa sender LoRaWAN i det licensfri bånd 863-870 MHz, kaldet <strong>EU868</strong>. Licensfrit betyder, at alle må bruge det uden tilladelse, men med regler for, hvor meget man må sende. TTN’s frekvensplan for Europa har otte LoRa-kanaler mellem 867,1 og 868,5 MHz til uplinks. Downlinks i det andet modtagevindue (RX2) sendes på 869,525 MHz med SF9. Det er det, “SF9 for RX2” i navnet på frekvensplanen <em>Europe 863-870 MHz (SF9 for RX2 - recommended)</em> betyder. Standarden siger SF12 her, så noden skal kende TTN’s valg. Det får den, når den joiner.</p>
+</section>
+<section id="spreading-factor" class="level3">
+<h3 class="anchored" data-anchor-id="spreading-factor">Spreading factor</h3>
+<p><strong>Spreading factor</strong> (SF) bestemmer, hvor lang hver chirp er. LoRaWAN bruger SF7 til SF12 (på 125 kHz båndbredde):</p>
+<ul>
+<li>Ét trin højere SF halverer datahastigheden, så den samme besked tager cirka dobbelt så lang tid at sende.</li>
+<li>Til gengæld kan en modtager høre et svagere signal: SF12 når længere end SF7.</li>
+</ul>
+<p>Kort sagt: <strong>høj SF = lang rækkevidde, men lang airtime og mere strøm</strong>. Tæt på en gateway, som i klasselokalet, bruger noden SF7. Med <span lang="en">Adaptive Data Rate</span> (ADR) kan network serveren bede noden skrue ned for SF’en, når signalet er godt nok.</p>
+</section>
+<section id="airtime" class="level3">
+<h3 class="anchored" data-anchor-id="airtime">Airtime</h3>
+<p><strong>Airtime</strong> (<span lang="en">time on air</span>) er den tid, radioen sender. Det er airtime, der bruger strøm og optager kanalen for alle andre. Airtime afhænger af SF, båndbredde og antallet af bytes. LoRaWAN lægger 13 bytes oveni jeres egen payload (header, tæller, port og en kontrolsum, MIC), så selv en besked på 2 bytes fylder 15 bytes i luften.</p>
+<p>Airtime for 2 bytes payload, EU868, 125 kHz:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>SF</th>
+<th>Airtime</th>
+<th>Beskeder pr. døgn inden for 30 s (fair use)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SF7</td>
+<td>ca. 46 ms</td>
+<td>ca. 650</td>
+</tr>
+<tr class="even">
+<td>SF8</td>
+<td>ca. 93 ms</td>
+<td>ca. 320</td>
+</tr>
+<tr class="odd">
+<td>SF9</td>
+<td>ca. 165 ms</td>
+<td>ca. 180</td>
+</tr>
+<tr class="even">
+<td>SF10</td>
+<td>ca. 330 ms</td>
+<td>ca. 90</td>
+</tr>
+<tr class="odd">
+<td>SF11</td>
+<td>ca. 660 ms</td>
+<td>ca. 45</td>
+</tr>
+<tr class="even">
+<td>SF12</td>
+<td>ca. 1155 ms</td>
+<td>ca. 25</td>
+</tr>
+</tbody>
+</table>
+<p>Tallene er regnet med Python-scriptet i <a href="#eksempel-beregn-airtime">Eksempel: beregn airtime</a>. Du kan også slå dem op i TTN’s <a href="https://www.thethingsnetwork.org/airtime-calculator">airtime-calculator</a>: vælg EU868, <em>Uplink</em> og skriv antallet af bytes.</p>
+<p>Jo højere SF, jo færre bytes må en besked også fylde. På SF12 er grænsen 51 bytes. <!-- TJEK: max payload 51 bytes for DR0-DR2 i EU868, jf. LoRaWAN Regional Parameters (RP001/RP002). TTN's airtime-calculator viser "remaining bytes". --></p>
+<div class="billede-mangler">
+<p>Skærmbillede af TTN’s airtime-calculator med EU868, Uplink og 2 bytes payload, hvor tabellen over alle data rates kan ses. Se: <a href="https://www.thethingsnetwork.org/airtime-calculator">LoRaWAN airtime calculator</a>.</p>
+</div>
+</section>
+<section id="duty-cycle" class="level3">
+<h3 class="anchored" data-anchor-id="duty-cycle">Duty cycle</h3>
+<p>Reglerne for EU868 begrænser, hvor stor en del af tiden en sender må være tændt: det er <strong>duty cycle</strong>. På de kanaler, LoRaWAN bruger til uplinks, er grænsen <strong>1 %</strong>. Har noden sendt i 46 ms, skal den vente mindst 99 × 46 ms ≈ 4,6 s, før den sender igen i samme delbånd. På SF12 er ventetiden næsten 2 minutter. Det er lov, ikke en anbefaling, og det gælder både noder og gateways. RN2483-modulet og TTN-biblioteket holder selv styr på det: sender du for tit, bliver beskeden afvist eller udsat.</p>
+</section>
+<section id="ttns-fair-use-policy" class="level3">
+<h3 class="anchored" data-anchor-id="ttns-fair-use-policy">TTN’s fair use policy</h3>
+<p>TTN er gratis, og alle deler de samme gateways. Derfor har TTN en <strong>fair use policy</strong>, som er langt strengere end duty cycle:</p>
+<ul>
+<li>højst <strong>30 sekunders uplink-airtime</strong> pr. node pr. døgn (i gennemsnit)</li>
+<li>højst <strong>10 downlinks</strong> pr. node pr. døgn. Bekræftelser (ACK) på <span lang="en">confirmed uplinks</span> tæller med.</li>
+</ul>
+<p>På SF7 svarer 1 % duty cycle til 864 s airtime pr. døgn, men fair use giver kun 30 s. Det er fair use, der bestemmer, hvor ofte jeres node må sende.</p>
+</section>
+<section id="regneeksempel" class="level3">
+<h3 class="anchored" data-anchor-id="regneeksempel">Regneeksempel</h3>
+<p>En besked på 2 bytes på SF7 tager ca. 46 ms. Rund op til 50 ms, så har du lidt luft:</p>
+<ul>
+<li>30 s / 0,05 s = <strong>600 beskeder pr. døgn</strong></li>
+<li>24 × 60 × 60 s / 600 = 144 s, altså <strong>én besked hver 2½ minut</strong></li>
+</ul>
+<p>Står noden langt fra gatewayen og skal bruge SF12, tager samme besked over 1 sekund. Så rækker budgettet kun til omkring 25 beskeder i døgnet, dvs. én pr. time. Derfor er det vigtigt at sende få bytes og placere gatewayen fornuftigt.</p>
+</section>
+</section>
+<section id="aktivering-otaa-og-abp" class="level2">
+<h2 class="anchored" data-anchor-id="aktivering-otaa-og-abp">Aktivering: OTAA og ABP</h2>
+<p>Før en node kan sende, skal den have en adresse på netværket (DevAddr) og to sessionsnøgler. Det kan ske på to måder:</p>
+<ul>
+<li><strong>OTAA</strong> (<span lang="en">Over-The-Air Activation</span>): noden kender sit DevEUI, et JoinEUI og en hemmelig AppKey. Den sender en <em>join-request</em>, og netværket svarer med en <em>join-accept</em>. Begge sider regner så de samme nye sessionsnøgler ud, uden at nøglerne bliver sendt i luften. Hver ny join giver nye nøgler og nye tællere. TTN anbefaler OTAA, og det er det, I bruger.</li>
+<li><strong>ABP</strong> (<span lang="en">Activation By Personalization</span>): adresse og sessionsnøgler skrives fast ind i noden. Ingen join. Det lyder nemt, men nøglerne kan ikke skiftes, og noden skal huske sin beskedtæller, også når strømmen går. Starter tælleren forfra, afviser netværket beskederne som gentagelser.</li>
+</ul>
+<p>Hvad hvert id og hver nøgle er, og hvor I finder dem, står på <a href="../Emner/lorawan-noegler.html">LoRaWAN-nøgler og id’er</a>.</p>
+</section>
+<section id="enhedsklasser-a-b-og-c" class="level2">
+<h2 class="anchored" data-anchor-id="enhedsklasser-a-b-og-c">Enhedsklasser A, B og C</h2>
+<p>LoRaWAN har tre klasser for, hvornår noden lytter efter downlinks:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Klasse</th>
+<th>Hvornår lytter noden?</th>
+<th>Strøm</th>
+<th>Forsinkelse på downlink</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>kun i to korte vinduer lige efter sin egen uplink</td>
+<td>lavest</td>
+<td>høj: først efter næste uplink</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>som A, plus faste tidspunkter (<em>ping slots</em>) styret af beacons fra gatewayene</td>
+<td>mellem</td>
+<td>lav</td>
+</tr>
+<tr class="odd">
+<td><strong>C</strong></td>
+<td>næsten hele tiden, undtagen når den selv sender</td>
+<td>højest (typisk strømforsyning)</td>
+<td>lavest</td>
+</tr>
+</tbody>
+</table>
+<p>Alle noder kan Class A, og det er den, I bruger. Det vigtige at forstå:</p>
+<ol type="1">
+<li>Noden sender en uplink.</li>
+<li>Efter en fast forsinkelse åbner den et kort modtagevindue (RX1) og lidt senere et til (RX2). I TTN er forsinkelsen til RX1 normalt 5 sekunder. <!-- TJEK: The Things Stack sætter Rx1Delay til 5 s som standard (MAC settings-dokumentationen). Tjek værdien for jeres enheder i konsollen. --></li>
+<li>Hører den ingenting, sover den til næste uplink.</li>
+</ol>
+<p>Når jeres backend sender en downlink, kan TTN altså ikke bare sende den. Den lægges i kø og sendes først i vinduet efter nodens <strong>næste</strong> uplink. Sender noden hvert minut, kan der gå op til et minut, før alarm-LED’en tænder. Sender den hver time, kan der gå en time. Det er prisen for, at noden kan sove og køre på batteri.</p>
+</section>
+<section id="sikkerhed" class="level2">
+<h2 class="anchored" data-anchor-id="sikkerhed">Sikkerhed</h2>
+<p>LoRaWAN krypterer og signerer alle beskeder med AES-128. Der er to sessionsnøgler (i LoRaWAN 1.0.x, som jeres noder bruger):</p>
+<ul>
+<li><strong>NwkSKey</strong> (Network Session Key) deles mellem noden og network serveren. Den bruges til MIC’en, en kryptografisk kontrolsum, der viser, at beskeden kommer fra den rigtige node og ikke er ændret undervejs.</li>
+<li><strong>AppSKey</strong> (Application Session Key) deles mellem noden og application serveren. Den krypterer selve payloaden.</li>
+</ul>
+<p>Det betyder:</p>
+<ul>
+<li><strong>Gatewayen kan ikke læse payloaden.</strong> Den videresender bare krypterede bytes. Derfor er det ufarligt, at en fremmed gateway sender jeres beskeder videre, og at jeres gateway sender andres.</li>
+<li><strong>Network serveren kan heller ikke læse payloaden</strong>, kun tjekke at den er ægte.</li>
+<li>Payloaden er krypteret <strong>end-to-end</strong> mellem noden og application serveren. Men læg mærke til, at på TTN kører application serveren hos TTN. TTN dekrypterer altså jeres data for at køre payload formatteren. Har du brug for, at ingen andre end dig kan læse data, skal du selv kryptere payloaden eller drive din egen application server.</li>
+<li>Vejen fra TTN til jeres backend beskyttes af TLS (MQTT på port 8883) og en API-nøgle.</li>
+</ul>
+<p>Hemmelighederne er AppKey (i firmwaren) og API-nøglen (i backenden). De skal aldrig i koden eller i Git: læg dem i en fil, der står i <code>.gitignore</code>, eller i en miljøvariabel.</p>
+</section>
+<section id="små-binære-payloads" class="level2">
+<h2 class="anchored" data-anchor-id="små-binære-payloads">Små binære payloads</h2>
+<p>Med 30 sekunders airtime om dagen tæller hver byte. Sammenlign:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Indhold</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>JSON</td>
+<td><code>{"temperature":23.5}</code></td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Tekst</td>
+<td><code>23.50</code></td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>int16, °C × 100</td>
+<td><code>09 2E</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Med JSON bliver beskeden 33 bytes i luften (20 + 13), med int16 kun 15. På SF7 er det forskellen på ca. 72 ms og 46 ms, og på SF12 på ca. 1,8 s og 1,2 s. <!-- TJEK: tallene for 20 bytes er regnet i hånden med formlen i airtime.py (SF7 ≈ 72 ms, SF12 ≈ 1810 ms). Kontrollér i airtime-calculatoren. --></p>
+<p>Derfor sender noden tal som bytes, og application serveren laver dem om til JSON med payload formatteren. Så betaler kun internettet for de lange feltnavne, ikke radioen. To ting skal begge ender være enige om:</p>
+<ul>
+<li><strong>Byterækkefølge</strong> (<span lang="en">endianness</span>): sendes den mest betydende byte først (big-endian) eller sidst?</li>
+<li><strong>Fortegn</strong>: kan tallet være negativt? Et <code>int16</code> kan være fra -32768 til 32767.</li>
+</ul>
+<p>Fast komma er et godt trick: gang med 100 og send et heltal, i stedet for at sende et kommatal.</p>
+</section>
+<section id="eksempel-beregn-airtime" class="level2">
+<h2 class="anchored" data-anchor-id="eksempel-beregn-airtime">Eksempel: beregn airtime</h2>
+<p>Scriptet regner airtime for en LoRaWAN-uplink ud fra formlen i Semtechs datablad for LoRa-radioer og viser <!-- TJEK: formlen er ikke hentet fra Semtechs datablad, men skrevet efter hukommelsen og regnet efter i hånden. Sammenlign output med TTN's airtime-calculator. -->, hvor mange beskeder der er plads til i TTN’s fair use. Opret <code>airtime.py</code> i en tom mappe:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>airtime.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="airtime.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Airtime for en LoRaWAN-uplink i EU868 og antal beskeder inden for TTN's fair use."""</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>PAYLOAD_BYTES <span class="op">=</span> <span class="dv">2</span>            <span class="co"># jeres egen payload (temperatur som int16)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>LORAWAN_OVERHEAD <span class="op">=</span> <span class="dv">13</span>        <span class="co"># MHDR 1 + FHDR 7 + FPort 1 + MIC 4</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>BANDWIDTH_HZ <span class="op">=</span> <span class="dv">125_000</span>       <span class="co"># EU868 bruger 125 kHz på SF7-SF12</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>CODING_RATE <span class="op">=</span> <span class="dv">1</span>              <span class="co"># 1 betyder 4/5, som LoRaWAN bruger</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>PREAMBLE_SYMBOLS <span class="op">=</span> <span class="dv">8</span>         <span class="co"># LoRaWAN's præambel</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>FAIR_USE_SECONDS <span class="op">=</span> <span class="dv">30</span>        <span class="co"># TTN: uplink-airtime pr. node pr. døgn</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> airtime_ms(payload_bytes, sf):</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Tid i luften i millisekunder for en uplink (eksplicit header og CRC slået til)."""</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    symbol_ms <span class="op">=</span> (<span class="dv">2</span> <span class="op">**</span> sf) <span class="op">/</span> BANDWIDTH_HZ <span class="op">*</span> <span class="dv">1000</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Ved lange symboler (SF11 og SF12 på 125 kHz) skal radioen bruge</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "low data rate optimize", som pakker færre bits i hvert symbol</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    low_dr <span class="op">=</span> <span class="dv">1</span> <span class="cf">if</span> symbol_ms <span class="op">&gt;</span> <span class="dv">16</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    phy_bytes <span class="op">=</span> payload_bytes <span class="op">+</span> LORAWAN_OVERHEAD</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    bits <span class="op">=</span> <span class="dv">8</span> <span class="op">*</span> phy_bytes <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> sf <span class="op">+</span> <span class="dv">28</span> <span class="op">+</span> <span class="dv">16</span>      <span class="co"># +16 for CRC, header er med</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    payload_symbols <span class="op">=</span> <span class="dv">8</span> <span class="op">+</span> <span class="bu">max</span>(math.ceil(bits <span class="op">/</span> (<span class="dv">4</span> <span class="op">*</span> (sf <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> low_dr))) <span class="op">*</span> (CODING_RATE <span class="op">+</span> <span class="dv">4</span>), <span class="dv">0</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (PREAMBLE_SYMBOLS <span class="op">+</span> <span class="fl">4.25</span> <span class="op">+</span> payload_symbols) <span class="op">*</span> symbol_ms</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Payload: </span><span class="sc">{</span>PAYLOAD_BYTES<span class="sc">}</span><span class="ss"> bytes (+</span><span class="sc">{</span>LORAWAN_OVERHEAD<span class="sc">}</span><span class="ss"> bytes LoRaWAN)"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> sf <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">7</span>, <span class="dv">13</span>):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        ms <span class="op">=</span> airtime_ms(PAYLOAD_BYTES, sf)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        per_day <span class="op">=</span> <span class="bu">int</span>(FAIR_USE_SECONDS <span class="op">*</span> <span class="dv">1000</span> <span class="op">//</span> ms)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        interval_s <span class="op">=</span> <span class="dv">24</span> <span class="op">*</span> <span class="dv">60</span> <span class="op">*</span> <span class="dv">60</span> <span class="op">/</span> per_day</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"SF</span><span class="sc">{</span>sf<span class="sc">:&lt;2}</span><span class="ss">  </span><span class="sc">{</span>ms<span class="sc">:7.1f}</span><span class="ss"> ms  </span><span class="sc">{</span>per_day<span class="sc">:4d}</span><span class="ss"> beskeder/døgn  "</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"højst hver </span><span class="sc">{</span>interval_s<span class="sc">:6.0f}</span><span class="ss"> s"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Kør det med <code>python3 airtime.py</code>. Du skal se cirka 46 ms og 647 beskeder på SF7 og cirka 1155 ms og 25 beskeder på SF12. Ret <code>PAYLOAD_BYTES</code> og se, hvad der sker.</p>
+</section>
+<section id="eksempel-temperatur-som-to-bytes" class="level2">
+<h2 class="anchored" data-anchor-id="eksempel-temperatur-som-to-bytes">Eksempel: temperatur som to bytes</h2>
+<p>Sådan pakker du en temperatur som et big-endian <code>int16</code>, ganget med 100. Det er samme format, som firmwaren i opgaven sender. Opret <code>payload.py</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>payload.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="payload.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Pak og pak en temperatur ud som int16 big-endian (°C × 100)."""</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> struct</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>FORMAT <span class="op">=</span> <span class="st">"&gt;h"</span>   <span class="co"># &gt; = big-endian, h = int16 med fortegn</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pack_temperature(celsius):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fast komma: 23.50 °C bliver til heltallet 2350</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> struct.pack(FORMAT, <span class="bu">round</span>(celsius <span class="op">*</span> <span class="dv">100</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unpack_temperature(data):</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    (raw,) <span class="op">=</span> struct.unpack(FORMAT, data)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> raw <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> temp <span class="kw">in</span> (<span class="fl">23.5</span>, <span class="op">-</span><span class="fl">5.0</span>):</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> pack_temperature(temp)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>temp<span class="sc">:6.2f}</span><span class="ss"> °C -&gt; </span><span class="sc">{</span>data<span class="sc">.</span><span class="bu">hex</span>(<span class="st">' '</span>)<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>unpack_temperature(data)<span class="sc">}</span><span class="ss"> °C"</span>)</span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>python3 payload.py</code> skal skrive <code>09 2e</code> for 23,50 °C og <code>fe 0c</code> for -5,00 °C. I opgaven skriver I det samme i JavaScript i TTN’s payload formatter. Her har Python klaret fortegnet for jer; i JavaScript skal I selv.</p>
+</section>
+<section id="øvelser" class="level2">
+<h2 class="anchored" data-anchor-id="øvelser">Øvelser</h2>
+<ol type="1">
+<li><strong>LoRa eller LoRaWAN?</strong> Forklar med dine egne ord forskellen på LoRa og LoRaWAN. Hvilken af dem bestemmer, at payloaden er krypteret?</li>
+<li><strong>Rollerne.</strong> Hvad er forskellen på en gateway, en network server og en application server? Hvem af dem kan læse temperaturen i klartekst?</li>
+<li><strong>Mange gateways.</strong> Tre gateways i lokalet hører jeres node. Hvor mange gange får jeres backend beskeden? Hvor i MQTT-beskeden kan I se, at tre gateways hørte den?</li>
+<li><strong>Teknologivalg.</strong> Vælg den bedste teknologi (LoRaWAN, NB-IoT, Wi-Fi eller BLE) og begrund kort: (a) fugtmåler i en kornsilo 2 km fra gården, (b) overvågningskamera i et lager, (c) pulsmåler, der sender til en telefon, (d) GPS-tracker på en lastbil, der kører gennem hele Europa.</li>
+<li><strong>Airtime.</strong> Åbn TTN’s <a href="https://www.thethingsnetwork.org/airtime-calculator">airtime-calculator</a>. Vælg EU868 og <em>Uplink</em>. Find airtime for 2 bytes og for 20 bytes (JSON-versionen) på SF7 og på SF12. Hvor mange gange længere tager SF12 end SF7?</li>
+<li><strong>Sendeinterval.</strong> Noden sender 2 bytes på SF7. Hvor ofte må den sende, (a) hvis den kører hele døgnet, og (b) hvis den kun kører de 6 timer, undervisningen varer? Er et interval på 60 s i orden på selve dagen? Aflever udregningen.</li>
+<li><strong>SF12.</strong> Samme node flyttes ned i kælderen og skal bruge SF12. Hvor ofte må den nu sende? Hvor lang er pausen, som 1 % duty cycle kræver efter hver besked?</li>
+<li><strong>Class A.</strong> Jeres backend sender en alarm-downlink kl. 10:00:30. Noden sender hvert minut, sidst kl. 10:00:00. Hvornår tænder LED’en tidligst? Hvad ville ændre sig med Class C, og hvorfor bruger I ikke den?</li>
+<li><strong>Downlink-budget.</strong> Hvorfor må backenden ikke sende en alarm-downlink efter <em>hver</em> måling over grænsen? Hvordan undgår I det?</li>
+<li><em>Ekstra:</em> Kør <code>airtime.py</code> og ret den, så den også udskriver, hvor længe noden skal vente for at overholde 1 % duty cycle. Sammenlign med kolonnen <em>Duty cycle</em> i airtime-calculatoren.</li>
+</ol>
+</section>
+<section id="typiske-fejl" class="level2">
+<h2 class="anchored" data-anchor-id="typiske-fejl">Typiske fejl</h2>
+<ul>
+<li><strong>“Vi skal forbinde noden til vores gateway.”</strong> En LoRaWAN-node parres ikke med en gateway. Alle TTN-gateways inden for rækkevidde sender beskeden videre. Kommer der ingen data, så tjek først, at en gateway i nærheden står som <em>Connected</em> i TTN.</li>
+<li><strong>JSON eller tekst i payloaden.</strong> Det sluger airtime. Send bytes, og lav JSON i payload formatteren.</li>
+<li><strong>Sende for tit.</strong> “Hvert 5. sekund” bryder både duty cycle og fair use. Regn intervallet ud, før I skriver koden.</li>
+<li><strong>At vente på en downlink, der aldrig kommer.</strong> En Class A-node får først downlinken efter næste uplink. Vent et helt måleinterval.</li>
+<li><strong>En downlink ved hver måling.</strong> Der er kun 10 om dagen. Send kun, når tilstanden ændrer sig.</li>
+<li><strong>Forkert byterækkefølge eller glemt fortegn.</strong> Bytes i forkert rækkefølge gør 23,5 °C til 117,85 °C, og et glemt fortegn gør -5 °C til 650,36 °C. Test med både positive og negative tal.</li>
+<li><strong>Forkert frekvensplan.</strong> Enheden skal oprettes med <em>Europe 863-870 MHz (SF9 for RX2 - recommended)</em>, ellers fejler join og downlinks.</li>
+<li><strong>Nøgler i Git.</strong> AppKey og API-nøgler hører hjemme i <code>secrets.h</code>, <code>.env</code> eller miljøvariabler, aldrig i koden.</li>
+</ul>
+</section>
+<section id="videre-i-forløbet" class="level2">
+<h2 class="anchored" data-anchor-id="videre-i-forløbet">Videre i forløbet</h2>
+<ul>
+<li>Gatewayen og hvordan den taler med TTN: <a href="../Emner/lorawan-gateways.html">LoRaWAN-gateways</a>, <a href="../Emner/kerlink-ifemtocell.html">Kerlink iFemtoCell</a> og <a href="../Emner/keros.html">KerOS</a>.</li>
+<li>Alle id’er og nøgler: <a href="../Emner/lorawan-noegler.html">LoRaWAN-nøgler og id’er</a>.</li>
+<li>Første opgave, en node på TTN: <a href="../Opgaver/LoRaWAN_00_node.html">LoRaWAN 00: node</a>.</li>
+<li>Hele kæden med backend og alarm: <a href="../Opgaver/Serverrumsovervaagning.html">Serverrumsovervågning</a>.</li>
+</ul>
+</section>
+<section id="læs-videre" class="level2">
+<h2 class="anchored" data-anchor-id="læs-videre">Læs videre</h2>
+<section id="the-things-network-lorawan-dokumentationen" class="level3">
+<h3 class="anchored" data-anchor-id="the-things-network-lorawan-dokumentationen">The Things Network: LoRaWAN-dokumentationen</h3>
+<p>TTN’s egen gennemgang af LoRaWAN, kapitel for kapitel: <a href="https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/">What are LoRa and LoRaWAN?</a>, <a href="https://www.thethingsnetwork.org/docs/lorawan/architecture/">arkitektur</a>, <a href="https://www.thethingsnetwork.org/docs/lorawan/spreading-factors/">spreading factors</a>, <a href="https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/">duty cycle</a>, <a href="https://www.thethingsnetwork.org/docs/lorawan/classes/">enhedsklasser</a> og <a href="https://www.thethingsnetwork.org/docs/lorawan/security/">sikkerhed</a>. Teksten er på engelsk og går mere i dybden end denne side, med små quizzer til sidst. Vær opmærksom på, at sikkerhedskapitlet kun beskriver LoRaWAN 1.0 og stadig bruger ordet <em>Handler</em> fra TTN’s gamle version (V2) om det, der i dag hedder application server. Siden om duty cycle bruger også det gamle navn <em>The Things Stack Sandbox</em> om fair use policy.</p>
+</section>
+</section>
+<section id="kilder" class="level2">
+<h2 class="anchored" data-anchor-id="kilder">Kilder</h2>
+<ul>
+<li>LoRa Alliance: <a href="https://lora-alliance.org/about-lorawan/">About LoRaWAN</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/">What are LoRa and LoRaWAN?</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/architecture/">LoRaWAN Architecture</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/spreading-factors/">Spreading Factors</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/">Duty Cycle</a> (duty cycle i EU868 og fair use policy)</li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/frequency-plans/">Frequency Plans</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/classes/">Device Classes</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/security/">Security</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/">End Device Activation</a></li>
+<li>The Things Network: <a href="https://www.thethingsnetwork.org/airtime-calculator">LoRaWAN airtime calculator</a></li>
+<li>The Things Network forum: <a href="https://www.thethingsnetwork.org/forum/t/fair-use-policy-explained/1300">Fair Use Policy explained</a> (ACK tæller med i de 10 downlinks)</li>
+<li>The Things Industries: <a href="https://www.thethingsindustries.com/docs/hardware/devices/concepts/abp-vs-otaa/">ABP vs OTAA</a></li>
+<li>The Things Industries: <a href="https://www.thethingsindustries.com/docs/hardware/devices/configuring-devices/mac-settings/">MAC Settings</a> (Rx1Delay på 5 s)</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopieret!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopieret!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

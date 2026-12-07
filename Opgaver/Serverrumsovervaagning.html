@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="da" xml:lang="da"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.20">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Søren Magnusson">
+
+<title>Projekt: Serverrumsovervågning med LoRaWAN – FAG 17683 IoT og Embeddede Linux systemer</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1958bf8fe25c7117446dee592769f80d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Matchende dokumenter",
+    "search-copy-link-title": "Kopier link for at søge",
+    "search-hide-matches-text": "Skjul yderligere resultater",
+    "search-more-match-text": "andet resultat i dette dokument",
+    "search-more-matches-text": "andre resultater i dette dokument",
+    "search-clear-button-title": "Ryd",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Fortryd",
+    "search-submit-button-title": "Indsend",
+    "search-label": "Søg"
+  }
+}</script>
+<meta name="quarto:status" content="draft">
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Udkast</div>
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">FAG 17683 IoT og Embeddede Linux systemer</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Søg"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Skift navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../laeringsmaal.html" aria-current="page"> 
+<span class="menu-text">Læringsmål</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Om sitet</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Opgaver/index.html">Opgaver</a></li><li class="breadcrumb-item"><a href="../Opgaver/Serverrumsovervaagning.html">Projekt: Serverrumsovervågning med LoRaWAN</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Skift sidebjælke" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Om sitet</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Grundlag/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grundlag</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Referencer/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laeringsmaal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Læringsmål</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Emner/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emner</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/kerlink-ifemtocell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kerlink iFemtoCell</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/keros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KerOS 5 og KerOS 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intro til LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-gateways.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-gateways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Emner/lorawan-noegler.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-nøgler og id’er</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Opgaver/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Opgaver</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Eksempelopgave_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Projektopgave, eksempel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_00_node.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN-opgave 00: Jeres node på TTN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_0_KerOS6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 0: KerOS 6 og SSH-nøgle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_1_UDP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 1: Kerlink på TTN med UDP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_gateway_2_BasicStation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gateway-opgave 2: Basic Station med API-nøgler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoRaWAN: Lektie, opret en TTN-konto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Projekt: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Opgaver/Serverrumsovervaagning_checkliste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste: Serverrumsovervågning med LoRaWAN</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../Slides/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Skift sektion">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Slides/eksempel_slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eksempel (slides)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">På denne side</h2>
+   
+  <ul>
+  <li><a href="#formål" id="toc-formål" class="nav-link active" data-scroll-target="#formål">Formål</a></li>
+  <li><a href="#det-skal-i-bruge" id="toc-det-skal-i-bruge" class="nav-link" data-scroll-target="#det-skal-i-bruge">Det skal I bruge</a></li>
+  <li><a href="#trin-1-lorawan-begreber-og-airtime-lektion-1" id="toc-trin-1-lorawan-begreber-og-airtime-lektion-1" class="nav-link" data-scroll-target="#trin-1-lorawan-begreber-og-airtime-lektion-1">Trin 1: LoRaWAN-begreber og airtime (lektion 1)</a></li>
+  <li><a href="#trin-2-sensor-og-join-lektion-2" id="toc-trin-2-sensor-og-join-lektion-2" class="nav-link" data-scroll-target="#trin-2-sensor-og-join-lektion-2">Trin 2: Sensor og join (lektion 2)</a>
+  <ul class="collapse">
+  <li><a href="#a.-tilslut-sensoren" id="toc-a.-tilslut-sensoren" class="nav-link" data-scroll-target="#a.-tilslut-sensoren">2a. Tilslut sensoren</a></li>
+  <li><a href="#b.-åbn-startkoden-i-platformio" id="toc-b.-åbn-startkoden-i-platformio" class="nav-link" data-scroll-target="#b.-åbn-startkoden-i-platformio">2b. Åbn startkoden i PlatformIO</a></li>
+  <li><a href="#c.-opret-jeres-enhed-i-ttn" id="toc-c.-opret-jeres-enhed-i-ttn" class="nav-link" data-scroll-target="#c.-opret-jeres-enhed-i-ttn">2c. Opret jeres enhed i TTN</a></li>
+  </ul></li>
+  <li><a href="#trin-3-payload-og-payload-formatter-lektion-3" id="toc-trin-3-payload-og-payload-formatter-lektion-3" class="nav-link" data-scroll-target="#trin-3-payload-og-payload-formatter-lektion-3">Trin 3: Payload og payload formatter (lektion 3)</a></li>
+  <li><a href="#trin-4-backend-modtag-og-gem-data-lektion-4" id="toc-trin-4-backend-modtag-og-gem-data-lektion-4" class="nav-link" data-scroll-target="#trin-4-backend-modtag-og-gem-data-lektion-4">Trin 4: Backend, modtag og gem data (lektion 4)</a></li>
+  <li><a href="#trin-5-downlink-og-alarm-lektion-5" id="toc-trin-5-downlink-og-alarm-lektion-5" class="nav-link" data-scroll-target="#trin-5-downlink-og-alarm-lektion-5">Trin 5: Downlink og alarm (lektion 5)</a></li>
+  <li><a href="#trin-6-demo-og-refleksion-lektion-6" id="toc-trin-6-demo-og-refleksion-lektion-6" class="nav-link" data-scroll-target="#trin-6-demo-og-refleksion-lektion-6">Trin 6: Demo og refleksion (lektion 6)</a></li>
+  <li><a href="#ekstraopgaver" id="toc-ekstraopgaver" class="nav-link" data-scroll-target="#ekstraopgaver">Ekstraopgaver</a></li>
+  <li><a href="#aflevering" id="toc-aflevering" class="nav-link" data-scroll-target="#aflevering">Aflevering</a></li>
+  <li><a href="#bedømmelse" id="toc-bedømmelse" class="nav-link" data-scroll-target="#bedømmelse">Bedømmelse</a></li>
+  <li><a href="#fejlfinding" id="toc-fejlfinding" class="nav-link" data-scroll-target="#fejlfinding">Fejlfinding</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Andre formater</h2><ul><li><a href="Serverrumsovervaagning.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Opgaver/index.html">Opgaver</a></li><li class="breadcrumb-item"><a href="../Opgaver/Serverrumsovervaagning.html">Projekt: Serverrumsovervågning med LoRaWAN</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Projekt: Serverrumsovervågning med LoRaWAN</h1>
+<p class="subtitle lead">Sensor, LoRaWAN, TTN, egen backend og alarm-downlink på én dag</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Forfatter</div>
+  <div class="quarto-title-meta-heading">Uddannelse</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Søren Magnusson </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Data, TEC
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Udgivet</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6. december 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Ændret</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">6. december 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Samme tekst som demoer/lorawan-iot-demo/elev/README.md. Læreren har valgt at have den begge steder: ret begge. -->
+<!-- TJEK: Trin 2c og 4 taler om "den fælles applikation" og en API-nøgle fra underviseren, mens LoRaWAN-opgave 00 lader hver gruppe oprette sin egen applikation i tec-iot. Skal projektet bruge gruppens applikation fra opgave 00? Så kan 2c erstattes af et link, og API-nøglen laves af gruppen (Integrations → MQTT). -->
+<!-- TJEK: Downlink-alarmen gennem de nye gateways (UDP og Basic Station) er ikke afprøvet (underviser/uafproevet.md). -->
+<p>I dag bygger I en IoT-løsning, der overvåger temperaturen i et serverrum. Jeres node måler temperaturen og sender den trådløst via <strong>LoRaWAN</strong> til <strong>The Things Network (TTN)</strong>. Derfra henter jeres egen backend data, gemmer dem og sender en alarm tilbage til noden, når det bliver for varmt.</p>
+<pre><code>[The Things Uno + DS1820] ~~LoRa~~&gt; [Gateway] --&gt; [TTN] --MQTT--&gt; [Jeres backend] --&gt; database
+            ^                                                            |
+            +------------------------- downlink (alarm) -----------------+</code></pre>
+<p>Baggrund: <a href="../Emner/lorawan.html">Intro til LoRaWAN</a> og <a href="../Emner/lorawan-noegler.html">LoRaWAN-nøgler og id’er</a>.</p>
+<section id="formål" class="level2">
+<h2 class="anchored" data-anchor-id="formål">Formål</h2>
+<p>Når dagen er slut, har jeres gruppe:</p>
+<ol type="1">
+<li>En node, der sender temperaturen via LoRaWAN</li>
+<li>En payload formatter i TTN, der laver bytes om til °C</li>
+<li>En backend, der modtager data via MQTT og gemmer dem i en database</li>
+<li>En alarm: Når temperaturen overstiger en grænse, sender backenden en downlink, og LED’en på noden tænder</li>
+</ol>
+</section>
+<section id="det-skal-i-bruge" class="level2">
+<h2 class="anchored" data-anchor-id="det-skal-i-bruge">Det skal I bruge</h2>
+<ul>
+<li>The Things Uno (LoRaWAN-board) og USB-kabel</li>
+<li>DS1820 temperatursensor og en 4,7 kΩ modstand</li>
+<li>Breadboard og ledninger</li>
+<li>En TTN-konto (oprettet som <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html">lektie</a>) på <a href="https://eu1.cloud.thethings.network" class="uri">https://eu1.cloud.thethings.network</a></li>
+<li>VS Code med <strong>PlatformIO</strong> og startkoden <code>firmware/</code> fra underviseren. Bibliotekerne hentes automatisk ved første build.</li>
+<li>Et udviklingsmiljø til backend i valgfrit sprog, fx C# eller Python</li>
+</ul>
+</section>
+<section id="trin-1-lorawan-begreber-og-airtime-lektion-1" class="level2">
+<h2 class="anchored" data-anchor-id="trin-1-lorawan-begreber-og-airtime-lektion-1">Trin 1: LoRaWAN-begreber og airtime (lektion 1)</h2>
+<p>Underviseren gennemgår arkitekturen og viser en live-demo. Besvar derefter i gruppen:</p>
+<ul>
+<li>Hvad er forskellen på en <strong>gateway</strong>, en <strong>network server</strong> og en <strong>application server</strong>?</li>
+<li>Hvad betyder <strong>spreading factor (SF)</strong> for rækkevidde og airtime?</li>
+<li>TTN’s fair use policy tillader ca. <strong>30 sekunders airtime</strong> og <strong>10 downlinks</strong> pr. node pr. døgn. En besked med 2 bytes på SF7 tager ca. 50 ms. <strong>Hvor ofte må jeres node sende?</strong></li>
+</ul>
+</section>
+<section id="trin-2-sensor-og-join-lektion-2" class="level2">
+<h2 class="anchored" data-anchor-id="trin-2-sensor-og-join-lektion-2">Trin 2: Sensor og join (lektion 2)</h2>
+<section id="a.-tilslut-sensoren" class="level3">
+<h3 class="anchored" data-anchor-id="a.-tilslut-sensoren">2a. Tilslut sensoren</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>DS1820-ben</th>
+<th>The Things Uno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr class="even">
+<td>DQ (data)</td>
+<td>D2</td>
+</tr>
+<tr class="odd">
+<td>VDD</td>
+<td>5V</td>
+</tr>
+</tbody>
+</table>
+<p>Sæt <strong>4,7 kΩ-modstanden mellem DQ og 5V</strong> (pull-up). Uden den virker sensoren ikke.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/lorawan-tilslutning-ds1820.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Tilslutning af DS1820 til The Things Uno"><img src="images/lorawan-tilslutning-ds1820.png" class="img-fluid figure-img" alt="Breadboard-diagram: En Arduino Leonardo (står for The Things Uno) med 5V og GND ført ud på breadboardets røde og blå strømskinner. En DS18B20-temperatursensor er forbundet til GND, 5V og D2, og en modstand sidder mellem sensorens datapin og 5V."></a></p>
+<figcaption>Tilslutning af DS1820 til The Things Uno</figcaption>
+</figure>
+</div>
+<p>I diagrammet går 5V og GND ud på breadboardets strømskinner (rød = 5V, blå = GND). Derfra går korte ledninger til sensoren og modstanden.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fritzing har ingen The Things Uno, så diagrammet viser en <strong>Arduino Leonardo</strong> i stedet. Den har samme stikben. Sensoren er tegnet som en <strong>DS18B20</strong>, som har samme benrækkefølge som DS1820.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advarsel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tjek benforbindelserne i databladet for jeres sensor. Hvis I vender den forkert, bliver den meget varm.</p>
+</div>
+</div>
+</section>
+<section id="b.-åbn-startkoden-i-platformio" class="level3">
+<h3 class="anchored" data-anchor-id="b.-åbn-startkoden-i-platformio">2b. Åbn startkoden i PlatformIO</h3>
+<ol type="1">
+<li>Åbn mappen <code>firmware/</code> i VS Code med <strong>File → Open Folder</strong>. PlatformIO genkender projektet ud fra <code>platformio.ini</code>.</li>
+<li>Kopiér <code>include/secrets.h.example</code> til <code>include/secrets.h</code>. Indtil videre skal den bare indeholde nullerne, for I har ikke fået en AppKey endnu.</li>
+<li>Klik <strong>Upload</strong> (pilen → i den blå statuslinje nederst). Ved første upload hentes værktøjer og biblioteker, og det tager et par minutter.</li>
+<li>Klik derefter <strong>Monitor</strong> (stikket 🔌) <strong>inden for 10 sekunder</strong>. Skriv <strong>DevEUI</strong> ned fra outputtet.</li>
+</ol>
+<p>Brug <strong>Upload</strong> og <strong>Monitor</strong> hver for sig, ikke “Upload and Monitor”. Boardet genstarter efter upload og dukker op på en ny port, og så kan monitoren hænge på den gamle.</p>
+<p>I monitoren ser I nu <code>Join not accepted</code>. Det er forventet, fordi enheden ikke er oprettet i TTN endnu.</p>
+</section>
+<section id="c.-opret-jeres-enhed-i-ttn" class="level3">
+<h3 class="anchored" data-anchor-id="c.-opret-jeres-enhed-i-ttn">2c. Opret jeres enhed i TTN</h3>
+<p>I den fælles applikation, som underviseren har givet jer adgang til:</p>
+<ol type="1">
+<li>Vælg <strong>Register end device</strong> og derefter <strong>Enter end device specifics manually</strong>.</li>
+<li>Frequency plan: <strong>Europe 863-870 MHz (SF9 for RX2 - recommended)</strong></li>
+<li>LoRaWAN version: <strong>1.0.2</strong>, Regional Parameters: <strong>RP001 rev B</strong></li>
+<li>JoinEUI: <code>0000000000000000</code></li>
+<li>DevEUI: det, I skrev ned fra monitoren</li>
+<li>AppKey: tryk <strong>Generate</strong></li>
+<li>End device ID: fx <code>gruppe-3-node</code></li>
+</ol>
+<p>Kopiér AppKey ind i <code>include/secrets.h</code>. Upload igen, og følg med i monitoren og TTN-konsollen, om join lykkes. I monitoren skal der stå <code>Join accepted</code>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advarsel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Sikkerhed:</strong> AppKey er en hemmelighed. Derfor ligger den i <code>secrets.h</code>, som står i <code>.gitignore</code> og ikke kommer med i Git. Bemærk, at TTN-biblioteket også skriver AppKey ud i monitoren. Vis ikke det vindue på storskærm.</p>
+</div>
+</div>
+<p><strong>Klar til næste trin, når:</strong> TTN-konsollen viser, at jeres enhed har joinet.</p>
+</section>
+</section>
+<section id="trin-3-payload-og-payload-formatter-lektion-3" class="level2">
+<h2 class="anchored" data-anchor-id="trin-3-payload-og-payload-formatter-lektion-3">Trin 3: Payload og payload formatter (lektion 3)</h2>
+<p>LoRaWAN-beskeder skal være små, så I sender bytes og ikke JSON eller tekst.</p>
+<p>Firmwaren sender temperaturen som et <strong>int16</strong> ganget med 100, i rækkefølgen mest betydende byte først (big-endian):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Temperatur</th>
+<th>Heltal</th>
+<th>Bytes (hex)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>23,50 °C</td>
+<td>2350</td>
+<td><code>09 2E</code></td>
+</tr>
+<tr class="even">
+<td>-5,00 °C</td>
+<td>-500</td>
+<td><code>FE 0C</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opgave:</strong> Skriv en <strong>payload formatter</strong> i TTN under <em>Payload formatters → Uplink → Custom JavaScript formatter</em>, som omsætter bytes til:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">"temperature"</span><span class="fu">:</span> <span class="fl">23.5</span> <span class="fu">}</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tip: Funktionen hedder <code>decodeUplink(input)</code>, og bytes ligger i <code>input.bytes</code>. Husk negative temperaturer. Brug <em>Test</em>-funktionen i konsollen med eksemplerne fra tabellen.</p>
+<p><strong>Klar til næste trin, når:</strong> Live data i TTN viser temperaturen i °C.</p>
+</section>
+<section id="trin-4-backend-modtag-og-gem-data-lektion-4" class="level2">
+<h2 class="anchored" data-anchor-id="trin-4-backend-modtag-og-gem-data-lektion-4">Trin 4: Backend, modtag og gem data (lektion 4)</h2>
+<p>Skriv et program i valgfrit sprog, der forbinder til TTN via MQTT:</p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Server</td>
+<td><code>eu1.cloud.thethings.network</code>, port <strong>8883</strong> (TLS)</td>
+</tr>
+<tr class="even">
+<td>Brugernavn</td>
+<td><code>&lt;app-id&gt;@ttn</code></td>
+</tr>
+<tr class="odd">
+<td>Adgangskode</td>
+<td>API-nøgle (fås af underviseren)</td>
+</tr>
+<tr class="even">
+<td>Abonnér på</td>
+<td><code>v3/&lt;app-id&gt;@ttn/devices/&lt;jeres-device-id&gt;/up</code></td>
+</tr>
+</tbody>
+</table>
+<p>Forslag til biblioteker: <strong>MQTTnet</strong> til C# eller <strong>paho-mqtt</strong> til Python.</p>
+<p>Beskederne er JSON. Find disse felter:</p>
+<ul>
+<li><code>end_device_ids.device_id</code>: hvilken enhed beskeden kommer fra</li>
+<li><code>received_at</code>: tidspunkt</li>
+<li><code>uplink_message.decoded_payload.temperature</code>: temperaturen fra jeres formatter</li>
+<li><code>uplink_message.rx_metadata</code>: én post pr. gateway, der hørte beskeden, med <code>rssi</code> og <code>snr</code></li>
+</ul>
+<p>Gem som minimum tidspunkt, enhed og temperatur i en database, fx SQLite.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advarsel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Sikkerhed:</strong> API-nøglen må ikke stå i koden. Læs den fra en miljøvariabel eller en <code>.env</code>-fil.</p>
+</div>
+</div>
+<p><strong>Klar til næste trin, når:</strong> Nye målinger dukker op i jeres database.</p>
+</section>
+<section id="trin-5-downlink-og-alarm-lektion-5" class="level2">
+<h2 class="anchored" data-anchor-id="trin-5-downlink-og-alarm-lektion-5">Trin 5: Downlink og alarm (lektion 5)</h2>
+<p>Når temperaturen overstiger en grænse, fx 27 °C, skal backenden sende en kommando til noden.</p>
+<p>Publicér JSON til topic <code>v3/&lt;app-id&gt;@ttn/devices/&lt;jeres-device-id&gt;/down/replace</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"downlinks"</span><span class="fu">:</span><span class="ot">[</span><span class="fu">{</span><span class="dt">"f_port"</span><span class="fu">:</span><span class="dv">1</span><span class="fu">,</span><span class="dt">"frm_payload"</span><span class="fu">:</span><span class="st">"AQ=="</span><span class="fu">,</span><span class="dt">"priority"</span><span class="fu">:</span><span class="st">"NORMAL"</span><span class="fu">}</span><span class="ot">]</span><span class="fu">}</span></span></code></pre></div><button title="Kopier til udklipsholder" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>frm_payload</code> er base64-kodet: <code>AQ==</code> er byten <code>0x01</code> (alarm TIL), og <code>AA==</code> er <code>0x00</code> (alarm FRA).</p>
+<p><strong>Opgave i firmwaren:</strong> Udfyld funktionen <code>onDownlink</code> i <code>src/main.cpp</code>, så LED’en (<code>LED_BUILTIN</code>) tænder, når noden modtager byten <code>0x01</code> på port 1, og slukker ved <code>0x00</code>. Tjek også, at beskeden har den forventede port og længde, før I bruger den.</p>
+<p>Tip: I kan teste firmwaren uden backend ved at sende en downlink manuelt fra TTN-konsollen under jeres enhed → <em>Messaging → Downlink</em> (FPort 1, payload <code>01</code>).</p>
+<p><strong>Test:</strong> Varm sensoren op i hånden. Hvor lang tid går der, før LED’en tænder? Hvorfor?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Der er kun ca. 10 downlinks pr. node pr. døgn. Send derfor kun en kommando, når alarmtilstanden <strong>ændrer sig</strong>, og ikke ved hver måling.</p>
+</div>
+</div>
+<p><strong>Klar til næste trin, når:</strong> LED’en tænder ved varme og slukker igen, når temperaturen falder.</p>
+</section>
+<section id="trin-6-demo-og-refleksion-lektion-6" class="level2">
+<h2 class="anchored" data-anchor-id="trin-6-demo-og-refleksion-lektion-6">Trin 6: Demo og refleksion (lektion 6)</h2>
+<p>Vis jeres løsning for holdet, og forbered svar på:</p>
+<ol type="1">
+<li>Hvorfor tænder LED’en ikke med det samme, når backenden sender alarmen? (Stikord: Class A)</li>
+<li>Hvor mange gateways modtog jeres beskeder? Hvorfor ender data alligevel kun ét sted?</li>
+<li>Hvor er data krypteret, og hvem kan læse dem?</li>
+<li>Nævn en opgave, hvor LoRaWAN er et godt valg, og en, hvor Wi-Fi, BLE eller NB-IoT er bedre.</li>
+</ol>
+</section>
+<section id="ekstraopgaver" class="level2">
+<h2 class="anchored" data-anchor-id="ekstraopgaver">Ekstraopgaver</h2>
+<ul>
+<li>Lav et simpelt web-dashboard med aktuel temperatur og graf</li>
+<li>Send en advarsel, hvis noden ikke har sendt i 5 minutter (heartbeat)</li>
+<li>Vis RSSI og SNR for hver gateway</li>
+<li>Gør det muligt at ændre måleintervallet via downlink på port 2</li>
+<li>Skriv unit tests af jeres decoder-logik</li>
+</ul>
+</section>
+<section id="aflevering" class="level2">
+<h2 class="anchored" data-anchor-id="aflevering">Aflevering</h2>
+<ul>
+<li>Koden i Git, <strong>uden</strong> AppKey og API-nøgler</li>
+<li>En kort README med jeres arkitektur, og hvordan løsningen startes</li>
+<li>Demo for holdet</li>
+</ul>
+</section>
+<section id="bedømmelse" class="level2">
+<h2 class="anchored" data-anchor-id="bedømmelse">Bedømmelse</h2>
+<p>Checklisten findes også som <a href="../Opgaver/Serverrumsovervaagning_checkliste.html">selvstændig side og PDF</a>.</p>
+<!-- Bedømmelseskriterier for Serverrumsovervaagning (LoRaWAN-projektet).
+     Inkluderes i Serverrumsovervaagning.qmd og Serverrumsovervaagning_checkliste.qmd. Ret kun her.
+     Forslag ud fra "Mål for dagen" og "Aflevering" i demoer/lorawan-iot-demo/elev/README.md. -->
+<ul class="task-list">
+<li><label><input type="checkbox">Node</label>
+<ul class="task-list">
+<li><label><input type="checkbox">DS1820 er tilsluttet med pull-up og giver fornuftige målinger</label></li>
+<li><label><input type="checkbox">noden joiner TTN med OTAA og sender temperaturen som int16</label></li>
+<li><label><input type="checkbox">sendeintervallet overholder TTN’s fair use policy (regnet efter)</label></li>
+</ul></li>
+<li><label><input type="checkbox">TTN</label>
+<ul class="task-list">
+<li><label><input type="checkbox">payload formatteren dekoder også negative temperaturer</label></li>
+</ul></li>
+<li><label><input type="checkbox">Backend</label>
+<ul class="task-list">
+<li><label><input type="checkbox">modtager uplinks via MQTT med TLS</label></li>
+<li><label><input type="checkbox">gemmer tidspunkt, enhed og temperatur i en database</label></li>
+<li><label><input type="checkbox">sender kun downlink, når alarmtilstanden ændrer sig</label></li>
+</ul></li>
+<li><label><input type="checkbox">Alarm</label>
+<ul class="task-list">
+<li><label><input type="checkbox">LED’en tænder ved varme og slukker igen</label></li>
+<li><label><input type="checkbox">firmwaren tjekker port og længde på downlinken</label></li>
+</ul></li>
+<li><label><input type="checkbox">Sikkerhed</label>
+<ul class="task-list">
+<li><label><input type="checkbox">AppKey og API-nøgler er ikke i koden eller i Git</label></li>
+<li><label><input type="checkbox">I kan forklare, hvem der kan læse data hvor</label></li>
+</ul></li>
+<li><label><input type="checkbox">Dokumentation og præsentation</label>
+<ul class="task-list">
+<li><label><input type="checkbox">README med arkitektur, og hvordan løsningen startes</label></li>
+<li><label><input type="checkbox">demo for holdet med svar på refleksionsspørgsmålene</label></li>
+</ul></li>
+</ul>
+</section>
+<section id="fejlfinding" class="level2">
+<h2 class="anchored" data-anchor-id="fejlfinding">Fejlfinding</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Prøv dette</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sensoren giver -127 °C eller 85 °C</td>
+<td>Tjek ledninger og pull-up-modstand. 85 °C betyder, at sensoren ikke nåede at måle</td>
+</tr>
+<tr class="even">
+<td>Upload fejler med <code>permission denied</code> på <code>/dev/ttyACM0</code></td>
+<td>PC’en mangler PlatformIO’s udev-regler. Spørg underviseren</td>
+</tr>
+<tr class="odd">
+<td>Upload går i stå eller fejler med <code>programmer is not responding</code></td>
+<td>Tryk på reset-knappen på boardet, og upload igen. Prøv en anden USB-port eller et andet kabel</td>
+</tr>
+<tr class="even">
+<td>Monitoren viser ingenting efter upload</td>
+<td>Luk monitoren, og åbn den igen. Brug Upload og Monitor hver for sig</td>
+</tr>
+<tr class="odd">
+<td>Join lykkes ikke</td>
+<td>Tjek DevEUI og AppKey (tegn for tegn), frekvensplan, og at gatewayen er online</td>
+</tr>
+<tr class="even">
+<td>Ingen data i TTN, men <code>Successful transmission</code> i monitoren</td>
+<td>Er gatewayen <em>Connected</em> i TTN?</td>
+</tr>
+<tr class="odd">
+<td><code>decoded_payload</code> mangler</td>
+<td>Fejl i payload formatter. Test den i TTN-konsollen</td>
+</tr>
+<tr class="even">
+<td>MQTT-forbindelse afvises</td>
+<td>Tjek brugernavn (<code>&lt;app-id&gt;@ttn</code>), API-nøgle og port 8883 med TLS</td>
+</tr>
+<tr class="odd">
+<td>Downlink kommer aldrig frem</td>
+<td>Den sendes først efter næste uplink. Vent et måleinterval</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopieret!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopieret!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,51 @@
+[
+  {
+    "listing": "/laeringsmaal.html",
+    "items": [
+      "/Opgaver/LoRaWAN_gateway_0_KerOS6.html",
+      "/Opgaver/LoRaWAN_gateway_1_UDP.html",
+      "/Opgaver/LoRaWAN_gateway_2_BasicStation.html",
+      "/Emner/lorawan.html",
+      "/Emner/keros.html",
+      "/Emner/kerlink-ifemtocell.html",
+      "/Emner/lorawan-gateways.html",
+      "/Emner/lorawan-noegler.html",
+      "/Opgaver/LoRaWAN_00_node.html",
+      "/Opgaver/LoRaWAN_lektie_TTN-konto.html",
+      "/Opgaver/Serverrumsovervaagning.html",
+      "/Opgaver/Eksempelopgave.html"
+    ]
+  },
+  {
+    "listing": "/Opgaver/index.html",
+    "items": [
+      "/Opgaver/LoRaWAN_gateway_0_KerOS6.html",
+      "/Opgaver/LoRaWAN_gateway_1_UDP.html",
+      "/Opgaver/LoRaWAN_gateway_2_BasicStation.html",
+      "/Opgaver/LoRaWAN_00_node.html",
+      "/Opgaver/LoRaWAN_lektie_TTN-konto.html",
+      "/Opgaver/Serverrumsovervaagning.html",
+      "/Opgaver/Eksempelopgave.html"
+    ]
+  },
+  {
+    "listing": "/Grundlag/index.html",
+    "items": []
+  },
+  {
+    "listing": "/Emner/index.html",
+    "items": [
+      "/Emner/lorawan.html",
+      "/Emner/keros.html",
+      "/Emner/kerlink-ifemtocell.html",
+      "/Emner/lorawan-gateways.html",
+      "/Emner/lorawan-noegler.html"
+    ]
+  },
+  {
+    "listing": "/Slides/index.html",
+    "items": [
+      "/Slides/eksempel_slides.html"
+    ]
+  }
+]
