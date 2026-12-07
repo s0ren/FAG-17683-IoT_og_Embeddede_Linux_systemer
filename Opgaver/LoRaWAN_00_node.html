@@ -372,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Ændret</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">6. december 2026</p>
+      <p class="date-modified">7. december 2026</p>
     </div>
   </div>
     
@@ -384,15 +384,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <!-- Samme tekst som demoer/lorawan-iot-demo/elev/gateway-00-node.md. Læreren har valgt at have den begge steder: ret begge. -->
-<!-- TJEK: Ifølge underviser/uafproevet.md er det ikke afprøvet, at en elev med egen TTN-konto og egen applikation får uplinks gennem tec-kerlink-091642 og kan se gateway_id i rx_metadata. -->
-<p>Før I selv arbejder med en gateway, får I jeres <strong>The Things Uno</strong> til at sende data til The Things Network (TTN). Det foregår gennem en gateway, der allerede er sat op og forbundet til TTN: underviserens Kerlink-gateway <code>tec-kerlink-091642</code>. I skal ikke røre gatewayen. Målet er at se jeres egne data i TTN så hurtigt som muligt.</p>
+<!-- TJEK: Ifølge underviser/uafproevet.md er det ikke afprøvet, at en elev med egen TTN-konto og egen applikation får uplinks gennem tec-kerlink-091633 og kan se gateway_id i rx_metadata. -->
+<p>Før I selv arbejder med en gateway, får I jeres <strong>The Things Uno</strong> til at sende data til The Things Network (TTN). Det foregår gennem en gateway, der allerede er sat op og forbundet til TTN: underviserens Kerlink-gateway <code>tec-kerlink-091633</code>. I skal ikke røre gatewayen. Målet er at se jeres egne data i TTN så hurtigt som muligt.</p>
 <pre><code>[Jeres The Things Uno] ~~LoRa~~&gt; [Underviserens gateway] ---&gt; [TTN eu1] ---&gt; [Jeres TTN-applikation]</code></pre>
 <p>Læs <a href="../Emner/lorawan.html">Intro til LoRaWAN</a> først. Hvad alle id’er og nøgler er, står i <a href="../Emner/lorawan-noegler.html">LoRaWAN-nøgler og id’er</a>.</p>
 <section id="det-skal-i-bruge" class="level2">
 <h2 class="anchored" data-anchor-id="det-skal-i-bruge">Det skal I bruge</h2>
 <ul>
 <li>The Things Uno og USB-kabel (DS1820-sensoren er ikke nødvendig endnu. Uden sensor sender noden <code>-127</code>)</li>
-<li>VS Code med PlatformIO og startkoden <code>firmware/</code> fra underviseren</li>
+<li>VS Code med PlatformIO og startkoden <a href="filer/firmware.zip"><code>firmware.zip</code></a></li>
 <li>Jeres egen TTN-konto på <a href="https://eu1.cloud.thethings.network/console" class="uri">https://eu1.cloud.thethings.network/console</a>, meldt ind i skolens organisation <code>tec-iot</code> (se <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html">lektien</a>)</li>
 <li>At underviserens gateway står i lokalet og er tændt</li>
 </ul>
@@ -449,7 +449,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="trin-2-find-nodens-deveui" class="level2">
 <h2 class="anchored" data-anchor-id="trin-2-find-nodens-deveui">Trin 2: Find nodens DevEUI</h2>
 <ol type="1">
-<li>Åbn mappen <code>firmware/</code> i VS Code (<strong>File → Open Folder</strong>).</li>
+<li>Hent <a href="filer/firmware.zip"><code>firmware.zip</code></a>, pak den ud, og åbn mappen <code>firmware/</code> i VS Code (<strong>File → Open Folder</strong>).</li>
 <li>Kopiér <code>include/secrets.h.example</code> til <code>include/secrets.h</code> (med nullerne indtil videre).</li>
 <li>Klik <strong>Upload</strong> (→ i den blå statuslinje), og klik derefter <strong>Monitor</strong> (🔌) inden for 10 sekunder.</li>
 <li>Skriv <strong>DevEUI</strong> ned fra outputtet (linjen med <code>DevEUI</code> eller <code>hweui</code>).</li>
@@ -653,7 +653,7 @@ Advarsel
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/s0ren\.github\.io\/FAG-17683-IoT_og_Embeddede_Linux_systemer\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

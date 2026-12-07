@@ -384,7 +384,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Ændret</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">6. december 2026</p>
+      <p class="date-modified">7. december 2026</p>
     </div>
   </div>
     
@@ -420,7 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>DS1820 temperatursensor og en 4,7 kΩ modstand</li>
 <li>Breadboard og ledninger</li>
 <li>En TTN-konto (oprettet som <a href="../Opgaver/LoRaWAN_lektie_TTN-konto.html">lektie</a>) på <a href="https://eu1.cloud.thethings.network" class="uri">https://eu1.cloud.thethings.network</a></li>
-<li>VS Code med <strong>PlatformIO</strong> og startkoden <code>firmware/</code> fra underviseren. Bibliotekerne hentes automatisk ved første build.</li>
+<li>VS Code med <strong>PlatformIO</strong> og startkoden <a href="filer/firmware.zip"><code>firmware.zip</code></a> (den samme som i <a href="../Opgaver/LoRaWAN_00_node.html">LoRaWAN-opgave 00</a>). Bibliotekerne hentes automatisk ved første build.</li>
 <li>Et udviklingsmiljø til backend i valgfrit sprog, fx C# eller Python</li>
 </ul>
 </section>
@@ -497,7 +497,7 @@ Advarsel
 <section id="b.-åbn-startkoden-i-platformio" class="level3">
 <h3 class="anchored" data-anchor-id="b.-åbn-startkoden-i-platformio">2b. Åbn startkoden i PlatformIO</h3>
 <ol type="1">
-<li>Åbn mappen <code>firmware/</code> i VS Code med <strong>File → Open Folder</strong>. PlatformIO genkender projektet ud fra <code>platformio.ini</code>.</li>
+<li>Pak <a href="filer/firmware.zip"><code>firmware.zip</code></a> ud, og åbn mappen <code>firmware/</code> i VS Code med <strong>File → Open Folder</strong>. PlatformIO genkender projektet ud fra <code>platformio.ini</code>.</li>
 <li>Kopiér <code>include/secrets.h.example</code> til <code>include/secrets.h</code>. Indtil videre skal den bare indeholde nullerne, for I har ikke fået en AppKey endnu.</li>
 <li>Klik <strong>Upload</strong> (pilen → i den blå statuslinje nederst). Ved første upload hentes værktøjer og biblioteker, og det tager et par minutter.</li>
 <li>Klik derefter <strong>Monitor</strong> (stikket 🔌) <strong>inden for 10 sekunder</strong>. Skriv <strong>DevEUI</strong> ned fra outputtet.</li>
@@ -833,7 +833,7 @@ Note
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/s0ren\.github\.io\/FAG-17683-IoT_og_Embeddede_Linux_systemer\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
