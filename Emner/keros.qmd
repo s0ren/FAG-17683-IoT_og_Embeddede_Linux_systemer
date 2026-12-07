@@ -115,7 +115,7 @@ KerOS 6 har to brugere, du skal kende:
 
 - Kerlinks sider er uenige om, hvorvidt `root` kan logge ind på webgrænsefladen. Brug `admin`. <!-- TJEK: migration-password siger ja, system/webui siger "excepting root". -->
 - `admin` er med i `sudo`-gruppen. Opgaver, der kræver root, gøres med `sudo <kommando>`, og `sudo` spørger efter admin-passwordet.
-- SSH med password er slået fra. Du lægger din offentlige nøgle på `admin` i Cockpit: **Accounts** → `admin` → **Authorized public SSH keys** → **Add key**. Prøver du med password, svarer gatewayen `Permission denied (publickey)`.
+- SSH med password er slået fra. Du lægger din offentlige nøgle på `admin` i Cockpit: **Accounts** → `admin` → **Authorized public SSH keys** → **Add key**. Hvordan du laver nøglen, og hvad du skal kopiere, står i [SSH-nøgle til KerOS 6 fra Windows](#ssh-noegle-windows). Prøver du med password, svarer gatewayen `Permission denied (publickey)`.
 - `ssh-copy-id` virker derfor ikke: den skal selv logge ind med password for at lægge nøglen.
 - Passwords skal opfylde `pam_pwquality`. Et password, der indeholder brugernavnet, afvises.
 - Er admin-passwordet tomt (fx efter fabriksnulstilling), skal det sættes ved første login. Sker det ikke inden for en time efter opstart, lukker webgrænsefladen med beskeden *"This service has been deactivated for security reason"* indtil næste genstart.
@@ -129,9 +129,102 @@ Hvilket admin-password gælder på *vores* gateways? Det afhænger af historien:
 | Efter fabriksnulstilling på KerOS 6 (gateway produceret før 6.4) | Tomt, skal skiftes ved første login |
 | Produceret med KerOS 6.4 eller senere | Unikt fabrikspassword |
 
-::: {.billede-mangler}
-Skærmbillede af Cockpit: Accounts → admin → "Authorized public SSH keys" med en nøgle tilføjet. Se lignende billeder: [KerOS 6: SSH connection](https://keros.docs.kerlink.com/system/login).
+### SSH-nøgle til KerOS 6 fra Windows {#ssh-noegle-windows}
+
+<!-- IKKE AFPRØVET: ssh-keygen og ~/.ssh/config på elevernes Windows-PC'er er ikke afprøvet (underviser/uafproevet.md). Knappernes navne i Cockpit er tjekket på klk-wifc-091642 (KerOS 6) 7.12.2026. -->
+
+Windows 10 og 11 har OpenSSH indbygget, så du skal ikke installere noget. Alt herunder skrives i **PowerShell** (ikke som administrator).
+
+**1. Lav nøgleparret.**
+
+```{.powershell filename="PowerShell"}
+ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\kerlink_ed25519" -C "gruppe-<nr>"
+```
+
+- `-t ed25519` er nøgletypen: kort, hurtig og sikker.
+- `-f` er filnavnet. Et navn pr. formål gør det let at holde styr på flere nøgler.
+- `-C` er en kommentar, som står sidst i den offentlige nøgle. Så kan man i Cockpit se, hvis nøgle det er.
+
+`ssh-keygen` spørger efter en **passphrase**. Den beskytter den private nøgle, hvis nogen kopierer filen. Tryk Enter to gange, hvis du ikke vil have en.
+
+Nu har du to filer i `C:\Users\<dig>\.ssh\`:
+
+| Fil | Hvad | Må den deles? |
+|---|---|---|
+| `kerlink_ed25519` | Den **private** nøgle | **Nej.** Den bliver på din PC |
+| `kerlink_ed25519.pub` | Den **offentlige** nøgle | Ja. Det er den, gatewayen skal have |
+
+**2. Kopiér den offentlige nøgle.** Kommandoen lægger indholdet af `.pub`-filen direkte i udklipsholderen:
+
+```{.powershell filename="PowerShell"}
+Get-Content "$env:USERPROFILE\.ssh\kerlink_ed25519.pub" | Set-Clipboard
+```
+
+Vil du se den først, så brug `Get-Content` alene. Den offentlige nøgle er **én linje** med tre dele adskilt af mellemrum:
+
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI…(ca. 70 tegn)… gruppe-3
+└─ type ──┘ └────────── selve nøglen ───────────┘ └ kommentar ┘
+```
+
+Hele linjen skal med, også `ssh-ed25519` i starten. Kopierer du fra et vindue, der bryder linjen, kommer der linjeskift med, og så virker nøglen ikke. Brug derfor `Set-Clipboard`.
+
+::: {.callout-warning}
+Står der `-----BEGIN OPENSSH PRIVATE KEY-----`, har du åbnet den **private** nøgle. Den må ikke kopieres nogen steder hen. Det er filen, der ender på `.pub`, du skal bruge.
 :::
+
+**3. Læg nøglen ind i Cockpit.** Åbn `https://klk-wifc-XXXXXX.local/` (hostname fra databladet), og log ind som `admin`.
+
+1. Vælg **Accounts** i menuen til venstre.
+2. Klik på `admin`.
+3. Rul ned til **Authorized public SSH keys**, og klik **Add key**. Siden kan være et par sekunder om at vise feltet.
+
+![Cockpit på KerOS 6: kontoen `admin` under Accounts. Nederst står feltet "Authorized public SSH keys" med knappen "Add key". (Skærmbillede fra skolens gateway.)](images/cockpit-admin-ssh-keys.png){fig-alt="Cockpit-webgrænsefladen for gatewayen klk-wifc-091642. Menuen til venstre har Accounts valgt. Til højre vises kontoen admin med grupperne sudo og admin, og nederst overskriften Authorized public SSH keys med knappen Add key."}
+
+4. Indsæt linjen (Ctrl+V) i dialogen **Add public key**, og klik **Add**. Feltet bryder den lange linje på skærmen. Det er kun visningen, ikke et linjeskift i nøglen.
+
+![Dialogen "Add public key" med en offentlig nøgle indsat. Kommentaren `gruppe-3` står sidst.](images/cockpit-add-public-key.png){fig-alt="Dialogboksen Add public key i Cockpit. Tekstfeltet indeholder en nøgle, der starter med ssh-ed25519 AAAAC3Nza og slutter med gruppe-3. Under feltet er knapperne Add og Cancel."}
+
+Nøglen står nu på listen under **Authorized public SSH keys**, med kommentaren (`gruppe-3`) og nøglens fingeraftryk (`SHA256:…`). Med **Remove** kan den fjernes igen.
+
+Står der **Limited access** øverst til højre, og kan du ikke tilføje nøglen, så klik på **Limited access**, skriv admin-passwordet, og klik **Authenticate**. Så har du administrativ adgang, ligesom med `sudo`.
+<!-- TJEK: om Add key virker for admins egen konto i Limited access. Skærmbillederne er taget med Administrative access 7.12.2026 (klk-wifc-091642, KerOS 6). Nøglen blev ikke gemt (Cancel). -->
+
+**4. Log ind med nøglen.**
+
+```{.powershell filename="PowerShell"}
+ssh -i "$env:USERPROFILE\.ssh\kerlink_ed25519" admin@klk-wifc-XXXXXX.local
+```
+
+Første gang spørger SSH, om du stoler på gatewayens fingeraftryk (*"Are you sure you want to continue connecting"*). Skriv `yes`. Har du valgt en passphrase, spørger den efter den.
+
+**5. Valgfrit: slip for `-i` hver gang.** Lav filen `config` i `.ssh`-mappen med `notepad "$env:USERPROFILE\.ssh\config"` (vælg *Ja* til at oprette den), og skriv:
+
+```{.default filename="C:\\Users\\<dig>\\.ssh\\config"}
+Host klk-wifc-XXXXXX
+    HostName klk-wifc-XXXXXX.local
+    User admin
+    IdentityFile ~/.ssh/kerlink_ed25519
+```
+
+Gem filen uden endelse (Notepad tilføjer gerne `.txt`: vælg *Alle filer*). Nu er `ssh klk-wifc-XXXXXX` nok.
+
+**Hvis det ikke virker**
+
+- *`ssh-keygen` eller `ssh` findes ikke* ("is not recognized as the name of a cmdlet"). Tjek, om OpenSSH er installeret:
+
+  ```{.powershell filename="PowerShell"}
+  ssh -V                      # fx OpenSSH_for_Windows_9.5p1
+  ```
+
+  Får du en fejl, så installér *OpenSSH Client* under **Indstillinger → System → Valgfrie funktioner**, og åbn PowerShell igen.
+- *`Saving key … failed: No such file or directory`*. Mappen `.ssh` i din brugermappe findes ikke endnu. Lav den, og kør `ssh-keygen` igen:
+
+  ```{.powershell filename="PowerShell"}
+  mkdir -Force "$env:USERPROFILE\.ssh" | Out-Null
+  ```
+
+På Linux og macOS er det de samme kommandoer i Terminal, bare med `~/.ssh/kerlink_ed25519` i stedet for `$env:USERPROFILE\.ssh\kerlink_ed25519`, og `cat` i stedet for `Get-Content`.
 
 ## Tjenester og logs
 
