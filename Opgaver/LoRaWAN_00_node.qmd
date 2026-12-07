@@ -21,7 +21,7 @@ Læs [Intro til LoRaWAN](../Emner/lorawan.qmd) først. Hvad alle id'er og nøgle
 ## Det skal I bruge
 
 - The Things Uno og USB-kabel (DS1820-sensoren er ikke nødvendig endnu. Uden sensor sender noden `-127`)
-- VS Code med PlatformIO og startkoden `firmware/` fra underviseren
+- VS Code med PlatformIO og startkoden [`firmware.zip`](filer/firmware.zip)
 - Jeres egen TTN-konto på <https://eu1.cloud.thethings.network/console>, meldt ind i skolens organisation `tec-iot` (se [lektien](LoRaWAN_lektie_TTN-konto.qmd))
 - At underviserens gateway står i lokalet og er tændt
 
@@ -47,7 +47,7 @@ Applikationen skal ligge i `tec-iot`, fordi nodens DevEUI kun kan være registre
 
 ## Trin 2: Find nodens DevEUI
 
-1. Åbn mappen `firmware/` i VS Code (**File → Open Folder**).
+1. Hent [`firmware.zip`](filer/firmware.zip), pak den ud, og åbn mappen `firmware/` i VS Code (**File → Open Folder**).
 2. Kopiér `include/secrets.h.example` til `include/secrets.h` (med nullerne indtil videre).
 3. Klik **Upload** (→ i den blå statuslinje), og klik derefter **Monitor** (🔌) inden for 10 sekunder.
 4. Skriv **DevEUI** ned fra outputtet (linjen med `DevEUI` eller `hweui`).

@@ -36,7 +36,7 @@ Når dagen er slut, har jeres gruppe:
 - DS1820 temperatursensor og en 4,7 kΩ modstand
 - Breadboard og ledninger
 - En TTN-konto (oprettet som [lektie](LoRaWAN_lektie_TTN-konto.qmd)) på <https://eu1.cloud.thethings.network>
-- VS Code med **PlatformIO** og startkoden `firmware/` fra underviseren. Bibliotekerne hentes automatisk ved første build.
+- VS Code med **PlatformIO** og startkoden [`firmware.zip`](filer/firmware.zip) (den samme som i [LoRaWAN-opgave 00](LoRaWAN_00_node.qmd)). Bibliotekerne hentes automatisk ved første build.
 - Et udviklingsmiljø til backend i valgfrit sprog, fx C# eller Python
 
 ## Trin 1: LoRaWAN-begreber og airtime (lektion 1)
@@ -73,7 +73,7 @@ Tjek benforbindelserne i databladet for jeres sensor. Hvis I vender den forkert,
 
 ### 2b. Åbn startkoden i PlatformIO
 
-1. Åbn mappen `firmware/` i VS Code med **File → Open Folder**. PlatformIO genkender projektet ud fra `platformio.ini`.
+1. Pak [`firmware.zip`](filer/firmware.zip) ud, og åbn mappen `firmware/` i VS Code med **File → Open Folder**. PlatformIO genkender projektet ud fra `platformio.ini`.
 2. Kopiér `include/secrets.h.example` til `include/secrets.h`. Indtil videre skal den bare indeholde nullerne, for I har ikke fået en AppKey endnu.
 3. Klik **Upload** (pilen → i den blå statuslinje nederst). Ved første upload hentes værktøjer og biblioteker, og det tager et par minutter.
 4. Klik derefter **Monitor** (stikket 🔌) **inden for 10 sekunder**. Skriv **DevEUI** ned fra outputtet.
